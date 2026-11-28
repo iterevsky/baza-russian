@@ -1,0 +1,7785 @@
+{
+  "scope": "standalone HTML, exact production control renderer/controller; not full installed PWA",
+  "states": 864,
+  "issues": [],
+  "errors": [],
+  "interactive": "passed: empty submission, draft restoration from simulated storage, result, rubric restoration, due gate, wrong answer repeat",
+  "rows": [
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 320,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 360,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 390,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 768,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1024,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.language",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.phonetics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.word-formation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.morphology",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.syntax",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.orthography",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.punctuation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.lexicon",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.history",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.speech-culture",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.stylistics",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "b",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "t",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": false,
+      "scroll": 1440,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "ru.argumentation",
+      "mode": "r",
+      "submitted": true,
+      "scroll": 1440,
+      "issues": []
+    }
+  ]
+}

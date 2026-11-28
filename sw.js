@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="2.3.0";
-const DIGEST="676e54bf4580d39652dd97c9";
+const RELEASE="2.4.0";
+const DIGEST="9e2eca47f2e0f1e5dd1f6d05";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -1028,7 +1028,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "2ff8d61510664b6c3d3c122ec68c775184ecf043cfe4ad72a0813caeafc2623a"
+    "658e7605254b2e56a8645ae761671168fb7949097bc07b38b4d052bcc8d9440d"
   ],
   [
     "manifest.webmanifest",
@@ -1036,7 +1036,7 @@ const ASSETS=[
   ],
   [
     "src/app.js",
-    "c6e9200387d4b4089c01640b67b9de0bc34b7cfd7ed53768b1a5ceafc19cb080"
+    "309c65883f545f73015cb31a731b4fd95121a8f5e3fea76417e7583b69d78d68"
   ],
   [
     "src/core/answer-input.js",
@@ -1096,11 +1096,11 @@ const ASSETS=[
   ],
   [
     "src/core/learning-path.js",
-    "7e7bc7d0503acfb50ca85056e6b41dc93663bfa17ff00519c69257508ce2ed38"
+    "239db4db65d5b2a0bbb1c6aff054f76297023f768dc9a1de4658f6b21eb7c913"
   ],
   [
     "src/core/lesson-view.js",
-    "2bc1d29456b42e4f259480a44fafd9eccd54859d9564a7c0f65d2bdad0fcad3c"
+    "210f78d125be14a839ecd028f372eda0201b6185c2a2105d0cb10bd55074b9eb"
   ],
   [
     "src/core/module-view.js",
@@ -1125,6 +1125,14 @@ const ASSETS=[
   [
     "src/core/reading-settings.js",
     "086d4f87954cd31dced1f9eb6d20b9bcd0b965eefd9af17056aebda69e1431da"
+  ],
+  [
+    "src/core/skill-control-data.js",
+    "2e3537b33fe25f1b352b914c3523b790578fc334d2fe0848c95d3bc6457cfed8"
+  ],
+  [
+    "src/core/skill-control.js",
+    "1676c97e44c6fe0cd72f12c2ec93d54c8472bd70143128019292838e3fa7ecbb"
   ],
   [
     "src/core/skill-steps-data.js",
@@ -1152,7 +1160,7 @@ const ASSETS=[
   ],
   [
     "src/styles/main.css",
-    "dfc4eaf56764eee9d351170f0e3f54e007cf90c2d91744d29220ca11c24a7c27"
+    "015613ef30603bd32dc2adde08138a2f19d30a547503c20d9c69dc11845d8c9d"
   ]
 ];
 // Generated release metadata is prepended by scripts/build-pwa.mjs.
