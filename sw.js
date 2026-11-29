@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="2.4.0";
-const DIGEST="9e2eca47f2e0f1e5dd1f6d05";
+const RELEASE="3.0.0";
+const DIGEST="8462f8f33e7c79575f42a993";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -1028,7 +1028,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "658e7605254b2e56a8645ae761671168fb7949097bc07b38b4d052bcc8d9440d"
+    "e876134fbfed3e8ad02798fc51db6596464be49307fe8deaba7fecc09dfcaa8e"
   ],
   [
     "manifest.webmanifest",
@@ -1036,7 +1036,7 @@ const ASSETS=[
   ],
   [
     "src/app.js",
-    "309c65883f545f73015cb31a731b4fd95121a8f5e3fea76417e7583b69d78d68"
+    "8d4eb8f1ca437e23141038cb20c3c7373fe9ba62d0facf6042f82b051d926100"
   ],
   [
     "src/core/answer-input.js",
@@ -1091,6 +1091,22 @@ const ASSETS=[
     "6b6fdde82d046352d1ebcb3f93dfc52ee892de0f33469c56e22cdcffc6fc4e1a"
   ],
   [
+    "src/core/independent-exam-data.js",
+    "9f923d69b3d1bd53e4f1ad410b104b028044f6a710017e92d5748316dce98955"
+  ],
+  [
+    "src/core/independent-exam-expanded.js",
+    "381981c1bdfae458e53e814da4d78f13141557fe1192c23920000f3191be58d7"
+  ],
+  [
+    "src/core/independent-exam-final.js",
+    "866006c26a7138224679970522208abf482f26543e593d40bbc29cff3a7da348"
+  ],
+  [
+    "src/core/independent-exam.js",
+    "8e5da2954142be593b559d26ff490fe14dfe7edbbc22f4b7b8e902829027c51d"
+  ],
+  [
     "src/core/learning-diagram.js",
     "069cec8e4a1f60ab6d42fe7747a236e99ad3a1eed20c58c5653e804902dd31a8"
   ],
@@ -1100,15 +1116,51 @@ const ASSETS=[
   ],
   [
     "src/core/lesson-view.js",
-    "210f78d125be14a839ecd028f372eda0201b6185c2a2105d0cb10bd55074b9eb"
+    "c7bb5827b497cf0a58940ecf236fd0ccaa1e699d6856317a3e6c9b769f4b3e5a"
   ],
   [
     "src/core/module-view.js",
-    "ccc7b5481c34d760efcdb69cf72ef40b6cdacfd8cd9cf8e9fc152d84a1bc8c51"
+    "29456e5d0e75afa3024b996f0e9fccd7f2fc5efa1a56a2a75eb15b76d65646d8"
   ],
   [
     "src/core/modules.js",
     "cee72c27d5d97ae05b27b9e86dbecaf02870800e1933ce99dd61866b8c89864e"
+  ],
+  [
+    "src/core/narrative-30-depth-iv.js",
+    "7b06b205a4e4b4c36dfbb3730abc7f6651344e56e617bf7f96f0bdb2b9da288e"
+  ],
+  [
+    "src/core/narrative-30-depth-more.js",
+    "402dc6c5f4535fa9aefd0c811f50762526acba8f0bcf2f1a37a4270ecfd56d19"
+  ],
+  [
+    "src/core/narrative-30-ii.js",
+    "f95493c8720061de0558582ca7ea577f51cc1740b63e20d0988e31b71ac457a0"
+  ],
+  [
+    "src/core/narrative-30-iii.js",
+    "aeb47433e8f7625c9d03685b28dab46720fafc73a0edbaf8a3eaf229a20290b6"
+  ],
+  [
+    "src/core/narrative-30-iv.js",
+    "97a373dc6fd580753eda804a9c041a70b0f5a6fb9ee56998d1275cebd95b7bf1"
+  ],
+  [
+    "src/core/narrative-30-transfer.js",
+    "0aa48eb8779b077ba24d45731534558a87a006ff9a04c9bc64c11f864816e8c5"
+  ],
+  [
+    "src/core/narrative-30-v.js",
+    "0b16e894b0e1353b427cd47191ae6da2fd06d53c02fc4b73b04489b5a7b3614b"
+  ],
+  [
+    "src/core/narrative-30-vi.js",
+    "b089d08f97269e21669240fc9925e2aef98de0020d95818c584886e9f5edf6bd"
+  ],
+  [
+    "src/core/narrative-30.js",
+    "ab9ef3833e6cfb118dc39c193ba876d62ae75c60305fc3fed003fa2f03aa2c05"
   ],
   [
     "src/core/practice.js",
@@ -1132,7 +1184,7 @@ const ASSETS=[
   ],
   [
     "src/core/skill-control.js",
-    "1676c97e44c6fe0cd72f12c2ec93d54c8472bd70143128019292838e3fa7ecbb"
+    "256b16f0481e1b9302dec5136195c79d0afecd79f73dbb7016be8d8eb81333a3"
   ],
   [
     "src/core/skill-steps-data.js",
@@ -1160,7 +1212,7 @@ const ASSETS=[
   ],
   [
     "src/styles/main.css",
-    "015613ef30603bd32dc2adde08138a2f19d30a547503c20d9c69dc11845d8c9d"
+    "2d9025542e3f56ea43de06623970b136710c671c2f724633675de7b9b383b44e"
   ]
 ];
 // Generated release metadata is prepended by scripts/build-pwa.mjs.
