@@ -1,3 +1,4 @@
+import {boundedJSON} from './safe-json.js';
 import {independentBank as foundationBank} from './independent-exam-data.js';
 import {expandedLessonBank,moduleWorkBank} from './independent-exam-expanded.js';
 import {finalWorkBank} from './independent-exam-final.js';
@@ -25,7 +26,7 @@ export function normalizeIndependent(v,format='label'){
 export function gradeIndependent(field,value){return validString(value)&&!!value.trim()&&field.accepted.some(a=>normalizeIndependent(a,field.format)===normalizeIndependent(value,field.format));}
 export function parseIndependent(raw){
  if(typeof raw!=='string'||raw.length>LIMIT)throw Error('Неподходящий объём файла.');
- const x=JSON.parse(raw);if(!x||x.schema!==1||!x.attempts||typeof x.attempts!=='object'||Array.isArray(x.attempts))throw Error('Неизвестный формат.');
+ const x=boundedJSON(raw);if(!x||x.schema!==1||!x.attempts||typeof x.attempts!=='object'||Array.isArray(x.attempts))throw Error('Неизвестный формат.');
  const out=emptyIndependent();for(const [id,a] of Object.entries(x.attempts)){const form=byForm.get(id);if(!form||!a||!Array.isArray(a.answers)||a.answers.length!==form.fields.length||!a.answers.every(validString)||!validString(a.reason)||!(a.at===null||validTime(a.at))||!Array.isArray(a.criteria)||!a.criteria.every(i=>Number.isInteger(i)&&i>=0&&i<form.criteria.length)||new Set(a.criteria).size!==a.criteria.length||(a.at===null&&a.criteria.length)||(a.at!==null&&!complete(a)))throw Error('Некорректная запись '+id);
  // Objective result is a snapshot and must agree with the immutable bank.
  if(a.at===null?a.score!==null:!Number.isInteger(a.score)||a.score!==form.fields.filter((f,i)=>gradeIndependent(f,a.answers[i])).length)throw Error('Некорректная оценка '+id);

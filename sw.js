@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="3.0.0";
-const DIGEST="8462f8f33e7c79575f42a993";
+const RELEASE="3.0.1";
+const DIGEST="b6c6b8e6c535de1e23d41087";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -1028,7 +1028,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "e876134fbfed3e8ad02798fc51db6596464be49307fe8deaba7fecc09dfcaa8e"
+    "9def7e89cef8d86a160eda63c81d19ccb530a7705ac64a1fbb34ee6aa7864e48"
   ],
   [
     "manifest.webmanifest",
@@ -1036,7 +1036,7 @@ const ASSETS=[
   ],
   [
     "src/app.js",
-    "8d4eb8f1ca437e23141038cb20c3c7373fe9ba62d0facf6042f82b051d926100"
+    "6d5c4b31c65337745f3541ccaaf73f78265f3f819b06fd4466fe0fea7db59cce"
   ],
   [
     "src/core/answer-input.js",
@@ -1104,7 +1104,7 @@ const ASSETS=[
   ],
   [
     "src/core/independent-exam.js",
-    "8e5da2954142be593b559d26ff490fe14dfe7edbbc22f4b7b8e902829027c51d"
+    "8fe6ba22f9d451802692763363ad7ad7de5c263335d9b85027ce3f215d078813"
   ],
   [
     "src/core/learning-diagram.js",
@@ -1168,7 +1168,7 @@ const ASSETS=[
   ],
   [
     "src/core/progress.js",
-    "1deff35ab1dd1e68d5d42b92340dc18a26208485cc02212731461b8388915430"
+    "95cb3795dea327e978a8f6dce2f993e153ae43cd3194fce3a0cb3060f209a439"
   ],
   [
     "src/core/prompt.js",
@@ -1179,12 +1179,16 @@ const ASSETS=[
     "086d4f87954cd31dced1f9eb6d20b9bcd0b965eefd9af17056aebda69e1431da"
   ],
   [
+    "src/core/safe-json.js",
+    "74bb9f844d941c68fb7db9eeb2618913fbbff7d1a6073033f8a7195eedb7c844"
+  ],
+  [
     "src/core/skill-control-data.js",
     "2e3537b33fe25f1b352b914c3523b790578fc334d2fe0848c95d3bc6457cfed8"
   ],
   [
     "src/core/skill-control.js",
-    "256b16f0481e1b9302dec5136195c79d0afecd79f73dbb7016be8d8eb81333a3"
+    "77e265bec94ca9389495b6ebafe150c0e0b091e4d261febec4d1132a5a8709c8"
   ],
   [
     "src/core/skill-steps-data.js",
@@ -1222,6 +1226,7 @@ const CACHE=PREFIX+RELEASE+'-'+DIGEST;
 const urls=new Map(ASSETS.map(([path,hash])=>[new URL(path,SCOPE).href,hash]));
 const INDEX=new URL('index.html',SCOPE).href;
 const hex=buffer=>Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('');
+async function intact(response,hash){return !!response?.ok&&response.type!=='opaque'&&hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===hash;}
 async function verified(url,hash){
  const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});
  if(!response.ok||response.type==='opaque')throw Error('Missing asset: '+url);
@@ -1259,7 +1264,8 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE),response=await cache.match(key);
   // Never substitute a file from a different release, even online.
-  if(response)return response;
+  if(await intact(response,urls.get(key)))return response;
+  if(response)await cache.delete(key);
   try{const recovered=await verified(key,urls.get(key));await cache.put(key,recovered.clone());return recovered}catch{}
   return new Response('Автономный пакет повреждён. Не очищайте данные сайта: сохраните прогресс и восстановите пакет.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
  })());
@@ -1268,12 +1274,12 @@ self.addEventListener('fetch',event=>{
 // Readiness means that every required cache entry is present, not just that a worker exists.
 async function packageStatus(){
  const cache=await caches.open(CACHE);let present=0;const keys=[...urls.keys()];
- for(let i=0;i<keys.length;i+=12){const batch=await Promise.all(keys.slice(i,i+12).map(key=>cache.match(key)));present+=batch.filter(r=>r?.ok).length}
+ for(let i=0;i<keys.length;i+=12){const batch=await Promise.all(keys.slice(i,i+12).map(key=>cache.match(key).then(r=>intact(r,urls.get(key)))));present+=batch.filter(Boolean).length}
  return {type:'baza-package-status',release:RELEASE,present,total:keys.length};
 }
 async function repairPackage(){
  const cache=await caches.open(CACHE);let failed=0;
- for(const [key,hash] of urls){const existing=await cache.match(key);if(existing?.ok)continue;try{await cache.put(key,await verified(key,hash))}catch{failed++}}
+ for(const [key,hash] of urls){const existing=await cache.match(key);if(await intact(existing,hash))continue;if(existing)await cache.delete(key);try{await cache.put(key,await verified(key,hash))}catch{failed++}}
  return {...await packageStatus(),failed};
 }
 self.addEventListener('message',event=>{const type=event.data?.type;if(!['baza-package-status','baza-package-repair'].includes(type)||!event.ports?.[0])return;const port=event.ports[0];event.waitUntil((type==='baza-package-repair'?repairPackage():packageStatus()).then(result=>port.postMessage(result)).catch(()=>port.postMessage({type:'baza-package-status',release:RELEASE,error:true})));});
