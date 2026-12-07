@@ -1,17 +1,32 @@
 {
-  "id": "./",
+  "id": "/baza-russian/",
   "name": "БАЗА. Русский язык",
   "short_name": "Русский язык",
   "description": "Личный учебный кабинет. БАЗА. Базируем.",
   "lang": "ru",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/baza-russian/",
   "display": "standalone",
   "background_color": "#f3f0e9",
   "theme_color": "#f3f0e9",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

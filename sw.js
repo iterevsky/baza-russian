@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
 const RELEASE="3.0.1";
-const DIGEST="b6c6b8e6c535de1e23d41087";
+const DIGEST="bcf06cbde1dc7253d6bd0276";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -1032,7 +1032,7 @@ const ASSETS=[
   ],
   [
     "manifest.webmanifest",
-    "dac1221f2b3c112807e8f61abedea4a3c75b4d0c3cfe420929ba5f1387c21722"
+    "3bb34a713b3de78035b53238477da3b342ddc4ed97b62c989e54b77206155b4a"
   ],
   [
     "src/app.js",
