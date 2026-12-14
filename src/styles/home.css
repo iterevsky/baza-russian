@@ -228,3 +228,18 @@
 .app-tools #pwa-panel[hidden]{display:none}.app-tools #pwa-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:40px;color:var(--ink);font-weight:500}.app-tools #pwa-panel>summary::-webkit-details-marker{display:none}.app-tools #pwa-panel>summary::after{content:'+';color:var(--accent)}.app-tools #pwa-panel[open]>summary::after{content:'−'}.app-tools #pwa-panel .pwa-body{padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin:6px 0 0;overflow-wrap:anywhere}.app-tools #pwa-panel .pwa-actions{margin-top:8px;flex-wrap:wrap}.app-tools #pwa-panel .pwa-info{display:grid;gap:5px}.app-tools #pwa-panel .pwa-actions button{white-space:normal}.update-dot{display:none}.app-tools #pwa-panel[data-update="ready"] .update-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 @media print{.app-tools{display:none}}
 .app-tools{flex-wrap:wrap}.app-tools #pwa-panel{flex:1 1 12rem;min-width:0;max-width:100%;margin-left:auto}.app-tools #pwa-panel>summary{white-space:normal;overflow-wrap:anywhere}.app-tools #pwa-panel .pwa-body{min-width:0}.app-tools #pwa-panel .pwa-actions{min-width:0;max-width:100%;flex-shrink:1}
+
+/* Keep the destination and its one action together, including narrow devices. */
+.edition-home .product-first{font-size:1rem;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.edition-home #action,.edition-home #last,.edition-home #lastTitle{min-width:0;overflow-wrap:anywhere}
+.edition-home #start,.edition-home .minor-actions button,.edition-home .minor-actions a{min-height:44px}
+.edition-home .minor-actions a{display:inline-flex;align-items:center}
+.edition-home #start:focus-visible,.menu-resume:focus-visible,#app-back:focus-visible,#lesson-picker:focus-visible,#note:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:480px){
+ .edition-home .hero .glyph svg{width:clamp(55px,17vw,82px)}
+ .edition-home .hero .hero-main{gap:10px}
+ .edition-home .hero .last strong{font-size:19px;line-height:1.25}
+ .edition-home .hero .bottomline{padding-top:10px}
+ .edition-home .hero{gap:14px;padding-top:14px}
+ .edition-home .minor-actions{gap:6px 12px}
+}

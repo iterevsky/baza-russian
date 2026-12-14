@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="3.0.1";
-const DIGEST="bcf06cbde1dc7253d6bd0276";
+const RELEASE="3.1.0";
+const DIGEST="20401499770fb59465eee40c";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -64,7 +64,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/capital-letters.json",
-    "37d2b7434a8d318e3a3c23ff4b0ccef9fe378f3c4b49595967367c046ca0597a"
+    "807a0746d51b52d447aa23fcf48f2e2a4e7782a0fcdadbf89d345f4209cc4b16"
   ],
   [
     "content/lessons/clarification.json",
@@ -84,7 +84,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/complication-types.json",
-    "d78cb07f4faf500dca27cc79ab27cba02333c9f39a6ee0b146002304daa697a7"
+    "08aa801efd2a7b5c9ec78bc1e757c84b5ecf18136503889bd2a79a6b6ac888fc"
   ],
   [
     "content/lessons/coordinate-common.json",
@@ -96,7 +96,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/coordinate-relations.json",
-    "4251c1b2af5fb71043cfb13d769b5fae7413af674846b3ce2ad895eefc648acd"
+    "1291186e0e2ecf388619ae552fb5bca2706e6ed5297f4f5609093184dae5971c"
   ],
   [
     "content/lessons/coordinate-structure.json",
@@ -120,7 +120,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/detached-circumstances.json",
-    "0d8633c7aa742e3956408ca2d3f632ee769d54b867c08421cc985291a2faeef7"
+    "8a77db6936daf5f036a816a6d5428efd9938896b11a6e77c34a720ece2176b2f"
   ],
   [
     "content/lessons/detached-definitions.json",
@@ -132,7 +132,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/dictionary-vocabulary.json",
-    "bf6691e3316b73ffde9ee73ddb0badbceec889ec6bbef727ac27866535b0a65f"
+    "fa4063a291aaeca163141b8666b79712d8c2cd3d1931c1202a0f6895b091c452"
   ],
   [
     "content/lessons/dictionary-yo.json",
@@ -152,7 +152,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/end-basic.json",
-    "d801a828defa6729264e0a0a22b82935b1e943644972fa6f86428d8b29cbcfc7"
+    "5bd8d0884f93e33c1ba9fd5d507ca7c7efd2566c4fe7f2bad0c6925194e40a73"
   ],
   [
     "content/lessons/end-ellipsis.json",
@@ -172,7 +172,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/functional-styles.json",
-    "55545e2261de1b0d194f9a05caed1d0b1b95a72530fc8ef4a02abff63867b7e3"
+    "7ddfb88d35454c1a73b4ccdf924d6258e65efb27d0ac2b8a0069a9e0adcf9be9"
   ],
   [
     "content/lessons/gerund-punctuation.json",
@@ -180,7 +180,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/historical-changes.json",
-    "e8f302ad8fa1a36bacb76cf1ce36e20e3f24cb50e07b09baa060dc44d0b3622a"
+    "c0c7525358eb78f25d5e91cbc18d1dd588d89c14ead0c1130e02056805d4ebd2"
   ],
   [
     "content/lessons/homogeneity-syntax.json",
@@ -212,7 +212,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/idioms.json",
-    "ee99c171c71c17966c3b543f40f007973e7301a20d5a47154a26d9cfff81aa58"
+    "5f1cdf945977f5e3fae7f5e633f7c9d99862c44eeac4e8e5b72d06049204b945"
   ],
   [
     "content/lessons/incomplete.json",
@@ -344,7 +344,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/oral-speech-discussion.json",
-    "e1bd3c7ce0d2c68ad87f5969ff9d567b7afedf9fa5e590ba91af96d54b3d6757"
+    "c60768c06dc97694fd074ef462474c98bd7b3aa613e6c558274f2377dd256ce3"
   ],
   [
     "content/lessons/paronyms-collocation.json",
@@ -352,7 +352,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/participle-construction-norms.json",
-    "3745b74f34548612159ff21af7797e698e599d21682f95c2aa8c651615329eaa"
+    "11d36d1e5cec9a5c64e6c3382ee6ca1338e9bbe8014394a681c7bec9c06f14b7"
   ],
   [
     "content/lessons/participle-punctuation.json",
@@ -376,7 +376,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/prefix-spelling.json",
-    "5e31d00ad9efca42af3ab61c0d066e6d8380585662a95fcb8a96059cc3cd7389"
+    "d6a1cc0f80bfc85b97a0cc35287344be22e1f3aa004de90fff1754e3bd36c346"
   ],
   [
     "content/lessons/pronoun-morphology.json",
@@ -396,11 +396,11 @@ const ASSETS=[
   ],
   [
     "content/lessons/public-science-writing.json",
-    "4d2b0220208a4130c97a1be11060cfcdba66af63fb71ed7d962d18e275528260"
+    "158f378c4e7779ae26c05c608ae00e5db490b2a78321425f7f539cb581fc256e"
   ],
   [
     "content/lessons/punctuation-variation.json",
-    "6c024c98aaf89bf319d85f022caf927a4ae9c3fc7e3c46038f8422df83847a13"
+    "00eb8d3aa27fd97d8e6865c9e270cbbb84b33ce57147e44edfc1c85b513bdacd"
   ],
   [
     "content/lessons/reasoning-counterarguments.json",
@@ -420,7 +420,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/root-vowels.json",
-    "82175b38af96a634bf90397aa738f5baf7ff13b19399d08d0807fb0d411e0a5f"
+    "134732e58cb601af377792bee529b037f92b09726f4b5879bca66f1005e7c843"
   ],
   [
     "content/lessons/russian-language-history.json",
@@ -436,7 +436,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/secondary-attribute.json",
-    "2e8e9a564cf2cfb34a9c16ba072ae7d63ebc2c4a53d60075ca7e1e805fe0e7c8"
+    "670c1328d7bdbbd228b88905fac667dab2282b037d5c5f6fb8b1b4b74db51a39"
   ],
   [
     "content/lessons/sentence-analysis.json",
@@ -444,11 +444,11 @@ const ASSETS=[
   ],
   [
     "content/lessons/sentence-rhythm.json",
-    "d35f56ed65c26ce6494a372f66fc07c308952576a337a8ae81bc22ce9301484e"
+    "a260f70a7ceaef07aef754ab4779136cb41e1b127954e5115c8ac5d423f7135a"
   ],
   [
     "content/lessons/separators.json",
-    "ba8024ebb8fec82c64d42c00fcfd55c5fb4788e3cb768159b54b3171662296de"
+    "096701f08e69b487d3a72129d25be07f079965db344ccc9581dba9ffd513a792"
   ],
   [
     "content/lessons/service-word-spelling.json",
@@ -532,7 +532,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/verb-government.json",
-    "dd8eb37aa7001d31b936bf0a6d9b1aacbb4e1556eb6a9b38b1bb2b154ff3edd6"
+    "e0dec676c2eee92d22e5312f73a9df165bbb75516d12cc5bd6b2f1c2c5528e71"
   ],
   [
     "content/lessons/verb-morphology.json",
@@ -544,7 +544,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/verbal-economy.json",
-    "65c5742157c458a802c66929e5d0b5504936a62e393b37481e27484e933a2b00"
+    "6d0cf6d75dcb981ac3e716890c02c281b6995f17163d4307eb698db0fd214676"
   ],
   [
     "content/lessons/vowels-consonants.json",
@@ -996,7 +996,7 @@ const ASSETS=[
   ],
   [
     "content/runtime-index.json",
-    "9279aa31686a31a46f1e79478e9714d73a0e1c09c452d1ae4330ba3dbde360df"
+    "97efa7976d9bb2b8e70acb5ee5e354abe3ec47a2faf959fc11204199daec2b87"
   ],
   [
     "content/tips.json",
@@ -1028,7 +1028,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "9def7e89cef8d86a160eda63c81d19ccb530a7705ac64a1fbb34ee6aa7864e48"
+    "35f95fe2879b2757661f2213c98df6abb3d3c599d2220136fc748973df77c7c5"
   ],
   [
     "manifest.webmanifest",
@@ -1036,7 +1036,7 @@ const ASSETS=[
   ],
   [
     "src/app.js",
-    "6d5c4b31c65337745f3541ccaaf73f78265f3f819b06fd4466fe0fea7db59cce"
+    "29d7f1b36bb9f8b7104d6bd05163fd4a7b0ec0ef6cda044f0bf2ead58a1a565d"
   ],
   [
     "src/core/answer-input.js",
@@ -1088,7 +1088,7 @@ const ASSETS=[
   ],
   [
     "src/core/home.js",
-    "6b6fdde82d046352d1ebcb3f93dfc52ee892de0f33469c56e22cdcffc6fc4e1a"
+    "57b85bbd1268a57589dbcf4df2144b65e68bf1ad08218192e94c1c808d001971"
   ],
   [
     "src/core/independent-exam-data.js",
@@ -1107,16 +1107,20 @@ const ASSETS=[
     "8fe6ba22f9d451802692763363ad7ad7de5c263335d9b85027ce3f215d078813"
   ],
   [
+    "src/core/introductory-pilot.js",
+    "f921a7bd5b8ebd50c377f9df25942fafa1e950747481d39be6a8e4231938b237"
+  ],
+  [
     "src/core/learning-diagram.js",
     "069cec8e4a1f60ab6d42fe7747a236e99ad3a1eed20c58c5653e804902dd31a8"
   ],
   [
     "src/core/learning-path.js",
-    "239db4db65d5b2a0bbb1c6aff054f76297023f768dc9a1de4658f6b21eb7c913"
+    "dd5265e753930eadd174d2a51dd239b0551a66c2c28b478447c3eea96980dd63"
   ],
   [
     "src/core/lesson-view.js",
-    "c7bb5827b497cf0a58940ecf236fd0ccaa1e699d6856317a3e6c9b769f4b3e5a"
+    "2e3c00e2d853e2c64fc033a8cfc1db3b13d0798aa467ec2ffd83390a2fce5710"
   ],
   [
     "src/core/module-view.js",
@@ -1128,23 +1132,23 @@ const ASSETS=[
   ],
   [
     "src/core/narrative-30-depth-iv.js",
-    "7b06b205a4e4b4c36dfbb3730abc7f6651344e56e617bf7f96f0bdb2b9da288e"
+    "34b3fe26ecc8e0831bf07c9d717bb093a7c3934c73115fd8959d88da838af20d"
   ],
   [
     "src/core/narrative-30-depth-more.js",
-    "402dc6c5f4535fa9aefd0c811f50762526acba8f0bcf2f1a37a4270ecfd56d19"
+    "1b70fdf8d282f9cbd414ddd768b9045b2511a0fb419fa8d67ad131e1f1b500f8"
   ],
   [
     "src/core/narrative-30-ii.js",
-    "f95493c8720061de0558582ca7ea577f51cc1740b63e20d0988e31b71ac457a0"
+    "89385d76df008cf00babb29efafb99717b086a13b06b350d0fc58d8af8e31dba"
   ],
   [
     "src/core/narrative-30-iii.js",
-    "aeb47433e8f7625c9d03685b28dab46720fafc73a0edbaf8a3eaf229a20290b6"
+    "54b7ed7fd34ae5a99e1d618fad0f5a53c540f789954ac9da81b31821bf0368c0"
   ],
   [
     "src/core/narrative-30-iv.js",
-    "97a373dc6fd580753eda804a9c041a70b0f5a6fb9ee56998d1275cebd95b7bf1"
+    "128c74a2c9b0eddcb02d5c3a587010276fb873f05f64e1fa3f0d0f209658035b"
   ],
   [
     "src/core/narrative-30-transfer.js",
@@ -1152,15 +1156,15 @@ const ASSETS=[
   ],
   [
     "src/core/narrative-30-v.js",
-    "0b16e894b0e1353b427cd47191ae6da2fd06d53c02fc4b73b04489b5a7b3614b"
+    "d3368eb0b552a6095621082a25d989aee9523ada25ba7e09afb3ac68d172ae16"
   ],
   [
     "src/core/narrative-30-vi.js",
-    "b089d08f97269e21669240fc9925e2aef98de0020d95818c584886e9f5edf6bd"
+    "b47ae99069bddc63a4500f5c0d7bed4c59b04971edc4982fb26c2bb0be7347d5"
   ],
   [
     "src/core/narrative-30.js",
-    "ab9ef3833e6cfb118dc39c193ba876d62ae75c60305fc3fed003fa2f03aa2c05"
+    "de2f81eee4df4ab07c9011011dd59f2165cefaf589743095454dc153e731146f"
   ],
   [
     "src/core/practice.js",
@@ -1203,6 +1207,14 @@ const ASSETS=[
     "7b5a4a4f268fa7f4da221082f3e572a1c3d3a1ecc9724762b11a2f6491690d21"
   ],
   [
+    "src/core/visual-example.js",
+    "45facd412123687d2f9772b6ce1027699469affa3e373b6682ad95e014b793d1"
+  ],
+  [
+    "src/core/visual-examples.js",
+    "1998b285e6add9c373cb179e5b35313c366219987fbdf44723d823460879cbc4"
+  ],
+  [
     "src/portrait.js",
     "bcfa0356f7a10d6dc0da779d64945ab238b1710bfb90d7c4359a5c486daa5d33"
   ],
@@ -1212,11 +1224,11 @@ const ASSETS=[
   ],
   [
     "src/styles/home.css",
-    "cabab21fc64e53a2814ab2ba5b9e684c82f6c40ca40105e9b47fff572facf2e1"
+    "38539733e7ae59d6b3b5e3105a09d3eb9844cfe8660d6d1099e34aea78e42584"
   ],
   [
     "src/styles/main.css",
-    "2d9025542e3f56ea43de06623970b136710c671c2f724633675de7b9b383b44e"
+    "622196e601108d36d5dd9f9c3374f5d6a895f556b4e8c42a6c281d0a361b78a4"
   ]
 ];
 // Generated release metadata is prepended by scripts/build-pwa.mjs.

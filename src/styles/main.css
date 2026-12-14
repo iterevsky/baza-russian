@@ -143,3 +143,41 @@ html[data-reading-size=large] .article p:not(.skill-note):not(.skill-position),h
 
 /* 3.0: reading is primary; optional orientation does not take over the first screen. */
 .article .learning-goals summary{font:600 1rem/1.4 var(--sans);cursor:pointer}.article .baseline-start summary{font:600 .92rem/1.45 var(--sans);cursor:pointer}.article .baseline-start{margin:.8rem 0}.article .baseline-start[open] summary{margin-bottom:1rem}
+
+/* Editorial pilot 07.08, isolated to its inline comparison. */
+.intro-pilot{margin:1.35rem 0;padding:clamp(.85rem,2.4vw,1.35rem);border:1px solid var(--line);border-radius:6px;background:var(--paper);min-width:0;max-width:100%;container-type:inline-size}
+.intro-pilot h3{font:500 clamp(1.2rem,4.5vw,1.48rem)/1.25 var(--serif);margin:0 0 .65rem}
+.intro-pilot p{margin:.65rem 0}
+.intro-pilot-prompt{margin:.55rem 0 .9rem;padding-inline-start:1.35rem;font:1.13rem/1.58 var(--serif)}
+.intro-pilot-reveal>summary{cursor:pointer;font-weight:650;padding:.55rem .25rem;min-height:44px;text-decoration:underline;text-underline-offset:.24em}
+.intro-pilot-reveal>summary:focus-visible{outline:2px solid var(--accent);outline-offset:.12rem}
+.intro-pilot-grid{display:grid;grid-template-columns:1fr;gap:.7rem;margin:.55rem 0;min-width:0}
+.intro-pilot-card{min-width:0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:4px}
+.intro-pilot-card h4{font:650 .93rem/1.4 var(--sans);margin:0}
+.intro-pilot-sentence{font:500 1.16rem/1.75 var(--serif)}
+.intro-pilot-subject,.intro-pilot-predicate,.intro-pilot-aside{text-decoration-line:underline;text-underline-offset:.23em;text-decoration-thickness:from-font;text-decoration-skip-ink:none}
+.intro-pilot-predicate{text-decoration-style:double}.intro-pilot-aside{text-decoration-style:dashed}
+.intro-pilot-card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem .65rem;align-items:baseline}
+.intro-pilot-card dt{font-weight:650}.intro-pilot-card dd{margin:0;overflow-wrap:break-word}
+.intro-pilot-key{color:var(--muted);font-size:.9rem}
+@container (min-width:530px){.intro-pilot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.intro-pilot-card{break-inside:avoid}}
+
+/* Course examples: a visual distinction backed by words, not by colour alone. */
+.lesson-lens{box-sizing:border-box;min-width:0;margin:1.4rem 0;padding:clamp(.8rem,2vw,1.25rem);border:1px solid var(--line);border-inline-start:.25rem solid var(--ink);border-radius:6px;background:var(--paper);container-type:inline-size;scroll-margin-top:5rem}
+.lesson-lens h2{font:500 clamp(1.2rem,3.4vw,1.55rem)/1.25 var(--serif);margin:0 0 .45rem}
+.lesson-lens h3{font:650 1rem/1.4 var(--sans);margin:.3rem 0}
+.lesson-lens p{margin:.35rem 0;overflow-wrap:anywhere}
+.lesson-lens summary{cursor:pointer;box-sizing:border-box;min-height:44px;padding:.55rem .12rem;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.lesson-lens summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lesson-lens-cases{margin:.4rem 0 .8rem;padding-inline-start:1.65rem;display:grid;gap:.55rem}
+.lesson-lens-card{border:1px solid var(--line);padding:.6rem .7rem;border-radius:4px;min-width:0}
+.lesson-lens-card::marker{font-weight:700}
+.lesson-lens-sample{font:500 1.12rem/1.55 var(--serif);white-space:pre-line}
+.lesson-lens-focus{color:inherit;background:none;font-weight:750;text-decoration:underline;text-underline-offset:.22em}
+.lesson-lens-transfer{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.55rem}
+@container (min-width:590px){.lesson-lens-compare,.lesson-lens-decision{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.1rem}}
+@media print{.lesson-lens{break-inside:auto}.lesson-lens-card{break-inside:avoid}}
+.lesson-shortcuts{display:flex;flex-wrap:wrap;gap:.25rem .85rem;margin:1rem 0;align-items:center}
+.lesson-shortcuts :is(a,button){display:inline-flex;align-items:center;padding:0 .2rem;min-height:44px;font:600 .93rem/1.4 var(--sans);color:var(--accent-ink,var(--accent));text-decoration:underline;text-underline-offset:.23em}
+@media print{.lesson-shortcuts{display:none}}
