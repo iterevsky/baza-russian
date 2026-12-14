@@ -1,14 +1,26 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="3.1.0";
-const DIGEST="20401499770fb59465eee40c";
+const RELEASE="3.3.0";
+const DIGEST="42b57dad93764bb1142b8a37";
 const ASSETS=[
   [
     "content/ai-goals.js",
     "a45095f36a5fb3be7050076eea0397e9b5753333ee2a8e89bf4530ce9e583ae6"
   ],
   [
+    "content/atlas.json",
+    "5c1a5a496ca8969f6aafd9fb6fd57ca38bf016137eb282dd71e9af8fbbfbdfcb"
+  ],
+  [
+    "content/capstones.json",
+    "b57d21560e735bf5ed2b1b47b14fbaa4521e71994a64c1628e9939080a6b66c0"
+  ],
+  [
     "content/catalog.json",
     "20a54a75db8dd4d2df1b535468d1536f465a733b39a193f9e1e57c9d3d4e4fdd"
+  ],
+  [
+    "content/guided-lessons.json",
+    "92e4d8f273ce7162c44f7ac16574ec98f9f4c609feca9e08c276b0161ba2f854"
   ],
   [
     "content/lessons/addresses.json",
@@ -1028,15 +1040,19 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "35f95fe2879b2757661f2213c98df6abb3d3c599d2220136fc748973df77c7c5"
+    "ab74ea6321f8ca2a1dcf9c9ecccad5296ecb35f80cd954306899fb2f8c12d08d"
   ],
   [
     "manifest.webmanifest",
     "3bb34a713b3de78035b53238477da3b342ddc4ed97b62c989e54b77206155b4a"
   ],
   [
+    "reference.html",
+    "5a7ae5b0febcbb55e303e566693736d946787b09a48d9324292281cba8783395"
+  ],
+  [
     "src/app.js",
-    "29d7f1b36bb9f8b7104d6bd05163fd4a7b0ec0ef6cda044f0bf2ead58a1a565d"
+    "a88a4932180b51d35478b15156b8d6607ae5a1b1f88bd30fcce4f0c9836fd634"
   ],
   [
     "src/core/answer-input.js",
@@ -1045,6 +1061,10 @@ const ASSETS=[
   [
     "src/core/assessment.js",
     "f7461338afd0d253592d3b0aa5675abe067363e259c8e98051a0ff60d88cbea8"
+  ],
+  [
+    "src/core/atlas.js",
+    "c6d4670ee95eeb1c492bf6c847608c1834b8dbd6858043b82ccb3716b7e2f5e9"
   ],
   [
     "src/core/catalog-ui.js",
@@ -1081,6 +1101,10 @@ const ASSETS=[
   [
     "src/core/focus.js",
     "ec349255fabec44db6eeedc948bb5caa303296e533cb6e20b655bd371e022bbf"
+  ],
+  [
+    "src/core/guided.js",
+    "28d3f3cb8586ae41e7a94fc3ba941d2beed02d1508d44d7cb4733c1f42433eef"
   ],
   [
     "src/core/history.js",
@@ -1215,6 +1239,10 @@ const ASSETS=[
     "1998b285e6add9c373cb179e5b35313c366219987fbdf44723d823460879cbc4"
   ],
   [
+    "src/guided-app.js",
+    "4ec124e548ef60ef3836e7beeb253da50aff041a8805f743aaf75f460075e6fe"
+  ],
+  [
     "src/portrait.js",
     "bcfa0356f7a10d6dc0da779d64945ab238b1710bfb90d7c4359a5c486daa5d33"
   ],
@@ -1223,12 +1251,20 @@ const ASSETS=[
     "36e1b97030ae7b12b7d8c24a122295204e26aaddef69bba7d281b727e6fbc563"
   ],
   [
+    "src/styles/guided.css",
+    "15aee4073ebb779b2a843a89dcb31e2b2749e7c2f724af5d0e242a8593353e2e"
+  ],
+  [
     "src/styles/home.css",
     "38539733e7ae59d6b3b5e3105a09d3eb9844cfe8660d6d1099e34aea78e42584"
   ],
   [
     "src/styles/main.css",
     "622196e601108d36d5dd9f9c3374f5d6a895f556b4e8c42a6c281d0a361b78a4"
+  ],
+  [
+    "src/styles/reference-return.css",
+    "43939453741e9d974cf8c8f24441a867568525f3494ebc01c672b47dc6ac6069"
   ]
 ];
 // Generated release metadata is prepended by scripts/build-pwa.mjs.

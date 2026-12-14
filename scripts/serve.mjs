@@ -11,6 +11,7 @@ export function assetPath(raw){
  const pathname=raw.split('?')[0];let path;
  try{path=decodeURIComponent(pathname)}catch{return null}
  if(path==='/'||path==='/index.html')return 'index.html';
+ if(path==='/reference.html')return 'reference.html';
  if(!path.startsWith('/')||path.includes('\\')||path.includes('\0')||path.split('/').some(x=>x==='.'||x==='..'))return null;
  const file=path.slice(1);
  return /^(?:sw\.js|manifest\.webmanifest|src\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:js|css)|content\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:json|js)|icons\/[a-z0-9-]+\.(?:png|ico)|icons\/pushkin-1827\.jpg)$/.test(file)?file:null;

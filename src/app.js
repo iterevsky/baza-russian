@@ -114,7 +114,17 @@ function closeMenu(){if(menu.open)menu.close();menuButton.setAttribute('aria-exp
 function dismissMenu(){if(navigation?.current()?.menu){navigation.back()}else closeMenu()}
 menuButton.addEventListener('click',()=>{if(menu.open){dismissMenu();return}viewport();if(navigation)navigation.commit({...navigation.current(),menu:true});menu.showModal();menuButton.setAttribute('aria-expanded','true')});
 $('#mobile-menu-close').addEventListener('click',dismissMenu);menu.addEventListener('cancel',e=>{if(navigation?.current()?.menu){e.preventDefault();dismissMenu()}});menu.addEventListener('close',()=>menuButton.setAttribute('aria-expanded','false'));menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissMenu()}});$('#mobile-nav').addEventListener('click',e=>{if(e.target.closest('button[data-go],button[data-lesson]')){menuReplacing=!!navigation?.current()?.menu;closeMenu()}});window.matchMedia?.('(max-width:680px)')?.addEventListener?.('change',()=>{if(menu.open)dismissMenu()});
-const versionInfo=$('.version-info p');if(versionInfo)versionInfo.textContent='Версия '+(document.documentElement.dataset.release||'3.1.0')+'. Наглядные разборы и самопроверки во всех '+course.lessons.length+' уроках.';
+const versionInfo=$('.version-info p');if(versionInfo)versionInfo.textContent='Версия '+(document.documentElement.dataset.release||'3.3.0')+'. Здесь сохранены материалы справочника: '+course.lessons.length+' исходных уроков. Номера в нём отличаются от основной программы.';
+const guideLink=document.querySelector('#guide-return');
+if(guideLink&&window.location?.href){
+ const loc=new URL(window.location.href),id=loc.searchParams.get('lesson'),mode=loc.searchParams.get('mode'),ret=loc.searchParams.get('from');
+ if(mode==='backup'){screen='profile';render();}
+ if(course.lessons.some(l=>l.id===id)){
+  if(['lesson','practice','check'].includes(ret))guideLink.href='./#'+encodeURIComponent(id)+'/'+ret;
+  if(['lesson','profile','practice'].includes(mode)){bindLesson(id);screen=mode;render();}
+ }
+}
+if(guideLink)guideLink.hidden=false;
 const initialRoute=route();const hadRoute=window.history?.state?.baza==='baza-russian';navigation=createNavigation(window,'baza-russian',{...initialRoute,screen:'home'},r=>void restoreRoute(r),window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true);if(navigation){if(!hadRoute&&initialRoute.screen!=='home')navigation.commit(initialRoute);else if(hadRoute)void restoreRoute(navigation.current())}
 $('#app-back').addEventListener('click',()=>{if(navigation?.canBack()){navigation.back();return}if(screen!=='home')go('home')});
 

@@ -7,7 +7,7 @@ async function files(dir){const result=[];for(const entry of await readdir(new U
 const pkg=JSON.parse(await read('package.json'));
 const course=await loadCourse(async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))}));
 await writeFile(new URL('content/runtime-index.json',root),JSON.stringify(courseIndex(course)));
-const paths=['index.html','manifest.webmanifest',...await files('src'),...await files('content'),...await files('icons')].sort();
+const paths=['index.html','reference.html','manifest.webmanifest',...await files('src'),...await files('content'),...await files('icons')].sort();
 const assets=await Promise.all(paths.map(async path=>[path,sha(await read(path))]));
 const template=await read('scripts/sw-template.js');
 const digest=sha(JSON.stringify(assets)+template.toString()).slice(0,24);
