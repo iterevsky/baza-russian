@@ -1,208 +1,241 @@
 import {loadCourseIndex} from './core/content.js';
 import {learningPath} from './core/learning-path.js';
-import {KEY,href,resolve,validateCapstones} from './core/guided.js';
-import {ATLAS_KEY,buildAtlas,countChecked,readProgress,searchAtlas} from './core/atlas.js';
+import {KEY,validateCapstones} from './core/guided.js';
+import {ATLAS_KEY,buildAtlas,searchAtlas} from './core/atlas.js';
+import {WALK_KEY,names,URLFor,sideURL,routeFor,buildWalk,answerOK,readyWriting,itemEmpty,counted,pillText,readWalk} from './core/walk.js';
 
-const $=s=>document.querySelector(s),main=$('#main'),status=$('#status');
+const $=s=>document.querySelector(s),main=$('#main'),owns=(o,k)=>Object.hasOwn(o,k);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={lesson:'Разбор',practice:'Задание',check:'Сверка'};
-const primary=(url,caption)=>`<a class="primary" href="${esc(url)}">${esc(caption)} <span aria-hidden="true">→</span></a>`;
-const courseURL=(id,stage='lesson')=>href(id,stage);
-const sideURL=l=>l.kind==='extra'||l.kind==='case'?'#'+l.kind+'/'+encodeURIComponent(l.id):href(l.id);
-let model,path,book,state,sections,capstones,rendered='',loadedRaw=null,legacyRaw=null,blocked=false,damaged=false;
-document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();});
-function save(replaceDamaged=false){
+const a=(url,caption,id='',primary=false)=>'<a '+(id?'id="'+id+'" ':'')+'class="'+(primary?'primary':'quiet')+'" href="'+esc(url)+'">'+esc(caption)+(primary?'<span aria-hidden="true">→</span>':'')+'</a>';
+const note=t=>$('#status').textContent=t;
+let model,path,book,sections,walk,capstones,state,aliases,hints,loadedRaw=null,priorKey=null,priorRaw=null,blocked=false,rendered='',activateTask=false;
+let searchText='',searchOrigin='',searchY=0;
+const SEARCH='baza-russian-search-return-v1';
+try{
+ const s=JSON.parse(sessionStorage.getItem(SEARCH));if(s&&typeof s.text==='string'&&s.text.length<=120&&typeof s.origin==='string'&&s.origin.length<=150&&Number.isFinite(s.y)){searchText=s.text;searchOrigin=s.origin;searchY=Math.max(0,s.y)}
+}catch{}
+function rememberSearch(){try{sessionStorage.setItem(SEARCH,JSON.stringify({text:searchText,origin:searchOrigin,y:searchY}))}catch{}}
+const get=id=>state.items[id]??(state.items[id]=itemEmpty());
+const home=()=>state.last??{id:path[0].id,focus:'lesson'};
+const resumeURL=()=>URLFor(home().id);
+const preview=id=>'#view/'+encodeURIComponent(id);
+const routeTo=id=>id===home().id?resumeURL():preview(id);
+const title=id=>model.titleById(id);
+const pill=id=>{const t=pillText(state.items[id],walk[id]);return t?'<span class="tag">'+esc(t)+'</span>':''};
+const modelLink=r=>r.kind==='extra'||r.kind==='case'?sideURL(r.kind,r.id):routeTo(r.id);
+const score=ls=>ls.filter(l=>counted(state.items[l.id],walk[l.id])).length;
+const count=ls=>ls.filter(l=>walk[l.id].tasks.length).length;
+function save(){
  try{
-  if((blocked&&!(replaceDamaged&&damaged))||localStorage.getItem(ATLAS_KEY)!==loadedRaw||
-   (loadedRaw===null&&localStorage.getItem(KEY)!==legacyRaw)){
-   blocked=true;
-   status.textContent='В другой вкладке изменился прогресс или сохранилась повреждённая копия. Ответ останется в этой вкладке. Скачайте его перед обновлением страницы.';
-   return false;
+  if(blocked||localStorage.getItem(WALK_KEY)!==loadedRaw||loadedRaw===null&&priorKey&&localStorage.getItem(priorKey)!==priorRaw){
+   blocked=true;note('Прогресс изменился в другой вкладке или не прочитался. Скачайте текущую копию перед обновлением.');return false;
   }
-  const raw=JSON.stringify(state);localStorage.setItem(ATLAS_KEY,raw);loadedRaw=raw;blocked=false;damaged=false;return true;
- }catch{status.textContent='Браузер не сохранил прогресс. Скачайте копию перед закрытием.';return false}
+  const raw=JSON.stringify(state);localStorage.setItem(WALK_KEY,raw);loadedRaw=raw;return true;
+ }catch{note('Не удалось записать прогресс. Скачайте копию перед закрытием.');return false}
 }
-function item(id){return state.items[id]??={draft:'',checks:[],done:false}}
-function start(){return state.last??{id:path[0].id,stage:'lesson'}}
-function resumeLabel(stage){return {lesson:'Продолжить разбор',practice:'Продолжить задание',check:'Вернуться к сверке'}[stage]}
-function stageLabel(id){const x=state.items[id];return x?.done?'Сверено':x?.checks.length?'Частично сверено':x?.draft?.trim()?'Черновик':''}
-function mark(id){const t=stageLabel(id);return t?`<small class="mark">${esc(t)}</small>`:''}
-function title(l){return model.lessons.get(l.id).number+' · '+l.title}
-function renderDemo(id){
+function take(id,focus){state.last={id,focus};$('#learn').href=resumeURL();return save()}
+const saveAt=route=>route.page==='lesson'&&!route.preview?take(route.id,'task'):save();
+const source=s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label??s.title)+'</a>';
+function homePage(){
+ const started=!!state.last;
+ main.innerHTML='<section class="cover"><div><p class="label">БАЗА. Учебник для взрослых</p><h1>Русский язык<span>.</span></h1><p class="cover-lead">Вспомнить, как устроен язык, и писать так, чтобы вас понимали.</p><div class="home-action">'+a(resumeURL(),started?'Продолжить':'Начать с первого урока','resume',true)+'<p>'+(started?'<span class="subtle">Ваш урок:</span> '+esc(title(home().id)):'Сначала знакомая фраза. Сразу после неё короткое задание.')+'</p></div></div><div class="cover-mark" aria-hidden="true">Ё<span>А</span></div></section><div class="home-links"><a href="#program"><strong>Оглавление</strong><span>Все темы и поиск →</span></a><a href="./reference.html"><strong>Справочник</strong><span>Теория и прежние работы →</span></a></div>';
+}
+function programPage(){
+ const id=home().id,section=model.lessons.get(id).sectionId;
+ main.innerHTML='<p class="label">Учебный маршрут</p><h1>Оглавление</h1><p>Откройте любую тему или продолжите с вашего места.</p>'+a(resumeURL(),state.last?'Продолжить':'Начать с первого урока','resume',true)+
+ '<div class="finder"><label for="find">Найти тему или пример</label><div class="search-row"><input type="search" id="find" maxlength="120" autocomplete="off" placeholder="Например: в течение, н или нн, ;"><button id="clear-search" type="button" class="quiet" hidden>Очистить</button></div><p class="subtle" role="status" id="result-count"></p></div><div id="results" hidden></div><div id="chapters"><div class="progress-info"><b>'+score(path)+' из '+count(path)+' уроков с проверяемым ответом решено</b><p>Сверка своего текста и прежние отметки в этот счёт не входят.</p></div>'+
+ sections.map((s,i)=>{
+  const ls=path.filter(l=>s.id===l.sectionId);
+  return '<details class="chapter" '+(s.id===section?'open':'')+'><summary><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(model.sectionTitles[s.id])+'</b><small>'+score(ls)+' / '+count(ls)+'</small></summary><ol start="'+model.lessons.get(ls[0].id).number+'">'+ls.map(l=>'<li><a '+(l.id===id?'aria-current="step" ':'')+'href="'+routeTo(l.id)+'">'+esc(l.title)+'</a>'+pill(l.id)+'</li>').join('')+'</ol><p><a href="#capstone/'+esc(s.id)+'">Итоговая письменная работа</a></p></details>';
+ }).join('')+'<p class="extra-link"><a href="#extras">Факультативы и история языка →</a></p></div>';
+ const find=$('#find'),results=$('#results'),chapters=$('#chapters'),clear=$('#clear-search');
+ function search(){
+  const query=searchText=find.value.trim(),key=query.toLowerCase().normalize('NFC').replace(/\s+/gu,' ');
+  const picks=aliases&&owns(aliases,key)?aliases[key]:null;
+  const matches=picks?picks.map(id=>model.records.find(r=>r.id===id)).filter(Boolean):searchAtlas(model.records,query);
+  const text=hints&&owns(hints,key)?hints[key]:null;
+  chapters.hidden=!!query;results.hidden=!query;clear.hidden=!query;
+  $('#result-count').textContent=query?(matches.length?'Найдено: '+matches.length+(matches.length>24?'. Показаны первые 24.':'.'):'Ничего не нашли. Попробуйте слово из примера или название темы.'):'';
+  results.innerHTML=query?(text&&matches.length?'<p class="search-tip">'+esc(text)+'</p>':'')+'<ul class="matches">'+matches.slice(0,24).map(r=>'<li><a data-result href="'+modelLink(r)+'"><small>'+(r.kind==='extra'?'Факультатив':r.kind==='case'?'Дополнительная практика':'Урок '+model.lessons.get(r.id).number)+'</small><strong>'+esc(r.title)+'</strong></a>'+pill(r.id)+'</li>').join('')+'</ul>':'';
+ }
+ find.oninput=()=>{searchY=0;search()};clear.onclick=()=>{find.value='';searchY=0;search();rememberSearch();find.focus()};
+ results.onclick=e=>{const l=e.target.closest('[data-result]');if(l){searchOrigin=l.hash;searchY=window.scrollY;rememberSearch()}};
+ if(searchText){find.value=searchText;search()}
+}
+function extrasPage(){
+ const groups=[...new Set(model.extras.map(x=>x.group))];
+ main.innerHTML='<p class="label">По желанию</p><h1>Факультативы</h1><p>Можно начать с любого. Основное место учёбы останется на месте.</p>'+
+ (state.lastExtra?'<p>Последний открытый: <a href="'+sideURL('extra',state.lastExtra)+'">'+esc(title(state.lastExtra))+'</a>.</p>':'')+
+ groups.map(group=>'<section class="extra-group"><h2>'+esc(group)+'</h2><ul>'+model.extras.filter(x=>x.group===group).map(x=>'<li><a href="'+sideURL('extra',x.id)+'">'+esc(x.title)+'</a>'+pill(x.id)+'</li>').join('')+'</ul></section>').join('')+
+ a(resumeURL(),'К моему уроку','more',true)+a('#program','К оглавлению');
+}
+const topDemos=new Set(['plus.route-02','plus.voice-01','ru.word-formation.morpheme-types.foundation','ru.syntax.basis-core','ru.orthography.root-consonants.foundation','ru.punctuation.mixed-punctuation.foundation','plus.mirror-03']);
+function demo(id){
  const d=model.demos[id];if(!d)return '';
- return `<section class="lab" aria-label="Сравнение"><h2>${esc(d.question)}</h2><div role="group" class="switches" aria-label="Варианты">${d.rows.map((r,i)=>`<button type="button" data-row="${i}" aria-pressed="${i===0}">${esc(r.label)}</button>`).join('')}</div><div class="demo-view" aria-live="polite" aria-atomic="true"></div></section>`;
+ return '<section class="demo" aria-label="Наглядное сравнение"><h3>'+esc(d.question)+'</h3><div class="switches" role="group" aria-label="Сравните варианты">'+d.rows.map((r,i)=>'<button type="button" data-row="'+i+'" aria-pressed="'+(i===0)+'">'+esc(r.label)+'</button>').join('')+'</div><div class="demo-view" aria-live="polite"></div></section>';
 }
 function bindDemo(id){
- const d=model.demos[id];if(!d)return;
- const buttons=[...main.querySelectorAll('[data-row]')],panel=main.querySelector('.demo-view');
+ const d=model.demos[id],target=$('.demo-view');if(!d||!target)return;
+ const buttons=[...main.querySelectorAll('[data-row]')];
  function show(i){
   const r=d.rows[i],k=r.position??r.text.indexOf(r.focus);
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  panel.innerHTML=`<p class="phrase">${esc(r.text.slice(0,k))}<strong>${esc(r.focus)}</strong>${esc(r.text.slice(k+r.focus.length))}</p><p>${esc(r.note)}</p>`;
+  target.innerHTML='<p class="phrase">'+esc(r.text.slice(0,k))+'<strong>'+esc(r.focus)+'</strong>'+esc(r.text.slice(k+r.focus.length))+'</p><p>'+esc(r.note)+'</p>';
  }
  buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
 }
-function sources(t){
- return t.sources?.length?`<details class="sources"><summary>Источники и проверка</summary><ul>${t.sources.map(s=>`<li><a rel="noopener noreferrer" target="_blank" href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('')}</ul><p class="small">Внешние страницы открываются при подключении к интернету. Для занятия они не нужны.</p></details>`:'';
+function studyNotes(route,t,c){
+ const id=route.id,m=model.memory[id],f=model.facts[id],s=[...t.sources??[],...c.tasks.filter(q=>q.source).map(q=>q.source)];
+ const sources=[...new Map(s.map(x=>[x.url,x])).values()];
+ const related=[...model.beside('case',id),...model.beside('extra',id)];
+ const ref=!model.units.has(id)?'<p><a href="./reference.html?lesson='+encodeURIComponent(id)+'&amp;mode=lesson&amp;from='+(route.preview?'view':home().focus==='task'?'practice':'lesson')+'">Читать расширенную тему в справочнике</a></p>':'';
+ return '<details class="notes"><summary>Подробный разбор</summary><div class="note-body"><p>'+esc(t.goal)+'</p>'+(topDemos.has(id)?'':demo(id))+
+ '<p class="example-line">'+esc(t.example)+'</p><ol>'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p><b>Что запомнить.</b> '+esc(t.rule)+'</p>'+
+ (m?'<div class="memory"><h3>Как запомнить</h3><p>'+esc(m.memory)+'</p><p>'+esc(m.limit)+'</p><p>'+esc(m.recall)+'</p><details><summary>Сверить</summary><p>'+esc(m.key)+'</p></details></div>':'')+
+ (f?'<div class="memory"><h3>Откуда это взялось</h3><p>'+esc(f.text)+'</p>'+source(f.source)+'</div>':'')+
+ (c.writing!=='primary'?'<details class="archive-q"><summary>Ситуация из прежнего курса</summary><p>'+esc(t.practice.prompt)+'</p><details><summary>Посмотреть возможный ответ</summary><p>'+esc(t.practice.sample)+'</p></details></details>':'')+
+ '</div></details>'+(ref||sources.length?'<details class="notes"><summary>Источники и справочник</summary>'+(sources.length?'<ul>'+sources.map(s=>'<li>'+source(s)+'</li>').join('')+'</ul>':'')+ref+'</details>':'')+
+ (related.length?'<details class="notes"><summary>Связанные дополнительные задания</summary><ul>'+related.map(r=>'<li><a href="'+sideURL(r.kind,r.id)+'">'+esc(r.title)+'</a></li>').join('')+'</ul></details>':'');
 }
-function margin(id){
- const m=model.memory[id],f=model.facts[id];
- if(!m&&!f)return '';
- const card=m?`<p>${esc(m.memory)}</p><p><b>Что учесть.</b> ${esc(m.limit)}</p><p><b>Без подсказки.</b> ${esc(m.recall)}</p><details><summary>Сверить</summary><p>${esc(m.key)}</p></details>`:'';
- const note=f?`<p>${esc(f.text)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(f.source.url)}">${esc(f.source.title)}</a>`:'';
- return `<details class="sources margin-note"><summary>${m?(f?'Как запомнить и откуда это взялось':'Как запомнить'):'Любопытная деталь'}</summary>${card}${note}</details>`;
+function archive(t,x){
+ const v=x.legacy;if(!v?.draft?.trim())return '';
+ return '<details class="notes old" id="old"><summary>'+(v.done?'Прежняя сверка':'Прежний черновик')+'</summary><div class="note-body"><p>'+esc(t.practice.prompt)+'</p><blockquote>'+esc(v.draft)+'</blockquote>'+
+ (v.checks.length?'<p>Ваши отметки из прежней версии:</p><ul>'+v.checks.map(i=>'<li>'+esc(t.practice.criteria[i])+'</li>').join('')+'</ul>':'')+'<p class="subtle">Это не зачёт нового задания.</p></div></details>';
 }
-function explain(t,id){
- return `<p class="goal">${esc(t.goal)}</p>${renderDemo(id)}<section class="card example"><h2>${model.demos[id]?'Как это работает':'Посмотрите на пример'}</h2><p class="example-text">${esc(t.example)}</p>${t.steps.length===1?'<p>'+esc(t.steps[0])+'</p>':'<ol>'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'}</section><aside class="rule"><h2>Что запомнить</h2><p>${esc(t.rule)}</p></aside>${margin(id)}`;
+function writing(t,x){
+ return '<div class="writing"><h2>Напишите свой вариант</h2><p>'+esc(t.prompt)+'</p><label for="draft">Ваш текст</label><textarea id="draft" rows="4" maxlength="12000">'+esc(x.draft)+'</textarea><p id="draft-status" class="subtle" role="status">Текст сохраняется в этом браузере.</p><button type="button" id="compare" class="primary" aria-controls="comparison" aria-expanded="'+x.compared+'">Сравнить с образцом</button>'+
+ '<div id="comparison" tabindex="-1" '+(x.compared?'':'hidden')+'><h3>Один из рабочих вариантов</h3><blockquote>'+esc(t.sample)+'</blockquote><h3>Что проверить в своём тексте</h3><ul>'+t.criteria.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><p class="subtle">Это ориентир, не оценка. Удачные формулировки могут быть другими.</p></div></div>';
 }
-function answerField(x,t){
- return `<section class="card"><h2>Теперь вы</h2><p>${esc(t.prompt)}</p><label for="draft">Ваш ответ</label><textarea rows="5" maxlength="12000" id="draft">${esc(x.draft)}</textarea><p id="draft-status" class="small" role="status">${blocked?'Браузер не записывает изменения. Скачайте копию перед закрытием.':'Черновик сохраняется в этом браузере.'}</p></section>`;
-}
-function rubric(t,x){
- return `<section class="card example"><h2>Возможное решение</h2><p>${esc(t.sample)}</p><fieldset><legend>Что получилось?</legend>${t.criteria.map((c,i)=>`<label class="criterion"><input type="checkbox" data-criterion="${i}" ${x.checks.includes(i)?'checked':''}> <span>${esc(c)}</span></label>`).join('')}</fieldset><p class="small" id="review-status" role="status">${x.done?'Сверено.':'Это самопроверка, не оценка. Отметьте только то, что совпало.'}</p></section>`;
-}
-function bindChecks(t,x){
- main.querySelectorAll('[data-criterion]').forEach(e=>e.addEventListener('change',()=>{
-  const n=Number(e.dataset.criterion);
-  x.checks=e.checked?[...new Set([...x.checks,n])]:x.checks.filter(v=>v!==n);
-  x.done=x.checks.length===t.criteria.length;
-  const stored=save();$('#review-status').textContent=(x.done?'Сверено.':'Отмечено: '+x.checks.length+' из '+t.criteria.length+'.')+(stored?'':' В браузер не записано.');
- }));
-}
-function bindAnswer(x,handle){
- const field=$('#draft'),notice=$('#draft-status');
- field.addEventListener('input',e=>{
-  x.draft=e.target.value;x.checks=[];x.done=false;
-  if($('#reveal')){$('#reveal').hidden=true;$('#reveal').innerHTML='';$('#check').classList.add('primary');$('#more')?.classList.remove('primary')}
-  notice.textContent=save()?'Черновик сохранён.':'Не удалось сохранить. Скачайте копию.';
- });
- $('#check').addEventListener('click',()=>{
-  if(!x.draft.trim()){notice.textContent='Сначала напишите свой вариант.';field.focus();return}
-  handle();
- });
-}
-function secondaryLinks(l,stage){
- const more=model.beside('case',l.id),annex=model.beside('extra',l.id);
- const practice=more.length?`<aside class="interlude"><h2>Ещё одна ситуация</h2>${more.map(m=>`<p><a href="${sideURL(m)}">${esc(m.title)}</a> ${mark(m.id)}</p>`).join('')}</aside>`:'';
- const ref=l.additional?'':`<a href="./reference.html?lesson=${encodeURIComponent(l.id)}&amp;mode=lesson&amp;from=${stage}">Подробная теория и источники</a>`;
- return `${practice}${annex.length?`<p class="minor">Факультатив: ${annex.map(a=>`<a href="${sideURL(a)}">${esc(a.title)}</a>`).join(' · ')}</p>`:''}${sources(book[l.id])}<div class="secondary">${stage!=='lesson'?'<a href="'+href(l.id)+'">Вернуться к разбору</a>':''}<a href="#program">Все уроки</a>${ref}</div>`;
-}
-function showChapter(section,home){
- const ls=path.filter(l=>l.sectionId===section.id);
- return `<details class="chapter" ${ls.some(l=>l.id===home.id)?'open':''}><summary><b>${esc(model.sectionTitles[section.id])}</b><small>${countChecked(ls,state)} / ${ls.length}</small></summary><ol class="road" start="${model.lessons.get(ls[0].id).number}">${ls.map(l=>`<li><a href="${l.id===home.id?href(home.id,home.stage):href(l.id)}" ${home.id===l.id?'aria-current="step"':''}>${esc(l.title)}</a> ${mark(l.id)}</li>`).join('')}</ol><p><a href="#capstone/${esc(section.id)}">Итоговая работа раздела →</a></p></details>`;
-}
-function program(home){
- const done=countChecked(path,state);
- return `<p class="kicker">Учебный маршрут</p><h1>Программа</h1><p>Сверено уроков: ${done} из ${path.length}. Итоговые работы и факультативы не влияют на этот счётчик.</p>${primary(href(home.id,home.stage),state.last?resumeLabel(home.stage):'Начать первый урок')}<div class="finder"><label for="find">Найти тему или пример</label><input type="search" id="find" maxlength="120" placeholder="Например, зачем артикли или как" autocomplete="off"><p id="result-count" class="small" role="status"></p></div><div id="results" hidden></div><div id="chapters"><p class="minor"><a href="#extras">Факультативы →</a></p>${sections.map(s=>showChapter(s,home)).join('')}</div>`;
-}
-function bindSearch(){
- const find=$('#find'),results=$('#results'),count=$('#result-count'),chapters=$('#chapters');
- function filter(){
-  const q=find.value.trim(),matches=searchAtlas(model.records,q);
-  chapters.hidden=!!q;results.hidden=!q;
-  count.textContent=q?(matches.length?'Найдено: '+matches.length:'Не нашли. Попробуйте другое слово или очистите поле.'):'';
-  results.innerHTML=q?`<ul class="matches">${matches.map(r=>`<li><small>${r.kind==='case'?'Практика':r.kind==='extra'?'Факультатив':'Урок '+model.lessons.get(r.id).number}</small><a href="${esc(sideURL(r))}">${esc(r.title)}</a> ${mark(r.id)}</li>`).join('')}</ul><button type="button" id="clear">Показать программу</button>`:'';
-  $('#clear')?.addEventListener('click',()=>{find.value='';filter();find.focus()});
- }
- find.addEventListener('input',filter);
-}
-function extras(home){
- const x=model.units.get(state.lastExtra);
- const groups=[...new Set(model.extras.map(e=>e.group))];
- return `<p class="kicker">По желанию</p><h1>Факультативы</h1><p>Можно начать с любого. Основной маршрут останется на вашем месте.</p>${x?`<p>Последний открытый: <a href="${sideURL(x)}">${esc(x.title)}</a></p>`:''}${groups.map(group=>`<section class="annex"><h2>${esc(group)}</h2><ul>${model.extras.filter(e=>e.group===group).map(e=>`<li><a href="${sideURL(e)}">${esc(e.title)}</a> ${mark(e.id)}</li>`).join('')}</ul></section>`).join('')}<div class="secondary"><a href="${href(home.id,home.stage)}">К основному уроку</a><a href="#program">Программа</a></div>`;
-}
-function renderSide(t,home){
- const elective=t.kind==='extra',x=item(t.id),route=elective?model.extras:model.beside('case',t.at);
- const next=route[route.indexOf(t)+1],back=href(home.id,home.stage);
- if(elective)state.lastExtra=t.id;save();
- main.innerHTML=`<p class="kicker">${elective?'Факультатив · '+esc(t.group):'Дополнительная практика'}</p><h1>${esc(t.title)}</h1><p class="small"><a href="${back}">← Вернуться к учёбе</a> · На счётчик уроков не влияет</p>${explain(t,t.id)}${answerField(x,t.practice)}<button id="check" class="primary" type="button">Сверить решение →</button><div id="reveal" hidden></div>${sources(t)}<div class="secondary"><a id="more" href="${back}">К основному маршруту</a>${home.id!==t.at?`<a href="${href(t.at)}">К связанному уроку</a>`:''}${next?`<a href="${sideURL(next)}">Дальше: ${esc(next.title)}</a>`:''}<a href="${elective?'#extras':'#program'}">${elective?'Все факультативы':'Программа'}</a></div>`;
- bindDemo(t.id);
- const show=(scroll=true)=>{
-  const div=$('#reveal');div.innerHTML=rubric(t.practice,x);div.hidden=false;bindChecks(t.practice,x);
-  $('#check').classList.remove('primary');$('#more').classList.add('primary');if(scroll)div.scrollIntoView({block:'nearest'});
+function bindWriting(x,write,refresh=()=>{}){
+ const input=$('#draft'),button=$('#compare'),box=$('#comparison'),msg=$('#draft-status');if(!input)return;
+ input.oninput=()=>{
+  x.draft=input.value;x.compared=false;button.setAttribute('aria-expanded','false');box.hidden=true;
+  msg.textContent=write()?'Черновик сохранён.':'Не удалось записать. Скачайте копию.';
+  refresh();
  };
- bindAnswer(x,show);if(x.checks.length)show(false);
-}
-function capstone(sectionId){
- const t=capstones[sectionId],tail=path.filter(l=>l.sectionId===sectionId).at(-1),next=path[path.indexOf(tail)+1];
- main.innerHTML=`<p class="kicker">Необязательная практика раздела</p><h1>${esc(t.title)}</h1><section class="card"><p>${esc(t.prompt)}</p><label for="draft">Ваш ответ</label><textarea id="draft" maxlength="12000" rows="6">${esc(state.capstoneDrafts[sectionId]??'')}</textarea><p class="small" role="status" id="draft-status"></p></section><button class="primary" id="cap-check">Сверить свой ответ</button><section id="cap-feedback" hidden class="card example"><h2>Пример ответа</h2><p>${esc(t.sample)}</p><h2>На что посмотреть в своём тексте</h2><ul>${t.criteria.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul><p>Это самопроверка, не оценка.</p></section><div class="secondary"><a id="cap-next" href="${next?href(next.id):'#program'}">${next?'Пропустить и перейти к следующему уроку':'Вернуться к программе'}</a>${next?'<a href="#program">Все разделы</a>':''}</div>`;
- $('#draft').oninput=e=>{
-  state.capstoneDrafts[sectionId]=e.target.value;$('#draft-status').textContent=save()?'Черновик сохранён.':'Черновик не записан.';
-  $('#cap-feedback').hidden=true;$('#cap-check').classList.add('primary');$('#cap-next').classList.remove('primary');
- };
- $('#cap-check').onclick=()=>{
-  if(!$('#draft').value.trim()){$('#draft-status').textContent='Сначала напишите свой вариант.';$('#draft').focus();return}
-  $('#cap-feedback').hidden=false;$('#cap-check').classList.remove('primary');$('#cap-next').textContent=next?'К уроку '+title(next):'К программе';$('#cap-next').classList.add('primary');$('#cap-feedback').scrollIntoView({block:'nearest'});
+ button.onclick=()=>{
+  if(!box.hidden){box.hidden=true;button.setAttribute('aria-expanded','false');return}
+  if(!readyWriting(x.draft)){msg.textContent='Сначала напишите целую фразу, не отдельное слово.';input.focus();return}
+  x.compared=true;write();box.hidden=false;button.setAttribute('aria-expanded','true');box.focus();refresh();
  };
 }
-function renderMain(index,stage){
- const l=path[index],t=book[l.id],x=item(l.id),next=path[index+1];
- state.last={id:l.id,stage};save();$('#learn').href=href(l.id,stage);
- const sectionEnd=!next||next.sectionId!==l.sectionId;
- let body='';
- if(stage==='lesson'){
-  body=explain(t,l.id)+primary(href(l.id,'practice'),'Попробовать самому');
- }else if(stage==='practice'){
-  body=answerField(x,t.practice)+'<button class="primary" id="check" type="button">Сверить решение →</button>';
- }else{
-  body=`<section class="card"><h2>Ваш ответ</h2><p>${esc(x.draft)}</p><a href="${href(l.id,'practice')}">Поправить ответ</a></section>${rubric(t.practice,x)}<button class="primary" id="next" type="button">${next?'К уроку '+esc(title(next)):'Завершить маршрут'} →</button>${sectionEnd?'<p><a href="#capstone/'+esc(l.sectionId)+'">Дополнительно: итоговая работа раздела →</a></p>':''}`;
- }
- main.innerHTML=`<p class="kicker">Урок ${index+1} из ${path.length} · ${esc(model.sectionTitles[l.sectionId])}</p><h1>${esc(l.title)}</h1><ol class="steps" aria-label="Шаги урока">${Object.entries(labels).map(([k,v],i)=>`<li ${k===stage?'aria-current="step"':''}>${i+1}. ${v}</li>`).join('')}</ol>${body}${secondaryLinks(l,stage)}`;
- if(stage==='lesson')bindDemo(l.id);
- if(stage==='practice')bindAnswer(x,()=>{location.hash=href(l.id,'check')});
- if(stage==='check'){
-  bindChecks(t.practice,x);
-  $('#next').onclick=()=>{x.done=x.checks.length===t.practice.criteria.length;save();location.hash=next?href(next.id):'#program'};
- }
+function onMove(route,x,c){
+ if(route.page!=='lesson')return '<nav class="lesson-tail" aria-label="Дальше">'+a(resumeURL(),'К моему уроку','more',true)+a(route.page==='extra'?'#extras':'#program',route.page==='extra'?'Все факультативы':'К оглавлению')+'</nav>';
+ const id=route.id,here=model.lessons.get(id),next=path[here.number];
+ const done=counted(x,c)||!c.tasks.length&&x.compared;
+ return '<nav class="lesson-tail" aria-label="Дальше">'+(done?a(next?URLFor(next.id):'#program',route.preview?'Продолжить с этого места':'Продолжить','next',true)+(next?'<p class="subtle next-title">Дальше: '+esc(next.title)+'</p>':''):
+ next?a(route.preview?preview(next.id):URLFor(next.id),route.preview?'Посмотреть следующий урок':'Пропустить урок','skip-lesson'):'')+a('#program','К оглавлению')+
+ (!next||next.sectionId!==here.sectionId?a('#capstone/'+here.sectionId,'Итоговая работа раздела'):'')+'</nav>';
 }
+function paintStem(q,value=null){
+ if(!q.stem.includes('___'))return esc(q.stem);
+ const parts=q.stem.split('___');
+ if(value==='нет'&&q.options?.every(x=>owns(names,x)))return esc(parts[0].trimEnd()+' '+parts[1].trimStart());
+ if(value!==null&&/^(?:[,;:.?!…]|\.{3}|, —)$/u.test(value))parts[0]=parts[0].trimEnd();
+ if(value==='—'&&q.options?.every(x=>owns(names,x))){parts[0]=parts[0].trimEnd()+' ';parts[1]=' '+parts[1].trimStart()}
+ return parts.map(esc).join(value===null?'<b class="slot" aria-label="Пропуск">…</b>':'<b class="slot filled">'+esc(value)+'</b>');
+}
+function mountTask(route,x,c){
+ const footer=()=>$('#move').innerHTML=onMove(route,x,c);
+ if(!c.tasks.length){bindWriting(x,()=>saveAt(route),footer);return}
+ if($('#draft'))bindWriting(x,save);
+ const box=$('#task-body');
+ function draw(focus){
+  const i=Math.max(0,c.tasks.findIndex(q=>q.id===x.task)),q=c.tasks[i],ap=x.answers[q.id];
+  const val=ap?.value??null,chosen=val!==null,ok=ap?.ok===true,options=q.options??[],isChoice=q.mode==='choice';
+  const sign=q.stem.includes('___')&&options.every(x=>owns(names,x));
+  const controls=isChoice?'<div class="choice-options" role="group" aria-labelledby="task-stem">'+options.map((s,j)=>'<button type="button" class="option '+(sign?'symbol':'')+'" data-choice="'+j+'" aria-pressed="'+(val===j)+'" data-state="'+(val===j?ok?'right':'wrong':'normal')+'" '+(ok?'aria-disabled="true" ':'')+(sign?'aria-label="'+names[s]+'"':'')+'>'+(sign?s==='нет'?'Без знака':'<b aria-hidden="true">'+esc(s)+'</b> '+esc(names[s]):esc(s))+'</button>').join('')+'</div>':
+   '<form id="short-answer"><label for="short-input">'+esc(q.help)+'</label><div class="short-row"><input id="short-input" type="text" autocomplete="off" spellcheck="false" maxlength="120" value="'+esc(val)+'" '+(ok?'readonly':'')+'><button class="primary" '+(ok?'disabled':'')+'>Проверить</button></div></form>';
+  const feedback=chosen?'<div id="choice-feedback" class="feedback '+(ok?'right':'wrong')+'" role="status" tabindex="-1"><b>'+(ok?q.correct?.length>1?'Подходит':'Верно':'В этой фразе не подходит')+'</b><p>'+esc(isChoice?q.feedback[val]:ok?q.correctFeedback:q.wrongFeedback)+'</p>'+
+  (ok?'':'<button class="quiet" id="try-again" type="button">Попробовать ещё раз</button>')+'</div>':'<div id="choice-feedback" role="status" hidden></div>';
+  box.innerHTML='<div class="task-top"><h2 id="task-heading" tabindex="-1">Попробуйте</h2>'+(c.tasks.length>1?'<span>'+String(i+1)+' из '+c.tasks.length+'</span>':'')+
+  '</div><p class="task-stem '+(q.stem.includes('___')?'has-gap':'')+'" id="task-stem">'+paintStem(q,ok?(isChoice?options[val]:val):null)+'</p>'+controls+feedback+
+  (ok&&i+1<c.tasks.length?'<button class="primary" type="button" id="next-task">Следующий пример <span aria-hidden="true">→</span></button>':ok&&counted(x,c)?'<p class="completed">Задание решено.</p>':'');
+  const submit=value=>{
+   if(ok)return;
+   if(chosen&&value===val){const f=$('#choice-feedback');f.hidden=false;f.focus();return}
+   const yes=answerOK(q,value);
+   x.answers[q.id]={value,ok:yes,misses:Math.min(999,(ap?.misses??0)+(yes?0:1))};x.task=q.id;saveAt(route);draw('feedback');
+  };
+  box.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>submit(Number(b.dataset.choice)));
+  const form=$('#short-answer');
+  if(form){
+   form.onsubmit=e=>{e.preventDefault();const input=$('#short-input'),v=input.value.trim();if(v)submit(v);else input.focus()};
+   $('#short-input').oninput=()=>{if(ap&&!ok)$('#choice-feedback').hidden=true};
+  }
+  if($('#try-again'))$('#try-again').onclick=()=>{x.answers[q.id]={value:null,ok:false,misses:ap.misses};saveAt(route);draw('option')};
+  if($('#next-task'))$('#next-task').onclick=()=>{x.task=c.tasks[i+1].id;saveAt(route);draw('question')};
+  footer();
+  if(focus==='feedback')$('#choice-feedback').focus();
+  if(focus==='option')box.querySelector('[data-choice], #short-input')?.focus();
+  if(focus==='question')$('#task-heading').focus();
+ }
+ draw();
+}
+function lessonPage(route){
+ const id=route.id,x=get(id),c=walk[id],t=book[id],u=model.units.get(id),core=model.lessons.get(id);
+ if(route.page==='lesson'&&!route.preview)take(id,route.focus??(state.last?.id===id?state.last.focus:'lesson'));
+ if(route.page==='extra'&&state.lastExtra!==id){state.lastExtra=id;save()}
+ const tag=core?model.sectionTitles[core.sectionId]+' · '+core.number+' из '+path.length:route.page==='extra'?'Факультатив · '+u.group:'Дополнительная практика';
+ const tools=(searchText&&searchOrigin===location.hash?a('#program','К результатам','back-results'):'')+((route.preview||route.page!=='lesson')?a(resumeURL(),'К моему уроку','back-current'):'');
+ const lead=c.opening??(t.example.length<=248?t.example:t.goal.length<=207?t.goal:t.rule);
+ const graph=topDemos.has(id)&&model.demos[id]?'<details class="micro-demo"><summary>Открыть схему сравнения</summary>'+demo(id)+'</details>':'';
+ main.innerHTML='<div class="lesson-top"><p class="label">'+esc(tag)+'</p><div class="lesson-context-nav">'+tools+'</div></div><article class="lesson"><h1>'+esc(title(id))+'</h1><div class="lead-example"><p>'+esc(lead)+'</p></div>'+graph+
+ '<section class="exercise" id="lesson-task" aria-label="Практика">'+(c.tasks.length?'<div id="task-body"></div>':writing(t.practice,x))+'</section><div id="move">'+onMove(route,x,c)+'</div><div class="lesson-notes">'+
+ (c.tasks.length&&c.writing==='primary'?'<details class="notes"><summary>Письменное задание</summary><div class="note-body">'+writing(t.practice,x)+'</div></details>':'')+studyNotes(route,t,c)+archive(t,x)+'</div><div class="detail-bottom"><button type="button" class="quiet" id="return-to-task">К заданию</button>'+a('#program','К оглавлению')+'</div></article>';
+ $('#return-to-task').onclick=()=>focusTask();
+ bindDemo(id);mountTask(route,x,c);
+}
+function capstonePage(id){
+ if(!owns(capstones,id)){homePage();return}
+ const t=capstones[id],x={draft:state.capstoneDrafts[id]??'',compared:state.capstoneCompared[id]===true};
+ main.innerHTML='<p class="label">Итоговая письменная работа</p><h1>'+esc(t.title)+'</h1><p>Сравните свою редакцию с одним из возможных решений. Это работа с текстом, не оценка.</p><section class="exercise" id="lesson-task">'+writing(t,x)+'</section><nav class="lesson-tail" aria-label="Дальше">'+a(resumeURL(),'К моему уроку','more',true)+a('#program','К оглавлению')+'</nav>';
+ bindWriting(x,()=>{state.capstoneDrafts[id]=x.draft;if(x.compared)state.capstoneCompared[id]=true;else delete state.capstoneCompared[id];return save()});
+}
+function focusTask(){const el=$('#lesson-task');if(!el)return;el.scrollIntoView({block:'start'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
 function render(focus=false){
- const hash=location.hash,home=start();
- $('#learn').href=href(home.id,home.stage);
- const cap=hash.startsWith('#capstone/')?hash.slice(10):'';
- const special=/^#(case|extra)\/([a-z0-9.-]+)$/.exec(hash),side=special&&model.units.get(special[2]);
- if(cap&&Object.hasOwn(capstones,cap))capstone(cap);
- else if(hash==='#extras')main.innerHTML=extras(home);
- else if(side&&special[1]===side.kind)renderSide(side,home);
- else{
-  const route=resolve(hash,model.core),index=path.findIndex(l=>l.id===route.id);
-  let stage=route.stage;
-  if(index>=0&&stage==='check'&&!item(route.id).draft.trim()){history.replaceState(null,'',href(route.id,'practice'));stage='practice'}
-  if(stage==='home'){
-   main.innerHTML=`<p class="kicker">БАЗА. Учебник</p><h1>Русский язык<span>.</span></h1><p>Разберите знакомую фразу, попробуйте сами и сравните с решением.</p><section class="card landing"><h2>${state.last?'Продолжить с вашего места':'Начнём с первого урока'}</h2><p>${esc(title(model.lessons.get(home.id)))}</p>${primary(href(home.id,home.stage),state.last?resumeLabel(home.stage):'Начать первый урок')}</section><p class="minor"><a href="#extras">Факультативы</a> · История языка, словесность и работа со словом</p>`;
-  }else if(stage==='program'){
-   main.innerHTML=program(home);bindSearch();
-  }else if(index<0){
-   main.innerHTML=`<h1>Такого шага нет</h1><p>Откройте урок из программы или вернитесь к своему месту.</p>${primary(href(home.id,home.stage),'К учёбе')}`;
-  }else renderMain(index,stage);
- }
- if(focus){main.focus({preventScroll:true});window.scrollTo(0,0)}
- rendered=location.hash;
+ const r=routeFor(location.hash,model);
+ $('#learn').href=resumeURL();
+ for(const a of document.querySelectorAll('header nav a'))a.removeAttribute('aria-current');
+ $(r.page==='program'?'#catalogue-link':'#learn').setAttribute('aria-current','page');
+ if(r.page==='home')homePage();
+ else if(r.page==='program')programPage();
+ else if(r.page==='extras')extrasPage();
+ else if(r.page==='capstone')capstonePage(r.id);
+ else if(['lesson','extra','case'].includes(r.page)){
+  lessonPage(r);
+  if(r.page==='lesson'&&!r.preview&&location.hash!==URLFor(r.id))history.replaceState(null,'',URLFor(r.id));
+ }else main.innerHTML='<h1>Такого урока нет</h1><p>Вернитесь к своему уроку или выберите тему в оглавлении.</p>'+a(resumeURL(),'К моему уроку','more',true)+a('#program','К оглавлению');
+ const back=r.focus==='task'||activateTask&&r.page==='lesson'&&home().focus==='task';
+ activateTask=false;rendered=location.hash;
+ if(back)focusTask();else if(focus){main.focus({preventScroll:true});window.scrollTo(0,r.page==='program'&&searchText?searchY:0)}
 }
 function theme(d){document.documentElement.dataset.theme=d?'dark':'light';$('#theme').setAttribute('aria-pressed',String(d))}
 try{theme(localStorage.getItem('baza-russian-guided-theme')==='dark')}catch{}
 $('#theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';theme(d);try{localStorage.setItem('baza-russian-guided-theme',d?'dark':'light')}catch{}};
-async function read(file){
- const r=await fetch(new URL('../content/'+file+'.json',import.meta.url));
- if(!r.ok)throw Error('Не загружен файл '+file);
- return r.json();
-}
-function setupBackup(){
+$('.skip').onclick=e=>{e.preventDefault();main.focus()};
+document.addEventListener('click',e=>{
+ const link=e.target.closest?.('a:is(#resume,#learn,#more,#back-current)');
+ if(state&&link&&link.hash===resumeURL()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+  activateTask=true;if(location.hash===link.hash){e.preventDefault();render(true)}
+ }
+});
+async function read(name){const r=await fetch(new URL('../content/'+name+'.json',import.meta.url));if(!r.ok)throw Error('Не загружен файл '+name);return r.json()}
+function backup(){
  $('#export').onclick=()=>{
-  const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
-  link.download='baza-russian-progress-3.3.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));link.download='baza-russian-progress-4.0.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
  };
  $('#import').onchange=async e=>{
   try{
-   const f=e.target.files[0];if(!f)return;
-   if(f.size>12000000)throw Error();
+   const f=e.target.files[0];if(!f)return;if(f.size>12000000)throw Error();
    const raw=JSON.parse(await f.text());if(!raw)throw Error();
-   const next=readProgress(raw,model,sections);
-   if(!confirm('Заменить ответы, черновики и прогресс маршрута и факультативов данными из файла? Прежние работы в справочнике сохранятся.'))return;
-   const old=state;state=next;
-   if(!save(true)){state=old;return}
-   status.textContent='Копия маршрута загружена.';if(location.hash)location.hash='';else render(true);
-  }catch{status.textContent='Эта копия не подходит. Существующий прогресс не заменён.'}finally{e.target.value=''}
+   const next=readWalk(raw,model,sections,walk);
+   if(!confirm('Заменить ответы и черновики маршрута данными из файла? Отдельные работы в справочнике не изменятся.'))return;
+   if(localStorage.getItem(WALK_KEY)!==loadedRaw||loadedRaw===null&&priorKey&&localStorage.getItem(priorKey)!==priorRaw){note('В другой вкладке изменились ответы. Обновите страницу и повторите импорт.');return}
+   const old=state,previous=blocked;state=next;blocked=false;
+   if(!save()){state=old;blocked=previous;return}
+   note('Прогресс восстановлен.');if(location.hash)location.hash='';else render(true);
+  }catch{note('Эту копию не удалось прочитать. Существующие ответы не изменены.')}finally{e.target.value=''}
  };
 }
 function offline(){
@@ -232,19 +265,14 @@ function offline(){
  }).catch(()=>{m.textContent='Автономная версия недоступна. Учебник работает через сеть.'});
 }
 try{
- const [course,old,atlas,work]=await Promise.all([loadCourseIndex(),read('guided-lessons'),read('atlas'),read('capstones')]);
+ const [course,old,atlas,work,newTasks]=await Promise.all([loadCourseIndex(),read('guided-lessons'),read('atlas'),read('capstones'),read('quick-practice')]);
  sections=course.catalog.sections;model=buildAtlas(learningPath(course),old,atlas);path=model.path;book=model.book;
- capstones=validateCapstones(work,sections);
+ walk=buildWalk(model,course,newTasks);capstones=validateCapstones(work,sections);aliases=newTasks.aliases;hints=newTasks.hints;
  try{
-  loadedRaw=localStorage.getItem(ATLAS_KEY);
-  if(loadedRaw===null)legacyRaw=localStorage.getItem(KEY);
-  const source=loadedRaw??legacyRaw,raw=source===null?null:JSON.parse(source);
-  if(source!==null&&raw===null)throw Error();
-  state=readProgress(raw,model,sections);
- }catch{
-  blocked=true;damaged=loadedRaw!==null||legacyRaw!==null;state=readProgress(null,model,sections);
-  status.textContent='Не удалось прочитать прогресс. Старая запись не будет заменена без вашего согласия.';
- }
- render();window.addEventListener('hashchange',()=>{if(location.hash!==rendered)render(true)});
- setupBackup();offline();
-}catch(e){main.innerHTML=`<h1>Не удалось открыть новый маршрут</h1><p>${esc(e.message)}. Проверьте полный комплект файлов.</p><a href="./reference.html">Открыть справочник и прежние работы</a>`}
+  loadedRaw=localStorage.getItem(WALK_KEY);
+  if(loadedRaw===null){priorKey=[ATLAS_KEY,KEY].find(k=>localStorage.getItem(k)!==null)??null;if(priorKey)priorRaw=localStorage.getItem(priorKey)}
+  const stored=loadedRaw??priorRaw,raw=stored===null?null:JSON.parse(stored);if(stored!==null&&!raw)throw Error();state=readWalk(raw,model,sections,walk);
+ }catch{blocked=true;state=readWalk(null,model,sections,walk);note('Старую запись не прочитали. Она останется в браузере. Можно восстановить проверенную копию из файла.')}
+ render();window.addEventListener('hashchange',()=>{if(rendered!==location.hash)render(true)});
+ backup();offline();
+}catch(e){main.innerHTML='<h1>Учебник не открылся</h1><p>'+esc(e.message)+'. Проверьте полный комплект файлов.</p><a href="./reference.html">Справочник и прежние работы</a>'}

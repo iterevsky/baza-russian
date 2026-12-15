@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="3.3.0";
-const DIGEST="42b57dad93764bb1142b8a37";
+const RELEASE="4.0.0";
+const DIGEST="93a5afecb06a0b2efee40ed8";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -8,7 +8,7 @@ const ASSETS=[
   ],
   [
     "content/atlas.json",
-    "5c1a5a496ca8969f6aafd9fb6fd57ca38bf016137eb282dd71e9af8fbbfbdfcb"
+    "82dd99dfc1e49e08a3e80e76f47995e32b1f148256a320734404a241e8090c8f"
   ],
   [
     "content/capstones.json",
@@ -1007,6 +1007,10 @@ const ASSETS=[
     "94168249dce39e39e5486469299475f77a6cc844ca70fe69c9221ae594d21527"
   ],
   [
+    "content/quick-practice.json",
+    "9b69106e0bebd69208d790165a6d64551520d8de2116a77af61cf1982ebf9b42"
+  ],
+  [
     "content/runtime-index.json",
     "97efa7976d9bb2b8e70acb5ee5e354abe3ec47a2faf959fc11204199daec2b87"
   ],
@@ -1040,7 +1044,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "ab74ea6321f8ca2a1dcf9c9ecccad5296ecb35f80cd954306899fb2f8c12d08d"
+    "410680cb575b77bc4cc52dbf0c26af34661a27596bc10a9685e37382624de499"
   ],
   [
     "manifest.webmanifest",
@@ -1048,11 +1052,11 @@ const ASSETS=[
   ],
   [
     "reference.html",
-    "5a7ae5b0febcbb55e303e566693736d946787b09a48d9324292281cba8783395"
+    "b232c316cf98cf07a03ad3724a7ea107a041b04d86ac2a9669d36dc8aafeb509"
   ],
   [
     "src/app.js",
-    "a88a4932180b51d35478b15156b8d6607ae5a1b1f88bd30fcce4f0c9836fd634"
+    "9c192e5a9e413f27e3d1d9b15aca19fa8e17b23eb80edb1b3d7e19f57b929998"
   ],
   [
     "src/core/answer-input.js",
@@ -1239,8 +1243,12 @@ const ASSETS=[
     "1998b285e6add9c373cb179e5b35313c366219987fbdf44723d823460879cbc4"
   ],
   [
+    "src/core/walk.js",
+    "aab790cffa487444dda1d4eb2d639d3c1e9136a912f9b79bfae6f387099f3008"
+  ],
+  [
     "src/guided-app.js",
-    "4ec124e548ef60ef3836e7beeb253da50aff041a8805f743aaf75f460075e6fe"
+    "ae6a82690dc2d58e385f5447426d13889259aea84dd01ca221c773becb9aff1c"
   ],
   [
     "src/portrait.js",
@@ -1252,7 +1260,7 @@ const ASSETS=[
   ],
   [
     "src/styles/guided.css",
-    "15aee4073ebb779b2a843a89dcb31e2b2749e7c2f724af5d0e242a8593353e2e"
+    "69145f63b8fd93105c2ee4612da8db75ca607e1bcee8fbd28178d773dbecc6d2"
   ],
   [
     "src/styles/home.css",

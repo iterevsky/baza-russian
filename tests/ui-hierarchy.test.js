@@ -6,11 +6,12 @@ test('guided shell has three destinations, a named theme toggle and one skip tar
  const index=(await read('index.html')).toString();
  const nav=index.match(/<nav aria-label="Главные разделы">([\s\S]+?)<\/nav>/)?.[1];
  assert.ok(nav);assert.equal((nav.match(/<a /g)||[]).length,3);
- assert.match(nav,/>Учиться<\/a>/);assert.match(nav,/>Программа<\/a>/);assert.match(nav,/>Справочник<\/a>/);
+ assert.match(nav,/>Учиться<\/a>/);assert.match(nav,/>Оглавление<\/a>/);assert.match(nav,/>Справочник<\/a>/);
  assert.match(nav,/<button id="theme" type="button" aria-label="[^"]+" aria-pressed="false"/);
  assert.equal((index.match(/<main\b/g)||[]).length,1);assert.match(index,/class="skip" href="#main"/);assert.match(index,/<main tabindex="-1" id="main">/);
  const app=(await read('src/guided-app.js')).toString();
- const home=app.match(/if\(stage==='home'\)\{([\s\S]*?)\}else if\(stage==='program'\)/)?.[1];
- assert.ok(home);assert.equal((home.match(/primary\(/g)||[]).length,1);
+ const home=app.slice(app.indexOf('function homePage'),app.indexOf('function programPage'));
+ assert.equal((home.match(/a\(resumeURL\(\)/g)||[]).length,1);
  assert.match(app,/e\.preventDefault\(\);main\.focus\(\)/);
+ assert.doesNotMatch(app,/data-criterion|class="steps"/);
 });
