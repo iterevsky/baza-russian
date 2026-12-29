@@ -49,10 +49,13 @@ export function buildAtlas(legacy,legacyBook,atlas){
 export function normal(text){
  return String(text).toLowerCase().replaceAll('ё','е').normalize('NFD').replace(/\u0301/g,'').normalize('NFC').replace(/[^a-zа-я0-9]+/gi,' ').trim();
 }
-export function searchAtlas(records,query){
+export function searchPhrase(query){
  const raw=String(query).trim().toLowerCase();
  const sign={'как':'запятая перед как','ё':'буква ё',';':'точка с запятой',':':'двоеточие',',':'запятая','—':'тире','–':'тире','-':'дефис','?':'вопрос','!':'восклицательный','«':'кавычки','»':'кавычки','«»':'кавычки','()':'скобки','(':'скобки',')':'скобки'};
- const phrase=normal(Object.hasOwn(sign,raw)?sign[raw]:raw);
+ return normal(Object.hasOwn(sign,raw)?sign[raw]:raw);
+}
+export function searchAtlas(records,query){
+ const phrase=searchPhrase(query);
  const words=phrase.split(' ').filter(Boolean).slice(0,12);
  if(!words.length)return [];
  const whole=(text,w)=>(' '+text+' ').includes(' '+w+' ');

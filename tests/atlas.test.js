@@ -1,3 +1,4 @@
+import {oldWriting} from '../src/core/archive.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -31,7 +32,9 @@ test('3.3 has one coherent route, honours all 139 old anchors and keeps the opti
   assert(!model.core.has(u.id));assert(model.beside(u.kind,u.at).includes(u));
   assert.equal(resolve(href(u.id),model.core).stage,'missing');
  }
- const rubrics=old.map(l=>[l.id,book[l.id].practice.criteria]);
+ const rubrics=old.map(l=>[l.id,(oldWriting[l.id]??book[l.id].practice).criteria]);
+ const now=old.map(l=>[l.id,book[l.id].practice.criteria]);
+ assert.equal(createHash('sha256').update(JSON.stringify(now)).digest('hex'),'066b42de080eceabaf2e0292a91b7ee35659155beb91c1abf7ac5ed08fc42650');
  assert.equal(createHash('sha256').update(JSON.stringify(rubrics)).digest('hex'),'f8fcce00fc0ed0fb87c34249b794bee605668b72ea37b9099cfb5dcba366c9fe');
 });
 

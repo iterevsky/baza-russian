@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="4.0.0";
-const DIGEST="93a5afecb06a0b2efee40ed8";
+const RELEASE="5.5.0";
+const DIGEST="aa2ea498caedc43499d7ce04";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -8,7 +8,7 @@ const ASSETS=[
   ],
   [
     "content/atlas.json",
-    "82dd99dfc1e49e08a3e80e76f47995e32b1f148256a320734404a241e8090c8f"
+    "9fc08ab85689e07c1fba7f8823b9f70d2878767a9dfcc09fac8f63bc70123273"
   ],
   [
     "content/capstones.json",
@@ -20,7 +20,7 @@ const ASSETS=[
   ],
   [
     "content/guided-lessons.json",
-    "92e4d8f273ce7162c44f7ac16574ec98f9f4c609feca9e08c276b0161ba2f854"
+    "004bf530aafce365230842601c0c5906c157a1fe0f10b3a87a381a0007e15def"
   ],
   [
     "content/lessons/addresses.json",
@@ -476,7 +476,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/sound-changes.json",
-    "1610b589d24d5dcb645751d28894a7cde1d351bb05c467771ea0ce3ab6ea65ad"
+    "6624e4ec7cf3e37043aa277269dd95aac2e14b2f1c5f8253dd0067095acf1850"
   ],
   [
     "content/lessons/sounds-letters.json",
@@ -496,7 +496,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/stress-variants.json",
-    "62bf0700344a53cd9b03e419f1ca513196d2ec9ff679ff0c65380a370acb4506"
+    "01be825fc116da9c67a36a77c971afc8499e4a7ba3012365354bb4cebc76d1c4"
   ],
   [
     "content/lessons/subject-predicate-agreement.json",
@@ -524,7 +524,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/syllable-stress.json",
-    "d3b13cf2f7b8be4cc447d230582047512597b2beaa5c05bcb4f146eacb52907f"
+    "389ed1c44e66cde8f942dd7444e2e21b9cb5a9af2d294219b424a500d0e9cebc"
   ],
   [
     "content/lessons/text-cohesion.json",
@@ -560,7 +560,7 @@ const ASSETS=[
   ],
   [
     "content/lessons/vowels-consonants.json",
-    "0654a1a6ec5e17cf9b9ac70269b494f76821f3e07ae2699bd71ac1e3519a8e9c"
+    "53f51377f22d3739dab2a3eef88a04097a6c03bbc3c9a0f1f05777ad02be1ada"
   ],
   [
     "content/lessons/word-boundaries.json",
@@ -1008,11 +1008,471 @@ const ASSETS=[
   ],
   [
     "content/quick-practice.json",
-    "9b69106e0bebd69208d790165a6d64551520d8de2116a77af61cf1982ebf9b42"
+    "09fbe87b95181b1df83ffec65ca3ef1003e4f6a42f9b504451caa907467ec313"
   ],
   [
     "content/runtime-index.json",
-    "97efa7976d9bb2b8e70acb5ee5e354abe3ec47a2faf959fc11204199daec2b87"
+    "39e42e0cd516e9707d48cbc64c48dfd0d148b990460dbd91aeced57530f85da8"
+  ],
+  [
+    "content/sound/w01.mp3",
+    "8756e2c6dcc91ac3c8d632e7bf3b0e9a47eae604cfbae711a1a343c49fc1d6a6"
+  ],
+  [
+    "content/sound/w02.mp3",
+    "c7871b03f485d0d689f69aa6cea65ecdaa91b0710abe8944450775a6c61da492"
+  ],
+  [
+    "content/sound/w03.mp3",
+    "dcb8b50421e11bc8caef73e6c475d93e2a7d833f8c06de852dfe5a790a93eefd"
+  ],
+  [
+    "content/sound/w04.mp3",
+    "21495adf8c5d18e631489a9e3bb21553ae82d953b43c19cdd8a8fdb8aa6961df"
+  ],
+  [
+    "content/sound/w05.mp3",
+    "5df962b6e20b5c79256ab605278a124738e1e7b0d3d26a5e0d87007bff7969e2"
+  ],
+  [
+    "content/sound/w06.mp3",
+    "7330c4ce6258069558305125c70f27816e6234c13fa0279bd122226ade72e5e1"
+  ],
+  [
+    "content/sound/w07.mp3",
+    "e60a6a71a0c65248709f69aba982f69a9fa58920dac3f8cc056169fc232bfe0a"
+  ],
+  [
+    "content/sound/w08.mp3",
+    "e71ab4173ebc518ca329b602162c141d0081c7d6c4d1a7742af2db7d30ea96e5"
+  ],
+  [
+    "content/sound/w09.mp3",
+    "2e5b762845dc1357477ce9321ec2f5a4b2d1375e7cb30f3050491ca3ec9df61a"
+  ],
+  [
+    "content/sound/w10.mp3",
+    "c6892c8645f06d16d138f555e0fd4e5cd099860d21573dd1a42a343283088fac"
+  ],
+  [
+    "content/sound/w100.mp3",
+    "8644cfbfee4c148fd194e89c41edf96c152ec9ba8dfae0d1accb64430a0d033e"
+  ],
+  [
+    "content/sound/w101.mp3",
+    "132a1702531481d1a50afb66c9dc5d8c648713543561090fd78a38cd6523047e"
+  ],
+  [
+    "content/sound/w102.mp3",
+    "fbe9608882d1404de04581d7eb796e817f9188d30f41605de78aa9f24c75cad5"
+  ],
+  [
+    "content/sound/w103.mp3",
+    "298f9288b913e3a0f98432e610bfb96aefe42c464205545c23b26eb116f35929"
+  ],
+  [
+    "content/sound/w104.mp3",
+    "d8627370d85104b49421ffe2d98351189820993353437386cfb765d34540c208"
+  ],
+  [
+    "content/sound/w105.mp3",
+    "7c46228be584dfc6401075e0950606655b260b3cbfb617a5e150ecce17967a7c"
+  ],
+  [
+    "content/sound/w106.mp3",
+    "40557f0988f384228090376574d1485e182e37612fb2d20042820aa9c9976cf8"
+  ],
+  [
+    "content/sound/w107.mp3",
+    "14dec7532d94dc0e5fbc84c2f0af987c5d4eb545cbe191a29ca5fcc8338a8a0d"
+  ],
+  [
+    "content/sound/w108.mp3",
+    "5c6e12eedfe8d334ad381d18709f67f399f86832c0a6b95d7aea0ba696ad6968"
+  ],
+  [
+    "content/sound/w109.mp3",
+    "31e1366db56a88d19d1b4f7c7881dffa1f4b9b452866a70275853ea63bd8a313"
+  ],
+  [
+    "content/sound/w11.mp3",
+    "c35b5eba2ab49d91f044b0cd73192f03b1eb4d4e8639ee99ac5d6f79489de802"
+  ],
+  [
+    "content/sound/w110.mp3",
+    "71138ddc2580c4bf3fc6b51d10511b785cc8c52d001a6594ecd18b98b406a44f"
+  ],
+  [
+    "content/sound/w111.mp3",
+    "5e7dffbfcad42323456e12bd026543c00aa3c62e18d5aaa917a215612557d28b"
+  ],
+  [
+    "content/sound/w112.mp3",
+    "504574309a6a18726c54e2aa378342648da85628773c43903de3fd38e20927b7"
+  ],
+  [
+    "content/sound/w113.mp3",
+    "27613dddb982c96e44139497dc13440e95e1f59229229d7d017561560319cd82"
+  ],
+  [
+    "content/sound/w114.mp3",
+    "0dfaab5e2f0e74f67c54940d7f7a2538050c3c863db9944e73413e0b5cc6949d"
+  ],
+  [
+    "content/sound/w115.mp3",
+    "aff1986c3804c3c971daf69bd82b7b0c3a218a037571c63125d6227dcc84b891"
+  ],
+  [
+    "content/sound/w116.mp3",
+    "a064715ad907b36032798e81d706ab19b5f7aaaed1ec601b4ab3d1a9e794b729"
+  ],
+  [
+    "content/sound/w117.mp3",
+    "1f46b89f13c04d1f2d7742212e96239315ea139a16b0051422f7cb33651712d7"
+  ],
+  [
+    "content/sound/w118.mp3",
+    "dab074741159223422c548f2bbe4ca44d0aa8d8b8776f76fb4ca1928acf67da9"
+  ],
+  [
+    "content/sound/w12.mp3",
+    "cc7f9184230f647909c7418a19e52ae50e1cd17833b860801fb7a145d6d84d70"
+  ],
+  [
+    "content/sound/w13.mp3",
+    "2b4810d0d6689ed0c861e522ea561a4bebb1c23fd4ef73494db073d90224ba4e"
+  ],
+  [
+    "content/sound/w14.mp3",
+    "385fa3239db35d4c76dad46c17dede1eca53fdd0c5c2bd9d0d53ab9adcac747a"
+  ],
+  [
+    "content/sound/w15.mp3",
+    "0906c2660089f86d5f623dc8f8b764693dc8e1af5b873467284e2b5f5def2dc3"
+  ],
+  [
+    "content/sound/w16.mp3",
+    "6419392571fce21b94b7ec6565ba04b2563d5c5ff079d4f6fed4ff180901e88b"
+  ],
+  [
+    "content/sound/w17.mp3",
+    "949958bf15bca5afbbc13ff53769656257085bb3d973d9aa31afdb0ef5fd080d"
+  ],
+  [
+    "content/sound/w18.mp3",
+    "16f0d788ebd74ba208e0913dc4cc1149347098a25298b008f0f431e8ec0c8943"
+  ],
+  [
+    "content/sound/w19.mp3",
+    "be68a69d15e3af936cf068a14d883c248baec6c6ef7ddbab54ea0042fe125198"
+  ],
+  [
+    "content/sound/w20.mp3",
+    "8a787d7df3fd06b4191cf5ee8e345324e1fe62ff176f2aec80f41d4471549476"
+  ],
+  [
+    "content/sound/w21.mp3",
+    "2c1e0012fc82f0f150b1431a7b5bbe01e56e63217632a37be4198e3ddb8ddb9f"
+  ],
+  [
+    "content/sound/w22.mp3",
+    "12fa6c6ec877f1bb7dd312ca2a5c3c2ee8e76cda6b57b0ee743face88e2e403f"
+  ],
+  [
+    "content/sound/w23.mp3",
+    "26ad9230ceebbab18c12a91c01fe0157af6f05dd591f8201219f464457d2b61c"
+  ],
+  [
+    "content/sound/w24.mp3",
+    "7862808cf171a7dfe038d27c97c12541f5a415912a72e63b790797934259f1bd"
+  ],
+  [
+    "content/sound/w25.mp3",
+    "fe6400b692fc09482add2900a5d3d86f05ac33bec0ccba79d5137a9615a74937"
+  ],
+  [
+    "content/sound/w26.mp3",
+    "214543bbcfbb12183ec59c65a06bb633c43df780fcc13bd19c01c47d5b12f718"
+  ],
+  [
+    "content/sound/w27.mp3",
+    "a25f0f99715c506c535317fa3f147575188e57da1db219a18202d6d7b08e1111"
+  ],
+  [
+    "content/sound/w28.mp3",
+    "a7833f7a4db3f5ff068b1260c60d27cca07df1b4148df22cb74a139f2e7c1e02"
+  ],
+  [
+    "content/sound/w29.mp3",
+    "259c9736248aaa5c232d23d3496ca584bf43ac47fd9ef56075a9d13e1fc035c4"
+  ],
+  [
+    "content/sound/w30.mp3",
+    "207f68f735ef839cc330ce8a67ad52bea93d309b5f4730f22e4fee0ff4ef9601"
+  ],
+  [
+    "content/sound/w31.mp3",
+    "d309431fba6db45bbe7ca09e85284996ed2e38c2f7c302238ba6124dbe17f3f2"
+  ],
+  [
+    "content/sound/w32.mp3",
+    "092389a888249cd4f30768c8e8a63b8fa9e4780b58ffed684ac6ec35f6015a5a"
+  ],
+  [
+    "content/sound/w33.mp3",
+    "34bfac7dc92b5b6dbb888108cabae3d4de9db99c62802907825a178e1cc2c10a"
+  ],
+  [
+    "content/sound/w34.mp3",
+    "72260363a2befec701ae85479491dc20419586ab8ca129f38842647b24745cce"
+  ],
+  [
+    "content/sound/w35.mp3",
+    "04e291437e27e62b337875a298f7606303c6260953b4a596a3c2c45eaa043a60"
+  ],
+  [
+    "content/sound/w36.mp3",
+    "7c63ae28f3fb7651b56cac3bcb5e5eb32ae7967f6e2768c19aa67dc41ad70c57"
+  ],
+  [
+    "content/sound/w37.mp3",
+    "45d58e44ade12cbc402a35686a606b6a1674e2977e8e305b01f5aa33c59bb860"
+  ],
+  [
+    "content/sound/w38.mp3",
+    "8cd8dc1c32ac26561bccf0eb27ba9d78f88ae6785021ec8c31191eeb8fc2e9b7"
+  ],
+  [
+    "content/sound/w39.mp3",
+    "e03d5e3ecd797537f7fe79a2f01751de0edaf4a95a9547b0630fe044acbc2691"
+  ],
+  [
+    "content/sound/w40.mp3",
+    "32fde829f826751a54c95473ac3d6ea34c7c432041bd84acf69eed1bf4ecf6c0"
+  ],
+  [
+    "content/sound/w41.mp3",
+    "f08c8dcce0f5a59ed0187c71b63257673c2775dbc38e4494870e3888c848c590"
+  ],
+  [
+    "content/sound/w42.mp3",
+    "9e0fa0a824a917fd75dc8a9e7153a303abea9e5891f83ecfe39e32743d233df6"
+  ],
+  [
+    "content/sound/w43.mp3",
+    "e306528f0b1290565fc980455883aa4e4ec25e71e63486b10672de7177db9967"
+  ],
+  [
+    "content/sound/w45.mp3",
+    "bcd06a08f4a3f1968d0236af60439545f686464e5f52b5e7e1c0635fd7046042"
+  ],
+  [
+    "content/sound/w46.mp3",
+    "78c51320da000c61f0a2cc53fcf68b99d3b0f9d7681a407013aac535bdaea8f9"
+  ],
+  [
+    "content/sound/w47.mp3",
+    "4bc5474db37961c94f0ff5821a5b755eabab07a3dd8502448166ae2fe0e01aa4"
+  ],
+  [
+    "content/sound/w48.mp3",
+    "c62ab746be67b6a690f259e815d92622bfd4efb6862da72d07a3786c108d64a6"
+  ],
+  [
+    "content/sound/w49.mp3",
+    "827cdd25783e71f05d13b417e983de9d857f98785e30c60bf95484c9fd2f8793"
+  ],
+  [
+    "content/sound/w50.mp3",
+    "ffd49d2d88a79286efa4564322ee350f84ffe1351053b4d537aff24f9882cc1b"
+  ],
+  [
+    "content/sound/w51.mp3",
+    "576c6e8ff2bc2079074aaee9297891a38a002c3a7a8378d72b1a193a557a8651"
+  ],
+  [
+    "content/sound/w52.mp3",
+    "6299dd185488e2e657cd1e6715213e9e3f50fe3841f7231a1c1c18ca6645dfb9"
+  ],
+  [
+    "content/sound/w53.mp3",
+    "e9be24772b5b5b90bc2f21105392efb187357d66ac78f9de47cb0f2797bd7907"
+  ],
+  [
+    "content/sound/w54.mp3",
+    "ed991fc1403ca506e81ffa7f885fb604c8a6bd0e2c300a2095134583dc1d2dca"
+  ],
+  [
+    "content/sound/w56.mp3",
+    "d90842d44e8d838438507e86bb4684ff27c84931eb7bd935135df599c01b5cb2"
+  ],
+  [
+    "content/sound/w57.mp3",
+    "f8a23458502149fffc7809d5f6f507818a74f96aba8c53180b795dff58beda4d"
+  ],
+  [
+    "content/sound/w58.mp3",
+    "635e8146a1542dc129baefa61cdf28891b1ea03adcc191156ecef3d83fb83dc4"
+  ],
+  [
+    "content/sound/w59.mp3",
+    "93c2adc408f462a3f9db005dc31b9414c825cba7089781a89679dc3c182f22d1"
+  ],
+  [
+    "content/sound/w60.mp3",
+    "890c739929a00737b3f0959bce58f88465c1cbf46bf2e342e208815f01dee9ad"
+  ],
+  [
+    "content/sound/w61.mp3",
+    "adaa66074a01f8018253224c7ad32bab7c64a3fbd3821b3394e70bfaba2cfe3c"
+  ],
+  [
+    "content/sound/w62.mp3",
+    "fc8aa84046783159ef5404768a98c347ce552eea3b5a823789a6a6b21ee136e0"
+  ],
+  [
+    "content/sound/w63.mp3",
+    "9278a74a91d18673c05887e503e9abf92a7119c21c0c646b55831f35a06ef606"
+  ],
+  [
+    "content/sound/w64.mp3",
+    "43ca3dcb3dc422a6f83853aa8d89cb119eb8170759f0e1891f9805770c6cb7d7"
+  ],
+  [
+    "content/sound/w65.mp3",
+    "7c3bf4e0162e4dead22d5230f9f0c91917956de86561e833020761091c8bb31b"
+  ],
+  [
+    "content/sound/w66.mp3",
+    "e46266ab295cf8e4b82f9176a9ef272b6af7885c36eb9e17fcd7931e3804bd41"
+  ],
+  [
+    "content/sound/w67.mp3",
+    "c9b0960baa9c582b942fb27a744849f630e7792303aee9aa9758830530b5457c"
+  ],
+  [
+    "content/sound/w68.mp3",
+    "6d531473a30dd37a077ddd4a87bd05d24dfee0087cbe08aff8d7ab2848182515"
+  ],
+  [
+    "content/sound/w69.mp3",
+    "f12226475b9449dc1eae9501e63c43edc50e20228cbf377bf96efd481ecd05d4"
+  ],
+  [
+    "content/sound/w70.mp3",
+    "d975302e92ed5922e9479eee7776644a1ed955bc8f07564be040dcac2d403883"
+  ],
+  [
+    "content/sound/w71.mp3",
+    "25de534ebcc4eb98222bd97421ddc15da819f5ba4c177b5d390aa069c5d343ff"
+  ],
+  [
+    "content/sound/w72.mp3",
+    "fc9f8425be718ebea659ebc220f0cf761f97d4f1bd3fe17b483a07263b88e237"
+  ],
+  [
+    "content/sound/w73.mp3",
+    "b2096f12fb2093c75dabe8bfbc344284767364e3fd08268afd802c4f0898dd72"
+  ],
+  [
+    "content/sound/w74.mp3",
+    "fccbc9fb32d7fccb33a5a0047d101bb36810c363d9c51d6fb501ad77f2373193"
+  ],
+  [
+    "content/sound/w75.mp3",
+    "13640ef2a9ea79201cee5a8b836ede459cb4dc7ae128bc517f1e09099c0b71d5"
+  ],
+  [
+    "content/sound/w77.mp3",
+    "c36ff88b2ce0913920f585845889598411fb5924e7c36e60784d2f110d5853a3"
+  ],
+  [
+    "content/sound/w78.mp3",
+    "386d91cf5508223c4132cf2c568f6a658bb2a1970c06edbd6f8151f5aef7fc2b"
+  ],
+  [
+    "content/sound/w79.mp3",
+    "ab25afef1d2690fa8fd48fc3ad2dd2702e20c4a9d7de98e8b6c21686f0d8a10a"
+  ],
+  [
+    "content/sound/w80.mp3",
+    "121dd138ce0b559a7a213fc1881cd0e3f9feec03d39cfb9d0dfc0edf3dd84bfe"
+  ],
+  [
+    "content/sound/w81.mp3",
+    "12d9130eec7cad8c786854dd7c37c9312a787bfde5f1ffdd05f933d72f6c0642"
+  ],
+  [
+    "content/sound/w82.mp3",
+    "10aa3f353bc85e571f10d9cec476ff411750b79a26055d3232d62a1dde7bfec9"
+  ],
+  [
+    "content/sound/w83.mp3",
+    "3e6d2bae310ef842db8a24ebce7d63db61c4a4ab2488004113230b737da1bd7a"
+  ],
+  [
+    "content/sound/w84.mp3",
+    "604e08695f0abeb2d519936747bd6a23adfb1472f1563e65fd7f09a75d4ca8f3"
+  ],
+  [
+    "content/sound/w85.mp3",
+    "ab48a5153c2d83699967fb77de78b4ffd1053906121fa1fbf13c3f500f471702"
+  ],
+  [
+    "content/sound/w86.mp3",
+    "e2a5f2ba0e150c3c9d9a853452d74d9d920135962f2aadaea545ab4fd8f932ff"
+  ],
+  [
+    "content/sound/w87.mp3",
+    "7334a5414bbe9b22e4b1a9cef2b4180c98edc42deec3a7185bfedebbde5de8ec"
+  ],
+  [
+    "content/sound/w88.mp3",
+    "71ffce903829e656a786b1290cbc4847d95ebf18fc9441aa9acbe68e39456aed"
+  ],
+  [
+    "content/sound/w89.mp3",
+    "062271d30eb2e6ae26d733abb35ab2cba8f33e90875aba114fe734a3a7acd131"
+  ],
+  [
+    "content/sound/w90.mp3",
+    "e7bcd6a4c00c23352e5b905536e5e5df22eb55ad6653b4132129e3a7785b95b3"
+  ],
+  [
+    "content/sound/w91.mp3",
+    "f46d600008194982244d890aac1f505cd31269c88246700419715999f8d891dd"
+  ],
+  [
+    "content/sound/w92.mp3",
+    "5504bea568521dc20b31d1659a12c380d2a7af191d2ee6e95b72be8af0c9c9f4"
+  ],
+  [
+    "content/sound/w93.mp3",
+    "3ffa35092c886ef778b7b682d3df98f0ff92675fa09547550ffc9c48349b93f3"
+  ],
+  [
+    "content/sound/w94.mp3",
+    "e79fc5b3e7f1494d68dd6424036704bb650d7af1823668eff2df218d3bcba6d7"
+  ],
+  [
+    "content/sound/w95.mp3",
+    "b0d5de2219660b039f7882a55dd97ef87d2b41fda789abd4c37941bb8db08f5e"
+  ],
+  [
+    "content/sound/w96.mp3",
+    "0b1021043c8f26677a9d924509e467f53c47926b268df5d70eaeb85907f70f80"
+  ],
+  [
+    "content/sound/w97.mp3",
+    "e7673c0744ce3ec3477218b2146ae3c3a4020598a216f6952871b193814bafcd"
+  ],
+  [
+    "content/sound/w98.mp3",
+    "f4a93c6ec9703d852d9085d6f3162a77ff4ccc0b652d6f8f1199aff8c5cd9e47"
+  ],
+  [
+    "content/sound/w99.mp3",
+    "8d8bcc40c30230acd99188f0952b566d10a8f339d97658c065e21e70c675be01"
   ],
   [
     "content/tips.json",
@@ -1044,23 +1504,39 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "410680cb575b77bc4cc52dbf0c26af34661a27596bc10a9685e37382624de499"
+    "d6ee32c2b14d7854698a986181d284e823b95a6b15780a5f0fed212bbdd01120"
   ],
   [
     "manifest.webmanifest",
-    "3bb34a713b3de78035b53238477da3b342ddc4ed97b62c989e54b77206155b4a"
+    "143bf074931e4062643df650ea5a434d0f1362e33b20346c02328bdc83428e8c"
   ],
   [
     "reference.html",
-    "b232c316cf98cf07a03ad3724a7ea107a041b04d86ac2a9669d36dc8aafeb509"
+    "3f463162f87a5b7ef0667484e78d91aa4a4ebcfe08e6aeefe6598e5825c28866"
   ],
   [
     "src/app.js",
-    "9c192e5a9e413f27e3d1d9b15aca19fa8e17b23eb80edb1b3d7e19f57b929998"
+    "aaf2cd658d14e5e104456686a9d80ee8ed7eca9997a190c2fa1137b26f67580a"
+  ],
+  [
+    "src/application-view.js",
+    "e9ae1b17b7d7d8afaaf7a0ea6c0df7c3918ece87dcae56995ff698c4190faa4d"
+  ],
+  [
+    "src/book-navigation.js",
+    "bc69d25b0bb472c3e39dec78fac40e61932b073d12557a6c0684c4cf06a752a8"
   ],
   [
     "src/core/answer-input.js",
     "063fc5bbcb4f51b54afb41b9b0f643b106ded6d99a080fa909a24a0dfd25948a"
+  ],
+  [
+    "src/core/application.js",
+    "05d256f6b90e129b8890063d20441cdd984e651c34699021ac0c20fa8e543e16"
+  ],
+  [
+    "src/core/archive.js",
+    "5967c0a232b50a063991ec75dd5a71cabb587653b5ed3b620a45322d0b0b6020"
   ],
   [
     "src/core/assessment.js",
@@ -1068,7 +1544,7 @@ const ASSETS=[
   ],
   [
     "src/core/atlas.js",
-    "c6d4670ee95eeb1c492bf6c847608c1834b8dbd6858043b82ccb3716b7e2f5e9"
+    "f4bd3e8d495de80994373c071190d344eb0703520cfe3bf1c6d523984e3f94c9"
   ],
   [
     "src/core/catalog-ui.js",
@@ -1083,6 +1559,14 @@ const ASSETS=[
     "6ab012d414d452aca5a1e0f5b96ef493cfce4513c344e84f4a47c87e0063f8f7"
   ],
   [
+    "src/core/contrasts.js",
+    "e150e1192781b4ae911f6cce3b154eb5da9e8e6e93f9ca2a7520c3b2391617e3"
+  ],
+  [
+    "src/core/course-plan.js",
+    "ec0b71117899056a2cb2cbd81b9e708b088ded9fcf9b2097fd8ff9c13bed4cdf"
+  ],
+  [
     "src/core/course-settings.js",
     "87dd8e54f3c9b5de0a1cee9761d4122de438dce3d1c5cc295ecf60ddb59e51c9"
   ],
@@ -1095,20 +1579,40 @@ const ASSETS=[
     "6e9ebc24825465a682974873414281cc3486a371f1f7e254fa9abf8888c21b7c"
   ],
   [
+    "src/core/ear.js",
+    "039a659917357a565329752f98f23833f0381d197c37de77f434c9e80f0b31eb"
+  ],
+  [
     "src/core/editorial.js",
     "698c6a22720fa51f699fd47a0e7be45b939e0f9aa9dbc1a5ab0292607fcc54a1"
+  ],
+  [
+    "src/core/editorial55.js",
+    "09a716d8750c2366f3004537b6d561f8b5a285d2a841c735a95265a2c0355ce5"
   ],
   [
     "src/core/exams.js",
     "a209e91713d0b491f201e2f469821a8c0c3476d08681bea5feea1bea2669a596"
   ],
   [
+    "src/core/experiments.js",
+    "b1ff35b5ead30be4d555b38601fb35e7a8a7a1584974deaa3cff77125d6e1f25"
+  ],
+  [
     "src/core/focus.js",
     "ec349255fabec44db6eeedc948bb5caa303296e533cb6e20b655bd371e022bbf"
   ],
   [
+    "src/core/from-reference.js",
+    "5b840bb9e67bff6a719a5b59d153bc469a0e29c9f1386a862c66c30ce4ccf8e4"
+  ],
+  [
     "src/core/guided.js",
     "28d3f3cb8586ae41e7a94fc3ba941d2beed02d1508d44d7cb4733c1f42433eef"
+  ],
+  [
+    "src/core/hearing.js",
+    "54a01ab7d745ee967346929e414645e509bbcc194d4f12c27cf0d3afae9749db"
   ],
   [
     "src/core/history.js",
@@ -1116,7 +1620,7 @@ const ASSETS=[
   ],
   [
     "src/core/home.js",
-    "57b85bbd1268a57589dbcf4df2144b65e68bf1ad08218192e94c1c808d001971"
+    "4373d4746451a0c04045dffbf075458e4f3e9b019226929c00d8abb5dbe794af"
   ],
   [
     "src/core/independent-exam-data.js",
@@ -1135,8 +1639,16 @@ const ASSETS=[
     "8fe6ba22f9d451802692763363ad7ad7de5c263335d9b85027ce3f215d078813"
   ],
   [
+    "src/core/inquiry.js",
+    "318f4be108ab1d04486706226b6af1c4da72cdad2d68a837f3826fbb755215ac"
+  ],
+  [
     "src/core/introductory-pilot.js",
     "f921a7bd5b8ebd50c377f9df25942fafa1e950747481d39be6a8e4231938b237"
+  ],
+  [
+    "src/core/journal55.js",
+    "d39b4644e2b622d5bbe099497f4d57f9cbcb0444fc88fa0e48415e79d5c6da3c"
   ],
   [
     "src/core/learning-diagram.js",
@@ -1195,6 +1707,26 @@ const ASSETS=[
     "de2f81eee4df4ab07c9011011dd59f2165cefaf589743095454dc153e731146f"
   ],
   [
+    "src/core/order.js",
+    "825014b5c19aaec16bed6d530fb23f7f55f1deb4a64d873ed708a12501997218"
+  ],
+  [
+    "src/core/practice-a.js",
+    "d05e741acd6fa21ebb571201676891e322c77390a17cd1b33646c9d037cdb4a4"
+  ],
+  [
+    "src/core/practice-b.js",
+    "73a285f0b069fcb861b3a502925e5cd5e7d232167cd847c331708a3e0730c0a8"
+  ],
+  [
+    "src/core/practice-c.js",
+    "79424d769986b2325aa8af8478969ec9e98ef7584298911ad96993897b63c92c"
+  ],
+  [
+    "src/core/practice-phon.js",
+    "1987a078e6becaf336033f07ce76ac421e101100aa7c0f624a922407a36d6f7b"
+  ],
+  [
     "src/core/practice.js",
     "ab24976e243856066e0b0b2926e63f2f16ef2f14503843fc88b056570f2d1ea4"
   ],
@@ -1207,8 +1739,40 @@ const ASSETS=[
     "bdc9cc96eec2f3ab41715c19376c63ef69e2bb3a0d8c7078397e80327e00ee7d"
   ],
   [
+    "src/core/proof-a.js",
+    "a6b6f75f2ec5c3ac5b9b9a1dd67a92d1e201c4bd7a4bd0c788c883e4a8f611ea"
+  ],
+  [
+    "src/core/proof-b.js",
+    "77cbd60711d4c54a53a0edf43f200db5ca0dce5e8a644c8459b83b5720435970"
+  ],
+  [
+    "src/core/proof-c.js",
+    "ac39f99d04c434a9b1a1b7cb33998822209898abd471c86ea747aadb6510fe54"
+  ],
+  [
+    "src/core/proof-finals.js",
+    "89909afce447e8d8c541d91e42275827e6fc7eac4376dbeedb47073523e54dfb"
+  ],
+  [
+    "src/core/proof-phon.js",
+    "2f847521170eea17915325e45de9d8ed0a24b20b3bdebcc879057a9384b7de58"
+  ],
+  [
+    "src/core/proof.js",
+    "c7a3ee45fe4a96bdac9048e0c65d2cfeba7e22872cfe109aa6be07acf43afea4"
+  ],
+  [
     "src/core/reading-settings.js",
     "086d4f87954cd31dced1f9eb6d20b9bcd0b965eefd9af17056aebda69e1431da"
+  ],
+  [
+    "src/core/reasoning.js",
+    "276cac9134828bea79bb83229cd30c52a8d68dc670f14e6e5e73c944c2a25d97"
+  ],
+  [
+    "src/core/retired.js",
+    "16ce943f85f6da2075b3aa5b79fb7bac3e4e9b3ef146ac314b21f4aebe1c76a7"
   ],
   [
     "src/core/safe-json.js",
@@ -1235,44 +1799,144 @@ const ASSETS=[
     "7b5a4a4f268fa7f4da221082f3e572a1c3d3a1ecc9724762b11a2f6491690d21"
   ],
   [
+    "src/core/tracks.js",
+    "4c625ea1b1f10b6a7b96a950ae903886c6379ec991237ca12b241dd83de52c2c"
+  ],
+  [
+    "src/core/transfer.js",
+    "1f2c6c54d242e02d3038584cb1ef2970e43d6ff9840b5bd2d12367cc4966d91d"
+  ],
+  [
     "src/core/visual-example.js",
     "45facd412123687d2f9772b6ce1027699469affa3e373b6682ad95e014b793d1"
   ],
   [
     "src/core/visual-examples.js",
-    "1998b285e6add9c373cb179e5b35313c366219987fbdf44723d823460879cbc4"
+    "1d0aa1e2dfa0d163bd77135acea2df56b17b7607ebcdf0eb2813a9b7427430fa"
   ],
   [
     "src/core/walk.js",
-    "aab790cffa487444dda1d4eb2d639d3c1e9136a912f9b79bfae6f387099f3008"
+    "b7397288c392ec9d536cde1f745694a0327544d4f93e13b2ee4d3258021096c8"
+  ],
+  [
+    "src/core/writing.js",
+    "d18830505c3bb1db157072f8b23576c373469f573cbd46793853ca38961d8797"
+  ],
+  [
+    "src/course-art.js",
+    "5a77098123a74ec1f7a3bd6212432d29fe819e84299afbcca7f7892d7cedc833"
+  ],
+  [
+    "src/course-view.js",
+    "35e5be71e5b24e907b2027082f3af2b92d8e0d356ba1fbede20b9f5530fe6d04"
+  ],
+  [
+    "src/first-reading.js",
+    "5497795620b236c4f18b73c7283b5dde1964e36bca14e3dfa819d9bad1065537"
   ],
   [
     "src/guided-app.js",
-    "ae6a82690dc2d58e385f5447426d13889259aea84dd01ca221c773becb9aff1c"
+    "3fdcc41994364f956a16d0d12f61912d126e701d383b6e16bec3f8e6186c590d"
+  ],
+  [
+    "src/journal-view.js",
+    "c3e6737531b044634130ca038dd40d917bf27ad49d284c67c1a983d4ee4d3856"
+  ],
+  [
+    "src/learning-view.js",
+    "b36f871047ab5ea1e96b7b8de8cd8b0cf76d337455528691bfd3b2532738271c"
+  ],
+  [
+    "src/listening-view.js",
+    "0316ffc16078cc16150ac792873cbcff947b66e5b607668896483234a7854f7b"
   ],
   [
     "src/portrait.js",
     "bcfa0356f7a10d6dc0da779d64945ab238b1710bfb90d7c4359a5c486daa5d33"
   ],
   [
+    "src/preface.js",
+    "73cce43e107b5b915da24302efaa3a30732afb087e94aa67934510b6a6ec0c90"
+  ],
+  [
+    "src/proof-view.js",
+    "efe79463ce00fdd5a845d73de1ddfbf25e2e9bff03291187c4891ad37df09200"
+  ],
+  [
     "src/pwa.js",
     "36e1b97030ae7b12b7d8c24a122295204e26aaddef69bba7d281b727e6fbc563"
   ],
   [
+    "src/sound-view.js",
+    "64af732058105f6a563ff551bbadefd6a86170cb75b18d4919a2ee2c0e674ebb"
+  ],
+  [
+    "src/speaking.js",
+    "6c30eabcf3f95d7a12c43c908292cfab07abccc8a7f76429cba48b6ab539c1c2"
+  ],
+  [
+    "src/styles/course.css",
+    "d8b2ab71194c84e8320281d3b430a49c4d6651113a49cfee313037616fa655ae"
+  ],
+  [
+    "src/styles/depth.css",
+    "3beaf3f274a1f53947227e45680f8d9f031ff5b39ece52f4ecf6bc2ea6c5e777"
+  ],
+  [
     "src/styles/guided.css",
-    "69145f63b8fd93105c2ee4612da8db75ca607e1bcee8fbd28178d773dbecc6d2"
+    "e12571083bab365ed9bd72a79da6515a274254d352fd04fab12b153ff086ea64"
   ],
   [
     "src/styles/home.css",
     "38539733e7ae59d6b3b5e3105a09d3eb9844cfe8660d6d1099e34aea78e42584"
   ],
   [
+    "src/styles/journal55.css",
+    "a71d923d5698db0585457b294e8d8d0468bd97638310faa61f10894abcc449df"
+  ],
+  [
     "src/styles/main.css",
     "622196e601108d36d5dd9f9c3374f5d6a895f556b4e8c42a6c281d0a361b78a4"
   ],
   [
+    "src/styles/practice.css",
+    "632f6d81f2ae3107609335dc01271e4d77897374acda2f2d43fc2a7a3f103f0b"
+  ],
+  [
+    "src/styles/proof.css",
+    "12b539ec8d8694a0c388c3aa3d98f7504137e9635c702c0a221b1331159f1f33"
+  ],
+  [
+    "src/styles/reading55.css",
+    "54ea009e2e929fc22d858c6cad1b2369197ffe8cef5c3784288b3f00dfea393f"
+  ],
+  [
     "src/styles/reference-return.css",
-    "43939453741e9d974cf8c8f24441a867568525f3494ebc01c672b47dc6ac6069"
+    "2fdf8a03b0faa0e169a463ff671d797644358644aaecc58880bb186f434322b9"
+  ],
+  [
+    "src/styles/sound.css",
+    "441ea346c6bec21a11c81a53c49e63c29315ec341762ba2e59f225c05d980eaa"
+  ],
+  [
+    "src/styles/study.css",
+    "7a639ad36cb55947d09e42b15b6fd100a4d699eafdd6413f8f7d7a69612e268b"
+  ],
+  [
+    "src/styles/transfer.css",
+    "5b84164c0ff230063006ed933cbfbb11815a9a91d1fa107d9dad24351c052d60"
+  ],
+  [
+    "src/styles/type.css",
+    "a9057813a4748c36908946483ebd13597db68c76e2600412f788ff94eede6610"
+  ],
+  [
+    "src/transfer-view.js",
+    "81537be36f47185f75623d0d5ad73867282cd1afdc8656e74a4a0cc83ef29c0e"
+  ],
+  [
+    "src/workshop-view.js",
+    "9f0c7d8d956a985d81c7e702f14e30e555745e467712269bcac33a2c1e3763be"
   ]
 ];
 // Generated release metadata is prepended by scripts/build-pwa.mjs.

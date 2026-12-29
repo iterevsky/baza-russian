@@ -1,0 +1,53 @@
+/* Подробное решение остаётся на той же странице, что и исходная работа. */
+.phon .ear-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.study-tabs{display:flex;gap:.25rem}
+.study-tabs button{flex:1 auto;padding-inline:.44rem}
+.study [data-panel]{margin-top:.65rem;scroll-margin:10px;outline:none}
+.study #lesson-notes{border-top:0;margin:0}
+.study .revision{margin-top:1rem}
+.study .lead-example{margin-top:1.35rem}
+.study .go-ear{padding-top:.45rem}
+.progress-evidence{padding:.9rem 0;border-block:1px solid var(--line);font-size:.93rem;line-height:1.4}
+.progress-evidence p{color:var(--muted);margin:.22rem 0 0}
+.sound-grid em{white-space:normal;text-align:right}
+.exam-link{display:block;font-weight:600;padding:1rem 0 0}
+.proof-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.95rem 0 1.1rem}
+.proof-grid>div{display:flex;flex-direction:column;min-width:0}
+.proof-grid label,#forecast+label,label[for=forecast]{display:block;font-weight:600;margin:0 0 .35em;line-height:1.36}
+.proof-help{margin-top:.36rem;font-size:.92rem}
+.proof-help .pass{color:var(--right)}
+.proof-help .fail{color:var(--wrong)}
+.proof-grid input[aria-invalid=true]{border-color:var(--wrong);background:var(--wrong-bg)}
+.ear-forecast,.model-answer{padding:.7rem .9rem;background:var(--inkless);border-left:3px solid var(--accent);margin:0 0 1rem}
+.ear-forecast p,#first-history p,#exam-first p{white-space:pre-wrap}
+.ear-forecast b{font-size:.9rem;color:var(--accent)}
+#packet{margin-top:1.2rem}
+#packet .rule-ear,#packet .examples-play{margin-top:1rem}
+#packet-status:focus{outline:none}
+#packet .model-answer{margin-top:1rem}
+#sound-reviews #again-today{margin:0 0 1.2rem}
+#revisit summary{display:flex;align-items:center}
+#exam-state{margin-top:.9rem}
+#lesson-task .ear-writing .writing{padding:1rem 0}
+@media(max-width:715px){
+ .phon .ear-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .phon .ear-tabs button{justify-content:center;gap:.3rem}
+ .study-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .study-tabs button{justify-content:center;padding-inline:0;font-size:.86rem}
+ .study-tabs button:nth-last-child(2):nth-child(4){grid-column:span 2}
+ .study-tabs:has(>button:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+}
+@media(max-width:510px){.proof-grid{grid-template-columns:minmax(0,1fr)}.sound-grid em{max-width:6rem}}
+@media(max-width:365px){
+ .phon .ear-tabs,.study-tabs{grid-template-columns:1fr 1fr}
+ .study-tabs button:nth-last-child(2):nth-child(4){grid-column:auto}
+ .study-tabs button:nth-child(5){grid-column:span 2}
+ .sound-grid a{gap:.4rem}
+ .sound-grid em{max-width:5rem;font-size:.79rem}
+}
+.limit-case,.reflection{margin-block:1.1rem;padding:1rem;background:var(--inkless);border-radius:9px}
+.limit-case .notes,.limit-case summary{margin-bottom:0}
+.limit-case h3,.reflection h3{margin-top:.25rem}
+.limit-case details p{padding-bottom:.65rem}
+#first-history p,.ear-forecast p{overflow-wrap:anywhere}
+@media print{.study [data-panel][hidden]{display:block!important}}

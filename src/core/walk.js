@@ -1,7 +1,22 @@
+import {readProofs} from './proof.js';
+import {readWork} from './application.js';
+import {readScenes,readParts} from './hearing.js';
+import {before50,oldWriting} from './archive.js';
+import {readEar} from './ear.js';
 import {readProgress} from './atlas.js';
 import {stages} from './guided.js';
 
-export const WALK_KEY='baza-russian-guided-v3';
+import {retired} from './retired.js';
+import {readInquiry,readExam} from './inquiry.js';
+import {readTransfer} from './transfer.js';
+import {readFinalReader,readLab,readyWriting,workshops} from './writing.js';
+export {readyWriting};
+export const LEGACY_WALK_KEY='baza-russian-guided-v3';
+export const PREVIOUS_WALK_KEY='baza-russian-guided-v4';
+export const V50_KEY='baza-russian-guided-v5';
+export const V51_KEY='baza-russian-guided-v51';
+export const WALK_KEY='baza-russian-guided-v53';
+export const V52_KEY='baza-russian-guided-v52';
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const plain=x=>typeof x==='string'&&!!x.trim();
 const own=(o,k)=>Object.hasOwn(o,k);
@@ -12,10 +27,19 @@ export const names={',':'Запятая',';':'Точка с запятой',':':
 export const URLFor=id=>'#'+encodeURIComponent(id);
 export const sideURL=(kind,id)=>'#'+kind+'/'+encodeURIComponent(id);
 export function routeFor(hash,model){
+ if(/^#intro\/[1-8]$/u.test(hash))return {page:'intro',n:Number(hash.at(-1))};
  if(!hash||hash==='#')return {page:'home'};
- if(hash==='#program'||hash==='#extras')return {page:hash.slice(1)};
+ if(['#journal','#program','#extras','#help','#search','#reviews','#sound','#data'].includes(hash))return {page:hash.slice(1)};
  try{
   const [a,b,...rest]=decodeURIComponent(hash.slice(1)).split('/');
+  if(rest.length===1&&/^(?:rule|example|goal|fact|terms|memory|step-\d{1,3}|hint-[а-яё\u0301 -]{1,100})$/u.test(rest[0])){
+   if(a==='view'&&model.core.has(b))return {page:'lesson',id:b,preview:true,fragment:rest[0]};
+   if(['extra','case'].includes(a)&&model.units.get(b)?.kind===a)return {page:a,id:b,fragment:rest[0]};
+  }
+  if(!rest.length&&a==='section'&&b&&model.path?.some(l=>l.sectionId===b))return {page:'section',id:b};
+  if(!rest.length&&['proof','later'].includes(a)&&model.core.has(b))return {page:a,id:b};
+  if(!rest.length&&a==='recall'&&model.core.has(b))return {page:'recall',id:b};
+  if(!rest.length&&a==='repeat'&&model.core.has(b)&&Object.hasOwn(workshops,b))return {page:'repeat',id:b};
   if(!rest.length&&['view','case','extra','capstone'].includes(a)&&b){
    if(a==='view'&&model.core.has(b))return {page:'lesson',id:b,preview:true};
    if(a==='capstone'||model.units.get(b)?.kind===a)return {page:a,id:b};
@@ -92,6 +116,13 @@ export function buildWalk(model,course,authored){
   const qs=get(authored.exercises,id);
   const matches=qs?qs.map((q,i)=>authorChoice(q,i,id)):
    openIds.has(id)?[]:(src.get(id)??[]).map(legacyQuestion).filter(q=>q&&atMost(q.stem,'___',1)&&(!q.options||new Set(q.options).size===q.options.length&&q.correct.length<q.options.length)).sort((a,b)=>Number(b.mode==='choice')-Number(a.mode==='choice')).slice(0,1);
+  // Разборы к прежним кнопкам привязаны к тексту варианта. Само задание и его история остаются прежними.
+  for(const q of matches){
+   const notes=get(authored.choiceNotes??{},q.id);
+   if(notes===undefined)continue;
+   check(q.mode==='choice'&&record(notes)&&Object.keys(notes).length===q.options.length&&q.options.every(s=>plain(get(notes,s))),'Разбор вариантов '+q.id);
+   q.feedback=q.options.map(s=>notes[s]);
+  }
   check(new Set(matches.map(q=>q.id)).size===matches.length,'Повтор задания: '+id);
   walk[id]={tasks:matches,opening:authored.openers?.[id]??null,writing:openIds.has(id)||!matches.length?'primary':'optional'};
  }
@@ -100,48 +131,147 @@ export function buildWalk(model,course,authored){
 export function answerOK(q,value){
  return q.mode==='choice'?Number.isInteger(value)&&q.correct.includes(value):plain(value)&&q.accepted.some(a=>cmp(a,q.policy)===cmp(value,q.policy));
 }
-export const readyWriting=s=>typeof s==='string'&&s.trim().length>=12&&s.trim().split(/\s+/u).filter(x=>/\p{L}/u.test(x)).length>=3;
 export const itemEmpty=()=>({draft:'',compared:false,task:null,answers:Object.create(null),legacy:null});
 export const counted=(x,c)=>!!c.tasks.length&&c.tasks.every(q=>x?.answers[q.id]?.ok===true);
 export function pillText(x,c){
- if(counted(x,c))return 'Решено';
+ if(counted(x,c)){
+  if(x.compared)return 'Проверка и сверка текста';
+  if(c.tasks.some(q=>x.answers[q.id].misses>0))return 'После исправления';
+  if(x.helped)return 'С разбором';
+  return c.tasks.every(q=>own(x.answers[q.id],'first'))?'С первого раза':'Прежние ответы';
+ }
  if(x?.compared)return 'Сравнили с образцом';
- if(Object.keys(x?.answers??{}).length||x?.draft?.trim()&&x.draft!==x?.legacy?.draft)return 'Есть работа';
+ if(x?.transfer||x?.inquiry?.first||x?.ear||x?.lab?.guess?.trim()||x?.lab?.opened||Object.keys(x?.answers??{}).length||x?.draft?.trim()&&x.draft!==x?.legacy?.draft)return 'Есть работа';
+ if(x?.history||x?.archive||x?.oldDraft)return 'Задание обновлено';
  return x?.legacy?.done?'Прежняя сверка':x?.legacy?.draft?.trim()?'Старый черновик':'';
+}
+// Идентификаторы выпущенных вопросов неизменяемы. Состав проверяет тест совместимости.
+export function submitAnswer(row,q,value){
+ const prev=row.answers[q.id];
+ if(prev?.ok)return;
+ const ok=answerOK(q,value);
+ const a={value,ok,misses:Math.min(999,(prev?.misses??0)+(ok?0:1))};
+ if(!prev)a.first=value;
+ else if(own(prev,'first'))a.first=prev.first;
+ row.answers[q.id]=a;
+ row.task=q.id;
+}
+function readAnswers(questions,source,legacy=false){
+ const qs=new Map(questions.map(q=>[q.id,q]));
+ const out={task:source.task,answers:Object.create(null)};
+ check(record(source.answers)&&(source.task===null||qs.has(source.task)),'Неизвестное задание урока');
+ for(const [key,a] of Object.entries(source.answers)){
+  const q=qs.get(key);
+  check(q&&record(a)&&Number.isInteger(a.misses)&&a.misses>=0&&a.misses<=999&&typeof a.ok==='boolean','Некорректная попытка');
+  const valid=v=>q.mode==='choice'?Number.isInteger(v)&&v>=0&&v<q.options.length:plain(v)&&v.length<=120;
+  check((a.value===null||valid(a.value))&&(a.ok||a.misses>0)&&a.ok===answerOK(q,a.value),'Ответ не соответствует результату');
+  const result=out.answers[key]={value:a.value,ok:a.ok,misses:a.misses};
+  if(!legacy&&own(a,'first')){
+   check(valid(a.first)&&(a.misses===0?a.ok&&a.first===a.value:!answerOK(q,a.first)),'Некорректный первый ответ');
+   result.first=a.first;
+  }
+ }
+ return out;
 }
 export function readWalk(raw,model,sections,walk){
  const sectionsSet=new Set(sections.map(x=>x.id));
- const out={version:3,last:null,items:Object.create(null),lastExtra:null,capstoneDrafts:Object.create(null),capstoneCompared:Object.create(null)};
+ const out={version:8,proofs:Object.create(null),edits:Object.create(null),last:null,items:Object.create(null),lastExtra:null,capstoneDrafts:Object.create(null),capstoneCompared:Object.create(null)};
  if(raw===null)return out;
  if(raw?.version===1){
   const old=readProgress(raw,model,sections);
   out.last=old.last?{id:old.last.id,focus:old.last.stage==='lesson'?'lesson':'task'}:null;
   out.lastExtra=old.lastExtra;Object.assign(out.capstoneDrafts,old.capstoneDrafts);
   for(const [id,x] of Object.entries(old.items)){
-   const n=out.items[id]=itemEmpty();n.draft=x.draft;if(x.draft||x.checks.length||x.done)n.legacy={...x};
+   const n=out.items[id]=itemEmpty();if(own(oldWriting,id)&&x.draft)n.oldDraft={text:x.draft,compared:false};else n.draft=x.draft;if(x.draft||x.checks.length||x.done)n.legacy={...x};
   }
   return out;
  }
- check(record(raw)&&raw.version===3&&own(raw,'last')&&record(raw.items)&&record(raw.capstoneDrafts)&&record(raw.capstoneCompared),'Неподходящая копия прогресса');
+ check(record(raw)&&[3,4,5,6,7,8].includes(raw.version)&&own(raw,'last')&&record(raw.items)&&record(raw.capstoneDrafts)&&record(raw.capstoneCompared),'Неподходящая копия прогресса');
  check(raw.last===null||record(raw.last)&&model.core.has(raw.last.id)&&['lesson','task'].includes(raw.last.focus),'Неизвестное место учёбы');
  check(raw.lastExtra===null||model.units.get(raw.lastExtra)?.kind==='extra','Неизвестный факультатив');
+ if(raw.version>=6&&own(raw,'exam')){
+  out.exam=readExam(raw.exam);
+  if(raw.version>=7&&own(raw.exam,'application'))out.exam.application=readWork(raw.exam.application,4,raw.exam.compared);
+  if(raw.version>=7&&own(raw.exam,'parts')){
+   out.exam.parts=readParts(raw.exam.parts);
+   if(raw.version===7){
+    out.exam.previousParts=out.exam.parts.slice(1,3);
+    for(const i of [1,2])out.exam.parts[i]={heard:false,text:false,first:null,answer:null};
+   }
+  }
+  if(raw.version===8&&own(raw.exam,'previousParts')){
+   const saved=raw.exam.previousParts;
+   check(Array.isArray(saved)&&saved.length===2&&out.exam.parts,'Нет прежней работы');
+   out.exam.previousParts=readParts([out.exam.parts[0],...saved,...out.exam.parts.slice(3)]).slice(1,3);
+  }
+  if(raw.version===6&&(raw.exam.compared||out.exam.packet.first))out.exam.packet.written=true;
+ }
+ if(raw.version===8)Object.assign(out,readProofs(raw,sectionsSet));
  out.last=raw.last;out.lastExtra=raw.lastExtra;
  for(const [id,s] of Object.entries(raw.capstoneDrafts)){check(sectionsSet.has(id)&&draftOK(s),'Неподходящий черновик работы');out.capstoneDrafts[id]=s}
  for(const [id,v] of Object.entries(raw.capstoneCompared)){check(sectionsSet.has(id)&&v===true&&readyWriting(out.capstoneDrafts[id]),'Неподходящая сверка работы');out.capstoneCompared[id]=true}
  for(const [id,x] of Object.entries(raw.items)){
   check(model.ids.has(id)&&record(x)&&draftOK(x.draft)&&typeof x.compared==='boolean'&&(!x.compared||readyWriting(x.draft))&&record(x.answers),'Некорректная запись урока');
-  const row=itemEmpty(),qs=new Map(walk[id].tasks.map(q=>[q.id,q]));
-  check(x.task===null||qs.has(x.task),'Неизвестное задание урока');
-  for(const [key,a] of Object.entries(x.answers)){
-   const q=qs.get(key);
-   check(q&&record(a)&&Number.isInteger(a.misses)&&a.misses>=0&&a.misses<=999&&typeof a.ok==='boolean','Некорректная попытка');
-   const val=a.value;
-   check(val===null?!a.ok&&a.misses>0:q.mode==='choice'?Number.isInteger(val)&&val>=0&&val<q.options.length:plain(val)&&val.length<=120,'Некорректный ответ');
-   check(a.ok===answerOK(q,val),'Ответ не соответствует результату');
-   row.answers[key]={value:val,ok:a.ok,misses:a.misses};
+  const row=itemEmpty(),old=get(retired,id);
+  if(raw.version===3&&old){
+   // В старом файле нет нового вопроса, даже когда верна та же кнопка.
+   const history=readAnswers(old,x,true);
+   if(history.task||Object.keys(history.answers).length)row.history=history;
+  }else if(raw.version<5&&own(before50,id)){
+   const a=readAnswers(before50[id],x,raw.version===3);
+   if(a.task||Object.keys(a.answers).length)row.archive=a;
+  }else{
+   Object.assign(row,readAnswers(walk[id].tasks,x,raw.version===3));
+  }
+  if(raw.version>=6){
+   if(own(x,'inquiry'))row.inquiry=readInquiry(id,x.inquiry);
+   if(own(x,'transfer')){row.transfer=readTransfer(id,x.transfer);check(row.transfer,'Неверная запись дополнительной задачи')}
+  }
+  if(raw.version===6&&row.inquiry?.proof&&(x.compared||row.inquiry.proof.first))row.inquiry.proof.written=true;
+  if(raw.version>=7){
+   if(own(x,'application')){
+    check(model.core.has(id),'Неизвестный урок для самостоятельной работы');
+    row.application=readWork(x.application,model.book[id].practice.criteria.length,x.compared);
+   }
+   if(own(x,'listening'))row.listening=readScenes(model.lessons.get(id)?.number,x.listening);
+  }
+  if(raw.version>=5){
+   if(own(x,'archive')){
+    check(own(before50,id)&&record(x.archive),'Неизвестная редакция');
+    row.archive=readAnswers(before50[id],x.archive);
+   }
+   if(own(x,'oldDraft')){
+    const a=x.oldDraft;
+    check(own(oldWriting,id)&&record(a)&&draftOK(a.text)&&typeof a.compared==='boolean'&&(!a.compared||readyWriting(a.text)),'Неизвестная письменная работа');
+    row.oldDraft={text:a.text,compared:a.compared};
+   }
+   if(own(x,'final')){
+    check(id==='ru.argumentation.independent-writing.foundation'&&record(x.final)&&draftOK(x.final.revision)&&draftOK(x.final.reason),'Ошибка в итоговой редакции');
+    row.final={revision:x.final.revision,reason:x.final.reason};
+    if(raw.version>=8&&own(x.final,'hours')){
+     check(Array.isArray(x.final.hours)&&x.final.hours.length===2&&x.final.hours.every(s=>typeof s==='string'&&s.length<=8),'Ошибка в часах приёма');
+     row.final.hours=[...x.final.hours];
+    }
+    if(raw.version>=6&&own(x.final,'reader'))row.final.reader=readFinalReader(x.final.reader);
+   }
+   if(own(x,'ear'))row.ear=readEar(id,x.ear);
+  }
+  if(raw.version>=4){
+   if(own(x,'history')){
+    check(old&&record(x.history),'Неизвестная история урока');
+    row.history=readAnswers(old,x.history,true);
+   }
+   if(own(x,'lab')){
+    row.lab=readLab(id,x.lab);
+    check((!x.compared||row.lab.opened)&&(row.lab.started===null||x.compared),'Проверьте сверку текста');
+   }
+   if(own(x,'helped')){check(x.helped===true,'Неверная отметка о помощи');row.helped=true}
   }
   if(x.legacy!==null)row.legacy=readProgress({version:1,items:{[id]:x.legacy},last:null},model,sections).items[id];
-  row.draft=x.draft;row.compared=x.compared;row.task=x.task;out.items[id]=row;
+  if(raw.version<5&&own(oldWriting,id)&&x.draft){
+   row.oldDraft={text:x.draft,compared:x.compared};
+  }else{row.draft=x.draft;row.compared=x.compared}
+  out.items[id]=row;
  }
  return out;
 }

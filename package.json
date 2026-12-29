@@ -1,12 +1,13 @@
 {
   "name": "baza-russian",
-  "version": "4.0.0",
+  "version": "5.5.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
     "start": "node scripts/serve.mjs",
     "pwa:build": "node scripts/build-pwa.mjs",
-    "audit": "node scripts/audit-quality.mjs"
+    "audit": "node scripts/audit-quality.mjs",
+    "audit:route": "node scripts/audit-route.mjs"
   }
 }

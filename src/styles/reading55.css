@@ -1,0 +1,58 @@
+body[data-page=intro] main{max-width:1010px}
+.mobile55{display:none}
+.book-links55{justify-content:space-between;gap:8px 20px;margin-top:10px}
+.book-links55 a,.mobile55 a{color:var(--accent);font-weight:670;font-size:.91rem}
+.toc55{display:block;margin:14px 0}
+.toc55 summary{cursor:pointer;padding:14px 20px;font-weight:760;color:var(--accent)}
+.toc55 small{font-size:.83rem;font-weight:570;color:var(--muted);margin-left:.7rem}
+.toc55 a .unit54{min-width:3.2rem;font-variant-numeric:tabular-nums}
+.toc55 a span:nth-child(2){flex:1}
+.toc55 a[aria-current]{background:var(--inkless)}
+.start55,#theory55{line-height:1.68;overflow-wrap:anywhere}
+.start55>.over54{margin:12px 0}
+.start55>p:not(.over54),#theory55>p:not(.over54),#theory55 li,.principle55 p{font-size:1.065rem;margin:.85em 0;max-width:72ch}
+#theory55{margin:22px 0 0;scroll-margin:14px}
+#theory55 ol{padding-left:1.7rem}
+#theory55 li{padding-left:.3rem}
+#theory55 li::marker{color:var(--accent);font-weight:760}
+.start55 blockquote,#theory55 blockquote{border-inline-start:3px solid var(--accent);background:var(--lesson);padding:14px 20px;color:var(--ink);font:550 clamp(1.18rem,2vw,1.46rem)/1.44 var(--serif);margin:18px 0;white-space:pre-line}
+.principle55{background:var(--right-bg);border-radius:14px;margin:18px 0;padding:16px 20px}
+.principle55 b{color:var(--accent)}
+.principle55 p{margin:.35em 0 0}
+#options55{display:grid;gap:.7rem}
+#options55 button{width:100%;text-align:left}
+#review55:not(:empty){margin-top:16px}
+#review55 small{display:block;margin:.65rem 0}
+#review55 button{margin:.5rem 0}
+.guide55{margin-top:15px}
+.guide55 :is(label,textarea){display:block;width:100%;margin:.65em 0}
+.guide55 button{margin:3px 8px 3px 0}
+.guide-question{font-weight:650}
+.start55 .lesson-tail{align-items:stretch}
+.start55 .lesson-tail a{white-space:normal;max-width:100%;text-align:left}
+:where(.guide55,.toc55,.start55,#theory55,.mobile55) :is(button,a,summary):focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+#lesson-task{margin-top:25px;scroll-margin-top:12px}
+@media(max-width:840px){
+ .aux54 .intro-link55{display:none}
+ .mobile55{display:flex;gap:5px 18px;justify-content:space-between;flex-wrap:wrap;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+ .mobile55 a{display:flex;min-height:40px;align-items:center;font-size:.83rem;text-decoration:none}
+ .start55 :is(p,li),#theory55 :is(p,li){font-size:1rem}
+ body{scroll-padding-bottom:90px}
+ html{scroll-padding-bottom:90px}
+}
+@media(max-width:480px){
+ .toc55 summary{padding:12px 14px}
+ .toc55 summary small{display:block;margin-left:1.2rem}
+ .toc55 .row54{gap:.45rem;padding-inline:10px;flex-wrap:wrap}
+ .toc55 .row54 small{font-size:.7rem;margin:0}
+ .toc55 .unit54{font-size:.76rem}
+ .cover-art54{pointer-events:none}
+ .open54:has(#begin00) h2{padding-top:13px}
+ .start55 blockquote,#theory55 blockquote,.principle55{padding:13px 15px}
+}
+@media print{
+ .mobile55,.guide55,#practice55,.book-links55{display:none}
+ .start55,.principle55,#theory55{break-inside:auto}
+ .principle55,blockquote{break-inside:avoid}
+}
+.destination55{margin-top:1.6rem}.destination55 blockquote{margin:.55rem 0;padding:1rem 1.3rem;background:var(--inkless);font:550 1.19rem/1.5 var(--serif);border-inline-start:3px solid var(--accent)}

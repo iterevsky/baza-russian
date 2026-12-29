@@ -1,2 +1,7 @@
 .guide-return{display:block;width:fit-content;padding:8px 16px;min-height:44px;color:var(--accent);font:650 14px/1.9 var(--sans)}
 .guide-return[hidden]{display:none}
+
+.archive55{display:flex;align-items:center;gap:2px 24px;flex-wrap:wrap;background:var(--paper);border-bottom:1px solid var(--line);padding:6px clamp(16px,3vw,48px) 10px}
+.archive55 .guide-return{padding-inline:0}
+.archive55 div{flex:1 1 420px;font:500 14px/1.45 var(--sans)}
+.archive55 span{display:block;color:var(--muted)}

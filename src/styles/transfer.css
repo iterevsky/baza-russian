@@ -1,0 +1,10 @@
+#transfer-task label{display:block;margin:.9rem 0 .35rem;font-weight:650}
+#transfer-task .transfer-msg{margin:.35rem 0;font-size:.96rem}
+#transfer-task .correct{color:var(--right)}
+#transfer-task .incorrect{color:var(--wrong);font-weight:600}
+#transfer-task input[aria-invalid=true]{border-color:var(--wrong);background:var(--wrong-bg)}
+#transfer-task input[readonly]{background:var(--inkless)}
+#transfer-task .transfer-buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+#transfer-hide{margin-bottom:.75rem}
+#transfer-show,#transfer-hint{border-left:3px solid var(--accent);padding:.75rem 1rem;background:var(--inkless);margin:1rem 0}
+#transfer-outcome:not(:empty){margin-top:1rem}

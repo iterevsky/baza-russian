@@ -1,0 +1,25 @@
+.proof53{padding:clamp(16px,3.5vw,34px);border:1px solid var(--line);border-top:4px solid var(--right);border-radius:18px;background:var(--lesson);margin:1.4rem 0;overflow-wrap:anywhere;min-width:0}
+.proof53 h2{font:normal clamp(1.45rem,3vw,2rem)/1.2 var(--serif);margin:.45rem 0 1rem}
+.proof53 .case53{font:normal clamp(1.15rem,2vw,1.35rem)/1.5 var(--serif);padding:.8rem 0;border-block:1px solid var(--line)}
+.proof53 label{display:block;margin:1rem 0 .45rem;font-weight:600;font-size:1rem}
+.proof53 input,.proof53 textarea,.hours53 input{display:block;min-width:0;width:100%;border-radius:9px;border:1px solid var(--border);font:inherit;background:var(--paper);color:var(--ink);padding:.7rem .85rem}
+.proof53 [readonly]{background:var(--inkless);border-color:var(--line)}
+.proof53 [aria-invalid=true]{border:2px solid var(--wrong)}
+.proof53 [aria-invalid=true]+p{color:var(--wrong)}
+.proof53 .small53,.proof53 .message,.entry53 span{font:normal .93rem/1.5 var(--sans);color:var(--muted);margin:.5rem 0}
+.proof53 .message{color:var(--wrong)}
+.proof53 .small53 b{color:var(--right)}
+.proof53 .origin53,.proof53 .answer53,.model53,.intro53{margin:1rem 0;padding:.8rem 1rem;border-radius:10px;background:var(--inkless)}
+.proof53 .answer53,.model53{background:var(--right-bg);color:var(--right)}
+.proof53 :is(.origin53,.answer53,.model53) p{margin:.4rem 0;white-space:pre-wrap}
+.proof53 button,.proof53 a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.proof53 summary{cursor:pointer;padding:.65rem 0;color:var(--accent)}
+.stats53{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0;gap:.75rem}
+.stats53 div{border-inline-start:2px solid var(--line);padding-inline-start:.85rem;color:var(--muted);font:normal .94rem/1.4 var(--sans)}
+.stats53 b{display:block;font:normal 1.75rem/1.25 var(--serif);color:var(--right);font-variant-numeric:tabular-nums}
+.entry53{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:1rem;padding:.7rem 1rem;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.entry53 b{flex:1 1 17rem}
+.entry53 span{margin:0}
+.hours53{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:540px){.stats53{grid-template-columns:1fr}.stats53 div{display:flex;align-items:center;gap:.5rem}.stats53 b{min-width:5rem;font-size:1.3rem}.proof53 .primary{width:100%}.entry53 span{display:block;width:100%}}
+.trace53{display:block;font:normal .89rem/1.4 var(--sans);opacity:.91;margin:.7rem 0 .15rem}

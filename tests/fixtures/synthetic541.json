@@ -1,0 +1,110 @@
+{
+  "version": 8,
+  "proofs": {
+    "2": [
+      {
+        "draft": [
+          "Черновик первой гипотезы",
+          ""
+        ],
+        "guess": "",
+        "first": null,
+        "checked": false,
+        "hint": true,
+        "model": false,
+        "why": "",
+        "note": "",
+        "time": null,
+        "submitted": null
+      }
+    ]
+  },
+  "edits": {},
+  "last": {
+    "id": "plus.voice-01",
+    "focus": "task"
+  },
+  "items": {
+    "plus.voice-01": {
+      "draft": "Сосед ли забрал посылку вчера?",
+      "compared": false,
+      "task": "uni-01",
+      "answers": {
+        "uni-01": {
+          "value": 2,
+          "ok": true,
+          "misses": 1,
+          "first": 0
+        }
+      },
+      "legacy": null,
+      "application": {
+        "start": null,
+        "runs": [
+          {
+            "idea": "",
+            "opened": false,
+            "first": null,
+            "choice": null,
+            "flip": true,
+            "help": false
+          },
+          {
+            "idea": "",
+            "opened": false,
+            "first": null,
+            "choice": null,
+            "flip": false,
+            "help": false
+          },
+          {
+            "idea": "",
+            "opened": false,
+            "first": null,
+            "choice": null,
+            "flip": false,
+            "help": false
+          }
+        ],
+        "criterion": -1,
+        "comment": "",
+        "signed": false
+      },
+      "inquiry": {
+        "step": 3,
+        "first": "Сосед ли забрал посылку вчера?",
+        "start": null,
+        "recall": [
+          {
+            "draft": "",
+            "compared": false
+          },
+          {
+            "draft": "",
+            "compared": false
+          }
+        ],
+        "part": "proof"
+      },
+      "listening": [
+        {
+          "flip": false,
+          "heard": [],
+          "text": false,
+          "first": null,
+          "answer": null
+        },
+        {
+          "flip": false,
+          "heard": [],
+          "text": false,
+          "first": null,
+          "answer": null
+        }
+      ]
+    }
+  },
+  "lastExtra": null,
+  "capstoneDrafts": {},
+  "capstoneCompared": {}
+}
