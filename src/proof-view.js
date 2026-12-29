@@ -10,6 +10,19 @@ const summarize=(q,d)=>!d?.time?'В работе':previousMark(q,d)?'Прежн�
 const describe=(q,values)=>values.map((v,i)=>'<p><span class="trace53">'+esc(q[i+1][0])+'</span>'+esc(v)+'</p>').join('');
 const original=(q,d)=>'<div class="origin53"><b>Первая попытка</b>'+describe(q,d.first)+'<p>'+esc(d.why)+'</p></div>';
 const review=(q,d)=>'<div class="answer53"><b>Итог и основание</b>'+describe(q,d.draft)+'<p>'+esc(d.note)+'</p></div>';
+// Догадка и обоснование сохраняются раздельно. Показываем причину
+// только для известной ошибки, остальные ответы сверяем по опоре вопроса.
+function nudge(key,j,i,value,tip){
+ if(j)return tip;
+ const v=value.trim().toLowerCase().replace(/[.«»]/gu,'');
+ if(key===42){
+  if(i===0&&v==='управление')return 'При управлении главное слово требует определённого падежа. Посмотрите, что здесь происходит с прилагательным при смене числа существительного.';
+  if(i===0&&v==='примыкание')return 'При примыкании зависимое слово не меняет форму. Сравните форму прилагательного для одного предмета и для нескольких.';
+  if(i===1&&v==='красное')return 'Вы оставили признак одного предмета. Как изменится окончание прилагательного во множественном числе?';
+ }
+ if(key===1&&i===0&&v==='вторник')return 'Во вторник договорились о переносе. Для зала важен день самой репетиции. С каким словом связан предлог «на»?';
+ return tip;
+}
 export function mountProof(host,state,key,j,save,lesson=null,finish=()=>{}){
  const isFinal=!lesson,q=pairs[key][j],book=state.proofs;
  const rows=book[key]??(book[key]=[]);
@@ -26,12 +39,13 @@ export function mountProof(host,state,key,j,save,lesson=null,finish=()=>{}){
  const one=s=>host.querySelector(s);
  host.classList.add('proof53');
  const message=(s,id)=>{one('.message').textContent=s;one('#'+id)?.focus()};
- const change=(name,fn)=>{const el=one('#'+name);if(el&&!el.readOnly)el.oninput=()=>{fn(el.value);save()}};
+ const change=(name,fn)=>{const el=one('#'+name);if(el&&!el.readOnly)el.oninput=()=>{one('.message').textContent='';fn(el.value);save()}};
  const bind=(a,fn)=>{const b=one('[data-do="'+a+'"]');if(b)b.onclick=fn};
- const run=()=>{save();draw(true);finish()};
+ const run=(focus=true)=>{save();draw(focus);finish()};
  function draw(focus=false){
   const ok=solved(q,d),closed=!!d.time,first=d.first,guess=!!d.guess;
   const marks=d.checked&&markPair(q,d.draft);
+  const initial=first&&markPair(q,first);
   const field=i=>{
    const [ask,,tip]=q[i+1],name='result53-'+i,lock=ok||!i&&guess&&!first;
    const rule=formRule(q,i);
@@ -39,31 +53,48 @@ export function mountProof(host,state,key,j,save,lesson=null,finish=()=>{}){
      rule==='dash'&&q[i+1][1].split('|')[0].includes('—');
    const keyboard=!lock&&showKeys?'<div class="try-buttons" role="group" aria-label="Вставить знак в поле выше">'+
      ['-','–','—'].map((sign,k)=>'<button type="button" class="quiet" data-insert="'+i+'" aria-label="Вставить '+['дефис','короткое тире','длинное тире'][k]+'">'+sign+'</button>').join('')+'</div>':'';
-   const hint=key===12&&!j&&i===1&&/^ло́?дки$/iu.test(d.draft[i].trim())?'В «лодки» после [т] по-прежнему идёт глухой [к’]. Оставьте множественное число, но измените падеж. Подставьте «пять».':tip;
-   return '<div><label for="'+name+'">'+esc(ask)+'</label><input id="'+name+'" type="text" maxlength="320" autocomplete="off" spellcheck="false" value="'+esc(d.draft[i])+'" aria-describedby="fb53-'+i+'" '+(lock?'readonly':'')+(marks&&!marks[i]?' aria-invalid="true"':'')+'>'+
-   '<p class="small53" id="fb53-'+i+'">'+(marks?.[i]?'<b>Верно.</b>':marks||d.hint?esc(hint+(rule==='case'?' Проверьте заглавные и строчные буквы.':keyboard?' Сверьте вид знака. Кнопки ниже вставят его на месте курсора.':rule?' Проверьте также начертание знака.':'')):'')+'</p>'+keyboard+'</div>';
+   const hint=key===12&&!j&&i===1&&/^ло́?дки$/iu.test(d.draft[i].trim())?'В «лодки» после [т] по-прежнему идёт глухой [к’]. Оставьте множественное число, но измените падеж. Подставьте «пять».':marks?nudge(key,j,i,d.draft[i],tip):tip;
+   const reason=esc(hint+(rule==='case'?' Проверьте заглавные и строчные буквы.':keyboard?' Сверьте вид знака. Кнопки ниже вставят его на месте курсора.':rule?' Проверьте также начертание знака.':''));
+   const note=marks?.[i]?'<b>'+(initial&&!initial[i]?'Исправлено.':'Верно.')+'</b>':marks||d.hint?'<strong>Базье подсказывает.</strong> '+reason:'';
+   return '<div class="reply56"><label for="'+name+'"><span class="index56">'+(i+1)+'.</span> '+esc(ask)+'</label>'+
+    '<input id="'+name+'" type="text" maxlength="320" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(d.draft[i])+'" aria-describedby="fb53-'+i+'" '+(lock?'readonly ':'')+(marks?'aria-invalid="'+(!marks[i])+'"':'')+'>'+
+    '<p class="small53" id="fb53-'+i+'">'+note+'</p>'+keyboard+'</div>';
   };
-  const phase=closed?'Итог':ok?'Сверка':first?'Исправление':guess?'Проверка гипотезы':'Гипотеза';
+  const phase=closed?'Итог':ok?'3 из 3 · Объяснение':first?'2 из 3 · Исправление':guess?'2 из 3 · Проверка':'1 из 3 · Первый ответ';
   const after=closed&&!isFinal?'<p class="small53">'+(j?'Между первой работой и новой попыткой прошло полных суток — '+Math.floor((d.submitted-rows[0].time)/86400000)+'.':rows[1]?.time?link(proofLink(lesson,true),'Открыть повторную работу'):available(rows)?link(proofLink(lesson,true),'Проверить себя на новом примере'):'Новая задача откроется '+stamp(opens(rows))+'. Ссылка появится в журнале.')+'</p>':'';
-  const call=first&&!markPair(q,first).every(Boolean)?'Что пришлось изменить? Объясните причину ошибки и способ её проверить.':'Что подтверждает ваш ответ? Сформулируйте, когда пришлось бы решить иначе.';
-  const result=marks&&!ok?'<div class="feedback wrong" role="status"><b>'+(marks[0]?'Первая часть верна. Проверьте вторую.':marks[1]?'Вторая часть верна. Пересмотрите первую.':'Сверьте обе части с условием.')+'</b><p>Под каждым полем есть подсказка. Сохраните верную часть, исправьте остальное и проверьте ещё раз.</p></div>':'';
-  const model=previousMark(q,d)?'<p>Сохранён результат прежней версии. При сверке она не различала регистр букв или начертание знака. Проверьте свою запись по разбору.</p><p>'+esc(q[3])+'</p>':ok||d.model?'<div class="model53"><b>'+(ok?'Оба поля совпали с ключом':'Разбор для самопроверки')+'</b><p>'+esc(q[3])+'</p>'+(d.model?'<p>Ключи по порядку — '+esc(q.slice(1,3).map(f=>f[1].split('|')[0]).join(' · '))+'.</p>':'')+'</div>':'';
-  host.innerHTML='<p class="label">'+(isFinal?(j?'Новая ситуация после разбора':'Проверка итоговой работы'):j?'Спустя две недели · № '+key:'Рассуждение · № '+key)+' · '+phase+'</p>'+
-  '<h2 tabindex="-1">'+(closed?summarize(q,d):j?'Проверьте способ на другом примере':'От ответа к доказательству')+'</h2>'+
+  const call=initial&&!initial.every(Boolean)?'Что пришлось изменить? Объясните причину ошибки и способ её проверить.':'Что подтверждает ваш ответ? Сформулируйте, когда пришлось бы решить иначе.';
+  const result=marks&&!ok?'<div class="feedback wrong" role="status"><b>'+(marks[0]?'В первом поле верно. Исправьте второе.':marks[1]?'Во втором поле верно. Исправьте первое.':'Исправьте оба ответа.')+'</b></div>':'';
+  const history=first?'<details class="past56"><summary>Первая попытка и объяснение</summary>'+original(q,d)+'</details>':'';
+  const model=previousMark(q,d)?'<p>Сохранён результат прежней версии. При сверке она не различала регистр букв или начертание знака. Проверьте свою запись по разбору.</p><p>'+esc(q[3])+'</p>':ok||d.model?'<div class="model53" tabindex="-1"><b>'+(ok?'Оба коротких ответа верны':'Разбор для самопроверки')+'</b><p>'+esc(q[3])+'</p>'+(d.model?'<p>Ключи по порядку — '+esc(q.slice(1,3).map(f=>f[1].split('|')[0]).join(' · '))+'.</p>':'')+'</div>':'';
+  host.innerHTML='<p class="label">'+(isFinal?(j?'Новая ситуация после разбора':'Проверка итоговой работы'):j?'Спустя две недели · № '+key:'Задание к уроку '+key)+' · '+phase+'</p>'+
+  '<h2 tabindex="-1">'+(closed?summarize(q,d):j?'Проверьте способ на другом примере':ok?'Объясните решение':first?'Разберите ошибку':'Ответьте и обоснуйте')+'</h2>'+
   '<p class="case53">'+esc(q[0])+'</p>'+
   (closed?original(q,d)+review(q,d)+'<details><summary>Сверить с разбором</summary>'+model+'</details>'+after:
-  '<p class="small53">'+(!guess?'Что вы заметили? Дайте короткий ответ. На следующем шаге проверьте догадку.':first?'Первая попытка сохранена.':'Проверьте своё предположение. Если оно не подтвердится, вы сможете его исправить.')+'</p>'+
-  (first?original(q,d):'')+result+field(0)+(guess?field(1):'')+
+  (guess&&!first?'<p class="small53">Первый ответ записан. Заполните второе поле и объясните решение. После проверки ошибку можно исправить.</p>':'')+
+  history+result+field(0)+(guess?field(1):'')+
   (guess&&!first?text('idea53','Почему вы так решили? Назовите признак и свяжите его с ответом.',d.why):'')+model+
   (ok?text('note53',call,d.note):'')+
-  '<div class="try-buttons">'+act('submit',ok?'Завершить рассуждение':!guess?'Записать гипотезу':first?'Проверить исправление':'Проверить обе части','primary')+
-  (!d.hint&&!first?act('hint','Нужна подсказка'):'')+(first&&!ok&&!d.model?act('show','Посмотреть разбор'):'')+'</div>'+
+  '<div class="try-buttons">'+act('submit',ok?'Завершить рассуждение':!guess?'Записать первый ответ':first?'Проверить исправление':'Проверить оба ответа','primary')+
+  (!d.hint&&!first?act('hint','Подсказка Базье'):'')+(first&&!ok&&!d.model?act('show','Открыть разбор с ответами'):'')+'</div>'+
   '<p class="message" role="status"></p>')+
   (closed&&j&&!isFinal?'<details><summary>Сравнить с первым рассуждением</summary><p>'+esc(pairs[key][0][0])+'</p>'+original(pairs[key][0],rows[0])+review(pairs[key][0],rows[0])+'</details>':'')+
   '<p class="small53">'+(d.hint||d.model?'Обращение за помощью отмечено. ':'')+'Учебник сверяет два коротких ответа. Смысл объяснения вы оцениваете сами.</p>';
-  if(focus){const dest=one('[aria-invalid="true"]')||(!first&&guess?one('#result53-1'):one('h2'));dest?.focus()}
+  if(focus){
+   const dest=focus==='model'?one('.model53'):focus==='hint'?one(guess?'#result53-1':'#result53-0'):
+    one('[aria-invalid="true"]')||one('#note53')||(!first&&guess?one('#result53-1'):one('h2'));
+   dest?.focus({preventScroll:true});
+   dest?.scrollIntoView({block:'center'});
+  }
   if(closed)return;
-  for(let i=0;i<2;i++)change('result53-'+i,v=>{d.draft[i]=v;d.checked=false;one('#result53-'+i).removeAttribute('aria-invalid');one('#fb53-'+i).textContent='';one('.feedback')?.remove()});
+  for(let i=0;i<2;i++)change('result53-'+i,v=>{
+   d.draft[i]=v;d.checked=false;
+   const input=one('#result53-'+i);
+   if(input.hasAttribute('aria-invalid')){
+    input.removeAttribute('aria-invalid');
+    one('#fb53-'+i).textContent=d.hint?'Базье подсказывает. '+q[i+1][2]:'';
+   }
+   one('.feedback')?.remove();
+  });
   change('idea53',v=>d.why=v);change('note53',v=>d.note=v);
   for(const button of host.querySelectorAll('[data-insert]'))button.onclick=()=>{
    const el=one('#result53-'+button.dataset.insert);
@@ -73,8 +104,8 @@ export function mountProof(host,state,key,j,save,lesson=null,finish=()=>{}){
     el.dispatchEvent(new Event('input',{bubbles:true}));
    }
   };
-  bind('hint',()=>{d.hint=true;run()});
-  bind('show',()=>{d.model=true;run()});
+  bind('hint',()=>{d.hint=true;run('hint')});
+  bind('show',()=>{d.model=true;run('model')});
   bind('submit',()=>{
    if(!d.draft[0].trim())return message('Запишите первый ответ.','result53-0');
    if(!guess){d.guess=d.draft[0];return run()}

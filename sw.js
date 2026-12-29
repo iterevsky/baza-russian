@@ -1,6 +1,6 @@
 // Generated: npm.cmd run pwa:build (do not edit manually).
-const RELEASE="5.5.0";
-const DIGEST="aa2ea498caedc43499d7ce04";
+const RELEASE="5.6.0";
+const DIGEST="8b036e451caa9d60d8485e9a";
 const ASSETS=[
   [
     "content/ai-goals.js",
@@ -1504,7 +1504,7 @@ const ASSETS=[
   ],
   [
     "index.html",
-    "d6ee32c2b14d7854698a986181d284e823b95a6b15780a5f0fed212bbdd01120"
+    "24d8be5ea1dfb6f0c84d29cc574a2741c4a4d30886524454ec19335b8daa5f69"
   ],
   [
     "manifest.webmanifest",
@@ -1512,15 +1512,15 @@ const ASSETS=[
   ],
   [
     "reference.html",
-    "3f463162f87a5b7ef0667484e78d91aa4a4ebcfe08e6aeefe6598e5825c28866"
+    "372932bf7f6210ec14f3b464751376c1e41a2926fe0513c355803991acb480d6"
   ],
   [
     "src/app.js",
-    "aaf2cd658d14e5e104456686a9d80ee8ed7eca9997a190c2fa1137b26f67580a"
+    "decab1f12f9e67e1493e9f78c39e5f857b54a6113d3650e20ae0643f21f8b852"
   ],
   [
     "src/application-view.js",
-    "e9ae1b17b7d7d8afaaf7a0ea6c0df7c3918ece87dcae56995ff698c4190faa4d"
+    "7824d1d076b57b32b48e6a481ed3f5b27f14e73507ff9ca966e993b9e6b8214c"
   ],
   [
     "src/book-navigation.js",
@@ -1816,7 +1816,7 @@ const ASSETS=[
   ],
   [
     "src/core/walk.js",
-    "b7397288c392ec9d536cde1f745694a0327544d4f93e13b2ee4d3258021096c8"
+    "26e312b7eb021513262ad887744f324c454744345e7fb8a7c82d4c98e29bdb8c"
   ],
   [
     "src/core/writing.js",
@@ -1828,31 +1828,43 @@ const ASSETS=[
   ],
   [
     "src/course-view.js",
-    "35e5be71e5b24e907b2027082f3af2b92d8e0d356ba1fbede20b9f5530fe6d04"
+    "562aec4ada9301234feff8f7b5914f9983cd3822abf9398304ac74eda5adbb3b"
   ],
   [
     "src/first-reading.js",
-    "5497795620b236c4f18b73c7283b5dde1964e36bca14e3dfa819d9bad1065537"
+    "c9cc265cc5fa9c2f9f8e7360757207fdff6de3461388eb1e3c1a3b7ff4363c69"
   ],
   [
     "src/guided-app.js",
-    "3fdcc41994364f956a16d0d12f61912d126e701d383b6e16bec3f8e6186c590d"
+    "3c32f76f6c3aaf76c7e896236f759c14b66f6cde92b461a26c7b661581849714"
   ],
   [
     "src/journal-view.js",
-    "c3e6737531b044634130ca038dd40d917bf27ad49d284c67c1a983d4ee4d3856"
+    "9a0beadefc1d429875bc0a9dde19c65f048b25b378cc7bb6254ff38d3f27cbe5"
   ],
   [
     "src/learning-view.js",
-    "b36f871047ab5ea1e96b7b8de8cd8b0cf76d337455528691bfd3b2532738271c"
+    "ebc59e42f023cd6276381cd3dcec3b0fc55dbfb2c73d6390af0d8df8a926af22"
+  ],
+  [
+    "src/lesson-map.js",
+    "99eda36a602a6b0e98bec626d8b07a0e24c671725ccd18cb8508cb4049f5e6ed"
   ],
   [
     "src/listening-view.js",
     "0316ffc16078cc16150ac792873cbcff947b66e5b607668896483234a7854f7b"
   ],
   [
+    "src/margins.js",
+    "6b4751d4459fcce6c3bce2c76e4b6b2e2f23b393bdcfe8a491e1efb8035d92fa"
+  ],
+  [
     "src/portrait.js",
     "bcfa0356f7a10d6dc0da779d64945ab238b1710bfb90d7c4359a5c486daa5d33"
+  ],
+  [
+    "src/practice-page.js",
+    "e6ebdfb5099c11fc87dccfe5310af5914f35aba454d7f8736cddfc484e2280e4"
   ],
   [
     "src/preface.js",
@@ -1860,7 +1872,7 @@ const ASSETS=[
   ],
   [
     "src/proof-view.js",
-    "efe79463ce00fdd5a845d73de1ddfbf25e2e9bff03291187c4891ad37df09200"
+    "9be26d7bb1ba25126ad86de5366091f26bb51c368565ba7f857a05459a10016a"
   ],
   [
     "src/pwa.js",
@@ -1873,6 +1885,14 @@ const ASSETS=[
   [
     "src/speaking.js",
     "6c30eabcf3f95d7a12c43c908292cfab07abccc8a7f76429cba48b6ab539c1c2"
+  ],
+  [
+    "src/styles/answers56.css",
+    "b78e3747f2a8bf6485f70c30371209822447fcd484107bf7b3d92a2a70c16797"
+  ],
+  [
+    "src/styles/book56.css",
+    "949d235642174870526a9f0882822c9b1e25883379e94ff6b533e0069caede1d"
   ],
   [
     "src/styles/course.css",
@@ -1923,6 +1943,10 @@ const ASSETS=[
     "7a639ad36cb55947d09e42b15b6fd100a4d699eafdd6413f8f7d7a69612e268b"
   ],
   [
+    "src/styles/tour.css",
+    "79ab8c86af7b971b32f604987f32540768e98abd38a5ac0a9df3d869740cd8b9"
+  ],
+  [
     "src/styles/transfer.css",
     "5b84164c0ff230063006ed933cbfbb11815a9a91d1fa107d9dad24351c052d60"
   ],
@@ -1931,8 +1955,12 @@ const ASSETS=[
     "a9057813a4748c36908946483ebd13597db68c76e2600412f788ff94eede6610"
   ],
   [
+    "src/tour.js",
+    "db866263de4b5a8f2194965b95b5bb37b84e92c33565fbc5db08950edb235271"
+  ],
+  [
     "src/transfer-view.js",
-    "81537be36f47185f75623d0d5ad73867282cd1afdc8656e74a4a0cc83ef29c0e"
+    "74beec4d3c216f8424bd5e7aed1ea81df213811260a5f7c5b2e9ed2bd2092cbf"
   ],
   [
     "src/workshop-view.js",

@@ -23,24 +23,39 @@ export function practiceSummary(state,path){
  const num=f=>rows.filter(f).length;
  return '<p>Открыли письменный образец · '+num(x=>x?.compared)+'. Записали обоснование · '+num(reflected)+'.</p><p><b>Новые ситуации · '+num(x=>x?.application?.runs[0].choice===1)+' из '+rows.length+'</b><br>Верный первый выбор после записи предположения · '+num(x=>x?.application?.runs.some(independent))+'. В третьей ситуации · '+num(x=>independent(x?.application?.runs[2]))+'.</p><p class="subtle">Считаем проверяемый выбор. Содержание объяснений оцениваете вы.</p>';
 }
+// После ошибки оставляем обе формулировки на месте. Диагноз касается
+// только сделанного выбора, свободную запись ученик сверяет сам.
+function followUp(n,j,correct){
+ if(n===42&&j===0)return correct?'Измените форму главного слова в другом сочетании. Что произойдёт с зависимым?':'Можно ли назвать зависимое слово неизменяемым? Сравните окончания в формах «высокая» и «высокой».';
+ if(n===1&&j===0)return correct?'Как узнать, названа ли в новом сообщении дата события?':'Задайте вопрос «Что сделали в среду?» и найдите в сообщении слово, которое на него отвечает.';
+ return correct?'Какая деталь в условии помогла выбрать ответ? Проверьте этот признак на новом примере.':'Какое условие не учтено в выбранном варианте? Сопоставьте его с разбором.';
+}
 export function mountPractice(host,id,n,x,save,start=0){
  const a=work(x),one=s=>host.querySelector(s);
  const redraw=(j,focus=false)=>{
   const r=a.runs[j], [task,good,bad,why]=situations[n][j],correct=r.choice===1;
   const next=due(a),label=j===0?'Новая ситуация':j===1&&needsHelp(a.runs[0])?'После разбора':j===1?'По плану через три дня':'По плану через две недели';
   const order=r.flip?[2,1]:[1,2];
+  const choice=i=>{
+   const selected=i===r.choice;
+   const state=selected?i===1?'right':'wrong':'';
+   const badge=selected?'<b class="choice56">'+(correct?'Верно':'Ошибка')+'</b>':'';
+   return button('data-pick="'+i+'" aria-pressed="'+selected+'" data-state="'+state+'" '+(correct?'disabled':''),badge+esc(i===1?good:bad),'option');
+  };
   host.innerHTML='<div class="try-head"><p class="label">'+label+' · '+(j+1)+' из 3</p><span>№ '+n+'</span></div><h2 tabindex="-1" class="challenge-q">'+esc(task)+'</h2>'+
-   (!r.opened?'<label for="idea52">Сформулируйте решение и назовите решающий признак.</label><textarea rows="2" id="idea52" maxlength="1600">'+esc(r.idea)+'</textarea><p class="subtle">После записи сравните два решения. Проверяется выбор. Своё объяснение вы сверите с разбором.</p><div class="try-buttons">'+button('data-reveal','Сравнить решения','primary')+button('data-help','Сразу к вариантам')+'</div><p role="status" class="message"></p>':
+   (!r.opened?'<label for="idea52">Ваше решение и его основание</label><textarea rows="3" id="idea52" maxlength="1600" placeholder="Я считаю, что… Это видно по…">'+esc(r.idea)+'</textarea><p class="subtle">Сначала напишите ответ. Затем сравните два решения. Учебник проверит только ваш выбор.</p><div class="try-buttons">'+button('data-reveal','Сравнить с вариантами','primary')+button('data-help','Подсказка · открыть варианты')+'</div><p role="status" class="message"></p>':
     (r.idea?'<div class="ear-forecast"><b>Ваша первая мысль</b><p>'+esc(r.idea)+'</p></div>':'')+
-    '<p class="subtle">'+(r.help?'С опорой на варианты. ':'')+'Выберите решение, которое можно обосновать.</p><div class="try-choices">'+order.map(i=>button('data-pick="'+i+'" aria-pressed="'+(i===r.choice)+'" '+(correct?'disabled':''),esc(i===1?good:bad),'option')).join('')+'</div>'+
-    (r.choice?'<div tabindex="-1" role="status" class="response52 feedback '+(correct?'right':'wrong')+'"><b>'+(correct?(r.first===2?'Исправлено':r.help?'Верно с опорой на варианты':'Верный выбор с первого раза'):'Сравните основания')+'</b><p>'+esc(why)+'</p>'+
-    (correct?(r.first===2?'<p>Сначала вы выбрали «'+esc(bad)+'».</p>':'')+(r.idea?'<p>Сравните с первой мыслью. Какое слово или условие вы учли?</p>':''):'<p>Поправьте выбор выше. Первая попытка останется в истории.</p>')+'</div>':'') )+
+    '<p class="subtle">'+(r.help?'Учтена помощь. ':'')+'Выберите решение, которое можно обосновать.</p><div class="try-choices">'+order.map(choice).join('')+'</div>'+
+    (r.choice?'<div tabindex="-1" role="status" class="response52 feedback '+(correct?'right':'wrong')+'"><b>'+(correct?(r.first===2?'Исправлено':r.help?'Верно с опорой на варианты':'Верный выбор с первого раза'):'Почему этот выбор не подходит')+'</b><p>'+esc(why)+'</p>'+
+    (correct&&r.first===2?'<p>Первый выбор — «'+esc(bad)+'».</p>':'')+
+     '<p class="coach56"><b>Базье</b> '+esc(followUp(n,j,correct))+'</p>'+
+     (correct?'':button('data-retry','Выбрать ещё раз'))+'</div>':'') )+
     (correct&&next>0?'<div class="try-buttons">'+button('data-more',next===1?'Ещё одна ситуация сейчас →':'Задача через две недели →','primary')+'</div>':'')+
     (correct&&next<0?'<p class="subtle">'+(a.runs[2].choice===1?'Все три ситуации разобраны.':(j===0?'Следующая задача откроется ':'Третья задача откроется ')+time(scheduleAt(a,j===0?1:2))+'. Ссылка появится на главной.')+'</p>':'')+
     (j>0&&correct?'<details class="notes"><summary>Сравнить с первой задачей</summary><p>'+esc(situations[n][0][0])+'</p><p>'+esc(a.runs[0].idea||'Пропустили запись первой мысли.')+'</p><p>'+esc(situations[n][0][3])+'</p></details>':'')+
     [0,1,2].filter(k=>correct&&k!==j&&a.runs[k].choice===1).map(k=>button('data-history="'+k+'"','Открыть решение '+(k+1))).join(' ');
   if(!r.opened){
-   one('textarea').oninput=e=>{r.idea=e.target.value;save()};
+   one('textarea').oninput=e=>{r.idea=e.target.value;one('.message').textContent='';save()};
    one('[data-reveal]').onclick=()=>{
     if(!ownIdea(r.idea)){one('.message').textContent='Назовите решение и признак хотя бы двумя словами или воспользуйтесь вариантами.';one('textarea').focus();return}
     r.opened=true;save();redraw(j,true)
@@ -54,24 +69,38 @@ export function mountPractice(host,id,n,x,save,start=0){
    save();redraw(j,true)
   });
   host.querySelectorAll('[data-history]').forEach(b=>b.onclick=()=>redraw(+b.dataset.history,true));
+  if(one('[data-retry]'))one('[data-retry]').onclick=()=>{
+   const group=one('.try-choices');
+   group.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+   group.scrollIntoView({block:'center'});
+  };
   if(one('[data-more]'))one('[data-more]').onclick=()=>redraw(next,true);
-  if(focus)(one('.response52')??one('h2')).focus();
+  if(focus){
+   const dest=one('.response52')??one('h2');
+   dest.focus({preventScroll:true});
+   dest.scrollIntoView({block:'center'});
+  }
  };
  redraw(start);
 }
 
 export function mountReflection(host,x,criteria,save){
  const a=work(x);
- host.innerHTML='<h3>Чем ваше решение отличается от образца?</h3><label for="check52">Выберите один критерий</label><select id="check52"><option value="-1">Выберите критерий…</option>'+criteria.map((s,i)=>'<option value="'+i+'" '+(i===a.criterion?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select><p class="selected-criterion"></p>'+
- '<label for="comment52">Какие слова это показывают? Какую правку вы внесли бы или почему оставите всё как есть?</label><textarea id="comment52" rows="2" maxlength="1500">'+esc(a.comment)+'</textarea>'+button('data-sign','Завершить самопроверку','primary')+'<p class="message" role="status"></p>';
- const one=s=>host.querySelector(s),report=s=>one('.message').textContent=s;
- function show(){one('.selected-criterion').textContent=criteria[a.criterion]??'';report(reflected(x)?'Самопроверка записана. Смысл текста вы оцениваете сами.':'Сверьте свой текст по выбранному критерию.')}
+ host.innerHTML='<h3>Самопроверка</h3><label for="check52">1. Выберите один критерий</label><select id="check52" aria-describedby="criterion56"><option value="-1">Выберите критерий…</option>'+criteria.map((s,i)=>'<option value="'+i+'" '+(i===a.criterion?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select><p class="selected-criterion" id="criterion56"></p>'+
+ '<label for="comment52">2. Какие слова вы измените или оставите? Обоснуйте свой выбор.</label><textarea id="comment52" rows="3" maxlength="1500" placeholder="Я оставлю или изменю… потому что…">'+esc(a.comment)+'</textarea>'+button('data-sign','Завершить самопроверку','primary')+'<p class="message" role="status"></p>';
+ const one=s=>host.querySelector(s);
+ const report=(s,state='wrong')=>{
+  const message=one('.message');
+  message.dataset.tone=state;
+  message.textContent=s;
+ };
+ function show(){one('.selected-criterion').textContent=criteria[a.criterion]??'';report(reflected(x)?'Самопроверка записана. Смысл текста вы оцениваете сами.':'Объясните решение своими словами. Нужно хотя бы три слова и 12 знаков.',reflected(x)?'right':'note')}
  one('select').onchange=e=>{a.criterion=+e.target.value;a.signed=false;save();show()};
  one('textarea').oninput=e=>{a.comment=e.target.value;a.signed=false;save();show()};
  one('[data-sign]').onclick=()=>{
   if(!x.compared||!substantive(x)){report(x.lab?'Запишите своё решение в поле «Второй вариант», затем вернитесь к критерию.':'Вернитесь к своему ответу. Запишите решение и ещё раз откройте образец.');return}
   if(a.criterion<0){report('Выберите критерий из списка.');one('select').focus();return}
-  if(!readyWriting(a.comment)||!hasIdea(a.comment)||currentText(x).trim()===a.comment.trim()){report('Отдельно объясните, как применили критерий. Нужна фраза хотя бы из трёх слов.');one('textarea').focus();return}
+  if(!readyWriting(a.comment)||!hasIdea(a.comment)||currentText(x).trim()===a.comment.trim()){report('Отдельно объясните, как применили критерий. Напишите хотя бы три слова и 12 знаков.');one('textarea').focus();return}
   a.signed=true;show();if(!save())report('Не удалось сохранить ответ. Скачайте копию прогресса.');
  };
  host.addEventListener('revision-change',show);

@@ -65,6 +65,7 @@ function lessonRow(l,name,current,mode=false,preview=false){
  const tag=l.done?'Пройден':l.isLast&&l.started?'В работе':l.started?'Начат':active?'Начать':'';
  return '<a class="row54'+(active?' selected54':'')+'" href="'+(preview?'#view/'+encodeURIComponent(l.id):l.url)+'" '+(active?'aria-current="step"':'')+'><span class="unit54 '+(l.done?'ready54':'')+'">'+(l.done?ico('tick',19):pad(l.n))+'</span><span class="row-name54">'+esc(name)+'</span>'+(tag&&mode?'<small>'+tag+'</small>':'')+ico('next',17)+'</a>';
 }
+const tourButton=()=>'<button type="button" data-tour>'+ico('idea',19)+'Показать, как пользоваться</button>';
 const tour=[
  ['search','Заметьте разницу','Посмотрите, как один предлог меняет смысл сообщения о встрече.'],
  ['idea','Разберитесь в причине','Сравните два решения и выясните, от чего зависит смысл.'],
@@ -73,31 +74,33 @@ const tour=[
 const hints=()=>tour.map(([key,t,d])=>'<div class="hint54"><i class="tint54 '+key+'">'+ico(key,20)+'</i><div><b>'+t+'</b><p>'+d+'</p></div></div>').join('');
 export function homeHTML(plan,model,sections,state,title){
  const {current:c,prev,done,list,today}=plan;
+ const drafts=list.filter(l=>l.started&&!l.done&&!l.isLast);
  const first=!state.last,finished=done===list.length;
  const i=sections.findIndex(s=>s.id===c.sectionId),rows=list.filter(l=>l.sectionId===c.sectionId);
  const l0=rows.findIndex(l=>l.id===c.id),at=Math.min(l0,Math.max(0,rows.length-4));
  const chapter=state.intro?.last||1;
  const through=completedIntro(state.intro)===8;
- const cta=finished?'Открыть журнал':first?(through?'К уроку 1':state.intro?.last?'Продолжить введение':'Начать с введения'):prev.done&&prev!==c?'Начать следующий урок':'Продолжить урок';
+ const cta=finished?'Открыть журнал':first?(through?'К уроку 1':state.intro?.last?'Продолжить введение':'Начать самостоятельно'):prev.done&&prev!==c?'Начать следующий урок':'Продолжить урок';
  const m=state.items[c.id]?.inquiry;
  const subject=c.sectionId==='ru.phonetics'?['Слух','Прогноз','Опыт','Правило','Запись','Доводы'][m?.step]:
   [c.n===1&&!m?.startWrite?'Пример':'Свой текст','Проверка','Разбор','Практика','Итог'][m?.step];
  const resume=m&&subject?'Вы остановились на шаге «'+subject+'». '+(m.step===0&&c.n===1&&!m.startWrite?'Вернитесь к сообщению о встрече.':'Можно продолжить с этого места или выбрать другой шаг.'):'';
- const intro=first?(through?'Введение пройдено. Прочитайте сообщение о встрече и уточните, какое событие имеет в виду автор.':'На примере объявления об обмене книгами разберём, как связаны звуки, слова и смысл. Вы научитесь находить двусмысленность, править чужой текст и писать свой.'):
+ const intro=first?(through?'Введение пройдено. Прочитайте сообщение о встрече и уточните, какое событие имеет в виду автор.':'Научитесь замечать двусмысленность, править чужие тексты и писать свои. Начнём с объявления об обмене книгами.'):
   finished?'Вернитесь к своим решениям и сравните первые ответы с теми, что дали спустя две недели.':c.isLast&&resume||topics[i];
  const caption=first&&!through?'Введение · 00.'+chapter:first?'Раздел 1 · Урок 1':finished?'Все уроки пройдены':'Раздел '+(i+1)+' · Урок '+c.n;
  return titleBar('Русский язык','Курс для взрослых  ·  '+sections.length+' разделов  ·  '+lessons(list.length))+
  '<section class="open54"><div class="cover-art54" aria-hidden="true">'+courseArt()+'</div><div class="open-copy54"><div class="over54"><span></span>'+caption+'</div>'+
- '<h2>'+esc(finished?'Курс завершён':first&&!through?'Как написать, чтобы вас поняли?':title(c.id))+'</h2><p>'+esc(intro)+'</p><a class="begin54" id="'+(first&&!through?'begin00':'return55')+'" href="'+(finished?'#journal':first&&!through?introPath(chapter):c.url)+'">'+cta+ico('arrow',20)+'</a></div></section>'+
- '<div class="links54 book-links55">'+(first&&!through?'<a class="more54" id="resume" href="'+c.url+'">Начать первый урок сразу →</a>':'<a class="more54" href="'+introPath(chapter)+'">Вернуться к введению · 00.'+chapter+'</a>')+
- '<a href="#program">Оглавление</a></div>'+contents(state.intro)+
+ '<h2>'+esc(finished?'Курс завершён':first&&!through?'Как писать, чтобы вас поняли?':title(c.id))+'</h2><p>'+esc(intro)+'</p><div class="open-actions"><a class="begin54" id="'+(first&&!through?'begin00':'return55')+'" href="'+(finished?'#journal':first&&!through?introPath(chapter):c.url)+'">'+cta+ico('arrow',20)+'</a>'+(first&&!through?tourButton():'')+'</div></div></section>'+
+ '<div class="links54 book-links55">'+(first&&!through?'<a class="more54" id="resume" href="'+c.url+'">Начать первый урок →</a>':'<a class="more54" href="'+introPath(chapter)+'">Вернуться к введению · 00.'+chapter+'</a>')+
+ '<a href="#program">Оглавление</a></div>'+
+ (drafts.length?'<a class="continue54" id="resume-work" href="'+(drafts.length===1?'#practice/'+encodeURIComponent(drafts[0].id):'#practice')+'">'+ico('pen')+'<div><small>Незавершённая практика</small><b>'+(drafts.length===1?'Продолжить · № '+drafts[0].n+' · '+esc(title(drafts[0].id)):'Выбрать задание · '+drafts.length)+'</b></div>'+ico('arrow')+'</a>':'')+contents(state.intro)+
  (today.length?'<a class="today54" href="#reviews">'+ico('clock')+'<b>Пора повторить</b> '+num(today.length,'задание','задания','заданий')+ico('next',17)+'</a>':'')+
  '<div class="under54"><section><div class="subhead54"><h2>'+(first?'Первые уроки':'Ваш раздел')+'</h2>'+arrow('#program','Весь курс')+'</div>'+
  '<div class="card54"><div class="rowtop54"><span class="over54">Раздел '+pad(i+1)+'</span><a href="'+chapterLink(c.sectionId)+'">'+esc(model.sectionTitles[c.sectionId])+ico('next',17)+'</a></div>'+
  rows.slice(at,at+4).map(l=>lessonRow(l,title(l.id),c.id)).join('')+
  '<div class="bottom54">'+arrow(chapterLink(c.sectionId),'Все уроки раздела · '+rows.length)+'</div></div></section>'+
  '<section><div class="subhead54"><h2>'+(first?'Как проходит урок':'Ваш прогресс')+'</h2></div>'+
- (first?'<div class="card54 guide54">'+hints()+arrow('#help','Как заниматься')+'</div>':
+ (first?'<div class="card54 guide54">'+hints()+arrow('#help','Помощь')+'</div>':
  '<div class="card54 guide54"><div class="counter54"><b>'+done+'</b> из '+list.length+' уроков пройдено</div><progress aria-label="Пройдено уроков" value="'+done+'" max="'+list.length+'"></progress>'+
  '<p>Завершено рассуждений — '+list.filter(l=>state.proofs[l.n]?.[0]?.time).length+'. В журнале можно сравнить ответы и исправления.</p>'+arrow('#journal','Мои работы')+
  '<hr>'+arrow('#reviews','Когда повторять')+'<hr>'+arrow('#help','Как устроен курс')+'</div>')+'</section></div>'+
@@ -134,10 +137,11 @@ export function reviewsHTML(plan,title){
  (plan.future.length?'<h2 class="later54">Дальше по плану</h2>'+block(plan.future,false):'');
 }
 export function helpHTML(plan){
- return titleBar('Как заниматься','Начните с введения или сразу выберите интересующую тему.')+
+ return titleBar('Помощь','Начните с введения или сразу выберите интересующую тему.')+
+ '<div class="tour-help">'+tourButton()+'<p>Шесть шагов от поиска темы до сверки своего текста. Можно выйти в любой момент. Ответы и закладки останутся на месте.</p></div>'+
  '<section class="card54 help54"><h2>Если вы давно закончили школу</h2><p><a href="#intro/1">Откройте введение</a> и прочитайте объявление. В уроках сначала изучите правило на примере. Попробуйте применить его сами. Можно ошибиться, прочитать объяснение и вернуться к задаче.</p>'+hints()+
- '<h2>Где что искать</h2><dl><dt>Главная</dt><dd>Вернуться к занятию. Нажмите «Продолжить урок», чтобы открыть сохранённый шаг.</dd><dt>Курс</dt><dd>12 разделов. На главной вы сможете продолжить последний открытый урок. Внутри урока нажмите на название раздела, чтобы увидеть соседние темы.</dd><dt>Повторение</dt><dd>Задания на сегодня и сроки следующих попыток. Через 14 суток после завершения рассуждения появится новый пример.</dd><dt>Журнал</dt><dd>Ваши рассуждения, исправления и отдельная статистика проверок. Два коротких ответа сверяются с ключом, объяснение вы оцениваете сами.</dd><dt>Поиск</dt><dd>Ищите по номеру урока, теме или фразе. На компьютере можно нажать клавишу /.</dd></dl>'+
+ '<h2>Где что искать</h2><dl><dt>Главная</dt><dd>Вернуться к занятию. Нажмите «Продолжить урок», чтобы открыть сохранённый шаг.</dd><dt>Курс</dt><dd>12 разделов. На главной вы сможете продолжить последний открытый урок. Внутри урока нажмите на название раздела, чтобы увидеть соседние темы.</dd><dt>Практика</dt><dd>Откройте задание по номеру или названию. Прямой переход сохранит закладку курса. Чтобы перенести её, выберите «Заниматься здесь».</dd><dt>Повторение</dt><dd>Задания на сегодня и сроки следующих попыток. Через 14 суток после завершения рассуждения появится новый пример.</dd><dt>Журнал</dt><dd>Ваши рассуждения, исправления и отдельная статистика проверок. Два коротких ответа сверяются с ключом, объяснение вы оцениваете сами.</dd><dt>Поиск</dt><dd>Ищите по номеру урока, теме или фразе. На компьютере можно нажать клавишу /.</dd></dl>'+
  '<h2>Как закончить урок</h2><p>Выполните задания по порядку. Сравните свой текст с образцом, выберите критерий и поясните правку. На шаге «Практика» решите задачи и закончите рассуждение. Если что-то осталось, откройте «Итог». Кнопка приведёт к нужному полю. В фонетике начните со слухового примера или откройте его текст.</p>'+
- '<h2>Как попросить подсказку</h2><p>В трудных темах под правилом есть вопросы Базыча и Базье. Первый помогает понять способ решения, второй — проверить довод. Их можно использовать без сети. Если хотите обсудить правило с ИИ, скопируйте запрос. В нём нет ваших ответов. Открытие вопроса отмечается в журнале отдельно от попыток.</p><h2>Где хранятся ответы</h2><p>На этом устройстве, в текущем браузере. Перед сменой файла или устройства скачайте копию, затем загрузите её в новой версии.</p>'+
+ '<h2>Как попросить подсказку</h2><p>Рядом с правилом есть вопросы Базыча и Базье. Первый помогает понять способ решения, второй — проверить довод. Их можно использовать без сети. Если хотите обсудить правило с ИИ, скопируйте запрос. В нём нет ваших ответов. Открытие вопроса отмечается в журнале отдельно от попыток.</p><h2>Где хранятся ответы</h2><p>На этом устройстве, в текущем браузере. Перед сменой файла или устройства скачайте копию, затем загрузите её в новой версии.</p>'+
  '<div class="links54">'+arrow(plan.list[0].url,'К первому уроку')+arrow('#data','Сохранение и перенос')+'</div></section>';
 }

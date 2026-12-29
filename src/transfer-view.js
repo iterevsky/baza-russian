@@ -9,16 +9,23 @@ function outcome(id,s){
  if(count<t.fields.length)return '<p>Верно '+count+' из '+t.fields.length+'. Исправьте отмеченные строки и проверьте снова.</p>';
  const label=t.hideStory&&!s.played&&!s.hint&&!s.shown?'Без подтверждённого прослушивания':s.shown?'По образцу':s.hint?'С подсказкой':s.first.some((v,i)=>!markTransfer(id,i,v).ok)?'После исправления':'С первой попытки';
  return '<p class="feedback right"><b>'+label+'.</b> Все ответы верны.</p>'+
-  '<p><b>Объясните своими словами.</b> '+esc(t.ask)+'</p>'+
+  '<p class="coach56"><b>Базье</b> Объясните своими словами. '+esc(t.ask)+'</p>'+
   '<details class="notes"><summary>Сверить объяснение</summary><p>'+esc(t.why)+'</p></details>';
 }
 function result(id,s,i){
  const current=s.draft[i], old=s.first?.[i];
  const r=s.checked?markTransfer(id,i,current):null;
  return (old&&old!==current?'<span class="subtle">Первая попытка — «'+esc(old)+'».</span> ':'')+
-  (r?'<span class="'+(r.ok?'correct':'incorrect')+'">'+esc(r.message)+'</span>':'');
+  (r?'<span class="'+(r.ok?'correct':'incorrect')+'">'+(r.ok?'':'<b>Проверьте ответ.</b> ')+esc(r.message)+'</span>':'');
 }
 
+function displayFields(t){
+ const list=t.fields.map((f,i)=>[f,i]);
+ return ['осталась','оденьте'].includes(t.fields[0].answer)?list.reverse():list;
+}
+function sample(t){
+ return '<b>Образец для сравнения</b><ol>'+displayFields(t).map(([f])=>'<li>'+esc(f.label)+' — '+esc(f.answer)+'</li>').join('')+'</ol>Сопоставьте с первой попыткой. Исправьте ответы самостоятельно.';
+}
 export function transferHTML(id,x){
  if(!Object.hasOwn(transfer,id))return '';
  const t=transfer[id],s=readTransfer(id,x.transfer)??newTransfer(id),done=transferDone(id,s);
@@ -28,17 +35,16 @@ export function transferHTML(id,x){
   '<p id="transfer-story" '+(t.hideStory?'hidden':'')+'>'+esc(t.story)+'</p>'+
   (t.hideStory?'<button id="transfer-hide" type="button" class="quiet" aria-expanded="false" aria-controls="transfer-story">Показать объявление</button>':'')+
   '<form id="transfer-form" autocomplete="off"><p class="subtle">Проверяем только ответы в полях. '+(id==='ru.stylistics.author-voice.foundation'?'В реплике сохраните знак в конце.':'Регистр и точка в конце не влияют на результат.')+'</p>'+
-  t.fields.map((f,i)=>[f,i]).sort((a,b)=>['осталась','оденьте'].includes(t.fields[0].answer)?b[1]-a[1]:a[1]-b[1]).map(([f,i])=>'<label for="transfer-in-'+i+'">'+esc(f.label)+'</label>'+
+  displayFields(t).map(([f,i])=>'<label for="transfer-in-'+i+'">'+esc(f.label)+'</label>'+
    '<input id="transfer-in-'+i+'" type="text" required maxlength="'+maxTransferLength+'" spellcheck="false" value="'+esc(s.draft[i])+'" aria-describedby="transfer-msg-'+i+'" '+
    (done?'readonly':s.checked&&!markTransfer(id,i,s.draft[i]).ok?'aria-invalid="true"':'')+'>'+
    '<p id="transfer-msg-'+i+'" class="transfer-msg">'+result(id,s,i)+'</p>').join('')+
   '<div class="transfer-buttons" id="transfer-controls"'+(done?' hidden':'')+'>'+
   '<button class="primary" type="submit">Проверить ответы</button>'+
-  '<button id="transfer-hint-btn" class="quiet" type="button" aria-controls="transfer-hint"'+(s.hint?' hidden':'')+'>Подсказка</button>'+
+  '<button id="transfer-hint-btn" class="quiet" type="button" aria-controls="transfer-hint"'+(s.hint?' hidden':'')+'>Подсказка Базье</button>'+
   '<button id="transfer-show-btn" class="quiet" type="button" aria-controls="transfer-show"'+(s.shown||!s.first?' hidden':'')+'>Сравнить с образцом</button></div>'+
   '<p id="transfer-hint" tabindex="-1"'+(s.hint?'':' hidden')+'>'+esc(t.hint)+'</p>'+
-  '<div id="transfer-show" tabindex="-1"'+(s.shown?'':' hidden')+'><b>Образец для сравнения</b><ol>'+
-  t.fields.map((f,i)=>[f,i]).sort((a,b)=>['осталась','оденьте'].includes(t.fields[0].answer)?b[1]-a[1]:a[1]-b[1]).map(([f])=>'<li>'+esc(f.label)+' — '+esc(f.answer)+'</li>').join('')+'</ol>Сопоставьте с первой попыткой. Исправьте ответы самостоятельно.</div>'+
+  '<div id="transfer-show" tabindex="-1"'+(s.shown?'':' hidden')+'>'+(s.shown?sample(t):'')+'</div>'+
   '<div id="transfer-outcome" role="status" tabindex="-1">'+outcome(id,s)+'</div></form></section>';
 }
 
@@ -65,6 +71,7 @@ export function bindTransfer(id,x,save){
  for(const [button,key] of [['hint','hint'],['show','shown']]){
   by(button+'-btn').onclick=()=>{
    s[key]=true;if(hide&&x.listening?.[0]?.first===null)x.listening[0].text=true;
+   if(key==='shown')by('show').innerHTML=sample(transfer[id]);
    by(button+'-btn').hidden=true;
    by(button).hidden=false;
    by(button).focus();
@@ -103,7 +110,7 @@ export function bindTransfer(id,x,save){
   by('controls').hidden=done;
   by('show-btn').hidden=s.shown;
   by('outcome').innerHTML=outcome(id,s);
-  (done?by('outcome'):inputs.find(input=>input.getAttribute('aria-invalid')==='true')).focus();
+  (done?by('outcome'):form.querySelector('[aria-invalid=true]')).focus();
   commit();
  };
 }

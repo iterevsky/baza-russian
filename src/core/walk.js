@@ -29,13 +29,14 @@ export const sideURL=(kind,id)=>'#'+kind+'/'+encodeURIComponent(id);
 export function routeFor(hash,model){
  if(/^#intro\/[1-8]$/u.test(hash))return {page:'intro',n:Number(hash.at(-1))};
  if(!hash||hash==='#')return {page:'home'};
- if(['#journal','#program','#extras','#help','#search','#reviews','#sound','#data'].includes(hash))return {page:hash.slice(1)};
+ if(['#practice','#journal','#program','#extras','#help','#search','#reviews','#sound','#data'].includes(hash))return {page:hash.slice(1)};
  try{
   const [a,b,...rest]=decodeURIComponent(hash.slice(1)).split('/');
   if(rest.length===1&&/^(?:rule|example|goal|fact|terms|memory|step-\d{1,3}|hint-[а-яё\u0301 -]{1,100})$/u.test(rest[0])){
    if(a==='view'&&model.core.has(b))return {page:'lesson',id:b,preview:true,fragment:rest[0]};
    if(['extra','case'].includes(a)&&model.units.get(b)?.kind===a)return {page:a,id:b,fragment:rest[0]};
   }
+  if(!rest.length&&a==='practice'&&model.core.has(b))return {page:'lesson',id:b,preview:true,focus:'task',practice:true};
   if(!rest.length&&a==='section'&&b&&model.path?.some(l=>l.sectionId===b))return {page:'section',id:b};
   if(!rest.length&&['proof','later'].includes(a)&&model.core.has(b))return {page:a,id:b};
   if(!rest.length&&a==='recall'&&model.core.has(b))return {page:'recall',id:b};

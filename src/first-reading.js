@@ -1,3 +1,5 @@
+import {goals} from './lesson-map.js';
+import {readingLayout} from './margins.js';
 import {esc} from './workshop-view.js';
 
 // Если первый вопрос разбирает сам пример главы, сначала покажем ДРУГОЙ
@@ -47,10 +49,24 @@ export const ending={
 };
 export function basicHTML(n,t){
  const [goal,example,steps,rule]=parallel[n]??[t.goal,t.example,t.steps,ending[n]??t.rule];
- return '<section id="theory55" tabindex="-1" aria-label="Объяснение и пример"><p class="over54">Перед заданием</p>'+
-  '<p>'+esc(goal)+'</p><blockquote>'+esc(example)+'</blockquote>'+(terms[n]?'<p>'+esc(terms[n])+'</p>':'')+
-  '<ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="principle55"><b>Как проверить себя</b><p>'+esc(rule)+'</p></div>'+
-  '<button id="practice55" type="button" class="quiet">Перейти к заданию ↓</button></section>';
+ const target=aim(n);
+ const ruleTitle=n>=144?'Приём':'Правило';
+ const action=n===42?'Разбор примера':'Пример и разбор';
+ return '<section id="theory55" tabindex="-1" aria-label="Объяснение и пример">'+
+  '<div class="goal56"><div><b>Цель урока</b><p>'+esc(target)+'</p></div><button data-jump type="button">К заданию ↓</button></div>'+
+  '<h2 class="topic56">'+ruleTitle+'</h2><div class="principle55"><b>Как проверить себя</b><p>'+esc(rule)+'</p></div>'+
+  '<h2 class="topic56">'+action+'</h2><p>'+esc(goal)+'</p><blockquote>'+esc(example)+'</blockquote>'+(terms[n]?'<p>'+esc(terms[n])+'</p>':'')+
+  '<ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
+  '<button id="practice55" class="primary" type="button">Перейти к заданию ↓</button></section>';
+}
+// Убираем из видимой цели служебные комментарии редактора. Исходная
+// карта и снимки материалов 5.5 сохраняются для сверки.
+export function aim(n){
+ if(n===42)return 'Различать согласование, управление и примыкание по тому, как меняются слова.';
+ if(n===1)return 'Уточнить, к какому событию относится дата, и написать две ясные версии сообщения.';
+ if(n===70)return 'Объяснить, почему на границе частей слова пишется одна или две согласные.';
+ const s=goals[n-1][2];
+ return [26,31,108].includes(n)?s.slice(0,s.indexOf('.')+1):s;
 }
 
 // Точки затруднения, прежняя опора и вопрос о способе проверки.
@@ -73,23 +89,39 @@ export const guides={
  170:['редактура и аргументация','Как проверить текст с позиции адресата?','Выполнимо ли каждое действие по одному объявлению?']
 };
 export function prompt(n,title,second){
- const [prior,explain,check]=guides[n];
+ const [prior,explain,check]=guides[n]??[n===1?'введение':'предыдущие темы ('+goals[n-1][1].replaceAll(',',', ')+')',
+  'Как применить этот приём? Цель занятия — '+aim(n),
+  'Какое изменение условий заставит меня пересмотреть ответ? Цель занятия — '+aim(n)];
  return (second?'Базье, помоги мне проверить ход рассуждения. Сначала попроси меня сформулировать свою попытку. Затем задай один вопрос о слабом месте и дай время исправиться.':'Базыч, объясни приём на другом примере. Покажи один шаг и предложи мне предсказать следующий.')+
   ' Я взрослый читатель, восстанавливаю школьные знания с нуля. Урок '+n+' «'+title+'». Опора из курса — '+prior+'. '+(second?check:explain)+
   ' Не давай ответа к заданию учебника, не перечисляй ключи и не пиши текст за меня. После разбора дай одну новую задачу без подсказки, дождись моего решения и объясни причину ошибки, если она есть.';
 }
 export function bindReading(root,n,title,saveHint,focusTask,used){
  root.querySelector('#practice55').onclick=focusTask;
+ const theory=root.querySelector('#theory55');
+ readingLayout(theory,n);
+ theory.querySelector('[data-jump]').onclick=focusTask;
  const back=()=>{const el=root.querySelector('#theory55');el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};
  root.querySelectorAll('[data-theory]').forEach(b=>b.onclick=back);
- if(!guides[n])return;
+
  const d=document.createElement('details');
  d.className='notes guide55';
- d.innerHTML='<summary>Если трудно · Базыч и Базье</summary><p>Попробуйте сначала сами. Откройте вопрос, если застряли. Учебник отметит помощь отдельно. Ничего не отправляется.</p>'+
+ d.innerHTML='<summary>Помощь · Базыч и Базье</summary><p>Выбор подсказки отмечается отдельно от попытки. Ответы остаются в браузере.</p>'+
   ['Базыч · понять приём','Базье · проверить довод'].map((s,i)=>'<button class="quiet" type="button" data-guide="'+i+'">'+s+'</button>').join('')+
-  '<div hidden><p class="guide-question"></p><label for="ask55">Запрос для беседы с ИИ по желанию</label><textarea id="ask55" rows="5" readonly></textarea><button type="button" class="quiet" id="copy55">Скопировать запрос</button></div><p role="status"></p>';
+  '<div hidden class="local-guide"><p class="guide-question" aria-live="polite"></p><button type="button" class="quiet" data-request aria-expanded="false" aria-controls="request56">Посмотреть запрос для ИИ</button><div id="request56" hidden><label for="ask55">Вопрос без ваших ответов</label><textarea id="ask55" rows="5" readonly></textarea></div><button type="button" class="quiet" id="copy55">Скопировать запрос</button></div><p role="status"></p>';
  const field=d.querySelector('textarea'),out=d.querySelector('[role=status]');
- root.querySelector('#theory55').after(d);
+ const toggle=d.querySelector('[data-request]'),request=d.querySelector('#request56');
+ function displayRequest(show){
+  request.hidden=!show;
+  toggle.setAttribute('aria-expanded',String(show));
+  toggle.textContent=show?'Скрыть запрос':'Посмотреть запрос для ИИ';
+ }
+ toggle.onclick=()=>displayRequest(request.hidden);
+ theory.querySelector('#practice55').before(d);
+ const help=root.querySelector('[data-ask]');
+ if(help)help.onclick=()=>{
+  d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'});
+ };
  const show=()=>out.textContent='В этом уроке открывали вопрос для разбора. Это отдельная отметка о помощи.';
  if(used)show();
  d.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{
@@ -98,13 +130,33 @@ export function bindReading(root,n,title,saveHint,focusTask,used){
    if(!saveHint()){out.textContent='Не удалось сохранить отметку помощи. Повторите после восстановления записи.';return}
    used=true;
   }
-  field.parentElement.hidden=false;
-  d.querySelector('.guide-question').textContent=guides[n][1+i]+' Сформулируйте проверку вслух, затем примените её к своему примеру.';
+  d.querySelector('.local-guide').hidden=false;
+  d.querySelectorAll('[data-guide]').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
+  displayRequest(false);
+  d.querySelector('.guide-question').textContent=n===42?(i?'Базье. Попробуйте «пишу мелом» и «пишу медленно». В обоих случаях можно поменять время глагола. У какого зависимого слова есть падеж? Объясните, почему одной замены глагола мало.':'Базыч. От слова «дом» задаём вопрос «какой?». Поменяйте число. Один новый дом. Теперь — новые дома. Слово «новый» следует за существительным. Теперь попробуйте изменить только падеж в схеме выше.'):localHint(theory,n,i);
   field.value=prompt(n,title,i);
   show();
  });
  d.querySelector('#copy55').onclick=async()=>{
   try{await navigator.clipboard.writeText(field.value);out.textContent='Запрос скопирован. Выберите, где его использовать.'}
-  catch{field.focus();field.select();out.textContent='Текст выделен. Скопируйте его вручную.'}
+  catch{displayRequest(true);field.focus();field.select();out.textContent='Текст выделен. Скопируйте его вручную.'}
  };
+}
+
+function localHint(theory,n,second){
+ const question=guides[n]?.[second?2:1];
+ if(second){
+  const test=n===1?'Замените месяц точной датой. По вашей фразе ясно, какое из двух событий произойдёт в этот день?':
+   n<=8?'Какие два смысла может услышать собеседник? Какое слово снимет сомнение?':
+   n<=14?'Произнесите другой пример, затем запишите его. В каком месте буква не подсказывает звук однозначно?':
+   n<=41?'Замените слово в примере и сопоставьте формы. Какой признак нужно проверить заново?':
+   n<=68?'Поменяйте одно слово. Какие слова зависят от него и как это обнаружить?':
+   n<=88?'Закройте написание. Объясните, чем его можно проверить и когда стоит открыть словарь.':
+   n<=121?'Прочитайте фразу без одного оборота. Какая связь исчезла? Покажите обе границы оставшейся конструкции.':
+   'Подберите иную формулировку. Что поймёт читатель и какое слово отвечает за этот смысл?';
+  return 'Базье. '+(question||test)+' Объясните решение на новом примере без подсказки.';
+ }
+ if(n===1)return 'Базыч. Сначала назовите оба события. К какому из них автор мог отнести месяц? Попробуйте отделить это событие точкой и посмотреть, осталось ли второе прочтение.';
+ const step=theory.querySelector('li').textContent;
+ return 'Базыч. '+(question?question+' ':'')+step+' Теперь проследите тот же шаг в своём примере.';
 }

@@ -1,3 +1,5 @@
+import {installTour} from './tour.js';
+import {practicePage} from './practice-page.js';
 import {courseJournal} from './journal-view.js';
 import {decode} from './core/journal55.js';
 import {resultHTML,passageHTML,adjacentHTML,passageIndex} from './book-navigation.js';
@@ -54,7 +56,7 @@ const pill=id=>{const r=state.items[id],l=findEar(id),e=l&&evidence(l,r);
  const t=warning?'Осталось уточнить':state.proofs[n]?.[0]?.time?'Рассуждение записано':r?.application?.runs[0].choice===1?(recovered(r.application)?'Новая задача решена':'Ещё одна задача'):r?.compared?(reflected(r)?'Самопроверка записана':'Образец открыт'):e?.done?(e.audio?'Без подписи':'С подписью')+(e.fixed?' · исправлено':'')+(e.proof?' · доводы проверены':''):pillText(r,walk[id]);return t?'<span class="tag">'+esc(t)+'</span>':''};
 const score=ls=>ls.filter(l=>counted(state.items[l.id],walk[l.id])).length;
 const count=ls=>ls.filter(l=>walk[l.id].tasks.length).length;
-function save(){return ledger.save()}
+function save(){return !document.querySelector('.book-tour')&&ledger.save()}
 function take(id,focus){state.last={id,focus};return save()}
 const saveAt=route=>route.page==='lesson'&&!route.preview?take(route.id,'task'):save();
 const source=s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label??s.title)+'</a>';
@@ -63,7 +65,8 @@ function homePage(plan=agenda()){main.innerHTML=homeHTML(plan,model,sections,sta
 function programPage(plan){main.innerHTML=programHTML(plan,sections,model,title,state.intro)}
 function journalPage(plan){
  const rows=plan.list.filter(l=>l.started||l.done||state.proofs[l.n]?.[0]?.guess);
- const head=titleBar('Журнал','Здесь сохраняются первые ответы, исправления и повторные работы.');
+ const head=titleBar('Мой прогресс','Журнал сохраняет первые ответы, исправления и повторные работы.')+
+  '<div class="journal-line"><strong>Пройдено уроков · '+plan.done+' из '+path.length+'</strong><progress aria-label="Пройдено уроков" value="'+plan.done+'" max="'+path.length+'"></progress><a href="#reviews">Повторение · '+plan.today.length+' на сегодня</a></div>';
  const list=journal(state,path,sections,model.sectionTitles);
  const empty='<section class="card54 empty54">'+ico('journal',34)+'<h2>Здесь будут ваши работы</h2><p>В уроке откройте «Практику» и запишите рассуждение. Сравните первую попытку с исправлением. Спустя две недели вернитесь к новой задаче.</p>'+a(plan.current.url,plan.prev.isLast?'Вернуться к занятию':'Начать первый урок','',true)+'</section>';
  const stats='<details class="notes"><summary>Результаты упражнений</summary><div class="progress-info"><b>Короткие проверки · '+score(path)+' из '+count(path)+'</b>'+proofSummary(state,path,false,true)+practiceSummary(state,path)+depthSummary(state)+'</div></details>';
@@ -149,11 +152,11 @@ function archive(t,x){
  (v.checks.length?'<p>Ваши отметки из прежней версии:</p><ul>'+v.checks.map(i=>'<li>'+esc(t.practice.criteria[i])+'</li>').join('')+'</ul>':'')+'<p class="subtle">Это не зачёт нового задания.</p></div></details>';
 }
 function writing(t,x){
- return '<div class="writing"><h2>Напишите свой вариант</h2><p>'+esc(t.prompt)+'</p><label for="draft">Ваш текст</label><textarea id="draft" rows="4" maxlength="12000">'+esc(x.draft)+'</textarea><p id="draft-status" class="subtle" role="status">Текст сохраняется в этом браузере.</p><button type="button" id="compare" class="primary" aria-controls="comparison" aria-expanded="'+x.compared+'">Сравнить с образцом</button>'+
+ return '<div class="writing"><h2>Напишите свой вариант</h2><p>'+esc(t.prompt)+'</p><label for="draft">Ваш ответ</label><textarea id="draft" aria-describedby="draft-info draft-status" placeholder="Напишите здесь свой вариант…" rows="4" maxlength="12000">'+esc(x.draft)+'</textarea><div class="writing-info"><p id="draft-info">Сверьте текст с образцом сами. Автоматической оценки нет.</p><p id="draft-status" class="subtle" role="status">'+(x.draft?'Черновик открыт.':'Автосохранение в этом браузере.')+'</p></div><button type="button" id="compare" class="primary" aria-controls="comparison" aria-expanded="'+x.compared+'">Сравнить с образцом</button>'+
  '<div id="comparison" tabindex="-1" '+(x.compared?'':'hidden')+'><h3>Один из рабочих вариантов</h3><blockquote>'+esc(t.sample)+'</blockquote><h3>Что проверить в своём тексте</h3><ul>'+t.criteria.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><p class="subtle">Это ориентир, не оценка. Удачные формулировки могут быть другими.</p></div></div>';
 }
 function bindWriting(x,write,refresh=()=>{},criteria=null){
- let review;
+ let review,revision=0;
  if(criteria){
   const holder=document.createElement('div');
   holder.className='reflection52';$('#comparison').append(holder);
@@ -172,12 +175,18 @@ function bindWriting(x,write,refresh=()=>{},criteria=null){
  input.oninput=()=>{
   if(input.readOnly)return;
   x.draft=input.value;x.compared=false;if(x.application)x.application.signed=false;review?.();button.textContent='Сравнить с образцом';button.setAttribute('aria-expanded','false');box.hidden=true;
-  msg.textContent=write()?'Черновик сохранён.':'Не удалось записать. Скачайте копию.';
+  const change=++revision;
+  if(write()){
+   msg.textContent='Сохраняем…';
+   ledger.afterSave(()=>{
+    if(input.isConnected&&revision===change&&msg.textContent==='Сохраняем…')msg.textContent='Черновик сохранён.';
+   });
+  }else msg.textContent='Не удалось записать. Скачайте копию.';
   refresh();
  };
  button.onclick=()=>{
   if(!box.hidden){box.hidden=true;button.textContent='Сравнить с образцом';button.setAttribute('aria-expanded','false');return}
-  if(!readyWriting(x.draft)||!hasIdea(x.draft)){msg.textContent='Сначала напишите целую фразу, не отдельное слово.';input.focus();return}
+  if(!readyWriting(x.draft)||!hasIdea(x.draft)){msg.textContent='Запишите свою мысль целой фразой. Для сверки нужно хотя бы три слова и 12 знаков.';input.focus();return}
   x.compared=true;
   const packet=x.packet??x.inquiry?.proof;
   if(packet&&!packet.first)packet.written=true;
@@ -246,7 +255,9 @@ function mountTask(route,x,c){
  const aid=()=>{
   if(!x.helped&&!counted(x,c)){x.helped=true;saveAt(route)}
  };
- for(const el of document.querySelectorAll('#lesson-notes,.micro-demo'))el.addEventListener('toggle',()=>{if(el.open)aid()});
+ for(const el of document.querySelectorAll('#lesson-notes,.micro-demo'))el.addEventListener('toggle',()=>{
+  if(el.open&&el.isConnected&&(!el.closest('.study')||x.inquiry?.step!==2))aid();
+ });
  $('#compare')?.addEventListener('click',()=>{if(x.compared)aid()});
  const box=$('#task-body');
  function draw(focus){
@@ -255,10 +266,10 @@ function mountTask(route,x,c){
   const sign=q.stem.includes('___')&&options.every(x=>owns(names,x));
   const controls=isChoice?'<div class="choice-options" role="group" aria-labelledby="task-stem">'+displayOrder(q).map(j=>{const s=options[j];return '<button type="button" class="option '+(sign?'symbol':'')+'" data-choice="'+j+'" aria-pressed="'+(val===j)+'" data-state="'+(val===j?ok?'right':'wrong':'normal')+'" '+(ok?'aria-disabled="true" ':'')+(sign?'aria-label="'+names[s]+'"':'')+'>'+(sign?s==='нет'?'Без знака':'<b aria-hidden="true">'+esc(s)+'</b> '+esc(names[s]):esc(s))+'</button>'}).join('')+'</div>':
    '<form id="short-answer"><label for="short-input">'+esc(q.help)+'</label><div class="short-row"><input id="short-input" type="text" autocomplete="off" spellcheck="false" maxlength="120" value="'+esc(val)+'" '+(ok?'readonly':'')+'><button class="primary" '+(ok?'disabled':'')+'>Проверить</button></div></form>';
-  const feedback=chosen?'<div id="choice-feedback" class="feedback '+(ok?'right':'wrong')+'" role="status" tabindex="-1"><b>'+(ok?q.correct?.length>1?'Подходит':'Верно':'В этой фразе не подходит')+'</b><p>'+esc(isChoice?q.feedback[val]:ok?q.correctFeedback:q.wrongFeedback)+'</p>'+
-  (ok&&ap.misses&&owns(ap,'first')?'<p>В первой попытке вы ответили «'+esc(String(isChoice?options[ap.first]:ap.first))+'».</p>':'')+
+  const feedback=chosen?'<div id="choice-feedback" class="feedback '+(ok?'right':'wrong')+'" role="status" tabindex="-1"><b>'+(ok?q.correct?.length>1?'Подходит':'Верно':'Базье · Почему ответ не подходит')+'</b><p>'+esc(isChoice?q.feedback[val]:ok?q.correctFeedback:q.wrongFeedback)+'</p>'+
+  (ok&&ap.misses&&owns(ap,'first')?'<div class="change56"><span>Первая попытка <del>'+esc(String(isChoice?options[ap.first]:ap.first))+'</del></span><span>Исправление <ins>'+esc(String(isChoice?options[val]:val))+'</ins></span></div>':'')+
   (ok?'':'<button class="quiet" id="try-again" type="button">Попробовать ещё раз</button>')+'</div>':'<div id="choice-feedback" role="status" hidden></div>';
-  box.innerHTML='<div class="task-top"><h2 id="task-heading" tabindex="-1">Попробуйте</h2>'+(c.tasks.length>1?'<span>'+String(i+1)+' из '+c.tasks.length+'</span>':'')+
+  box.innerHTML='<div class="task-top"><h2 id="task-heading" tabindex="-1">Короткая проверка</h2><span>'+String(i+1)+' из '+c.tasks.length+'</span>'+
   '</div><p class="task-stem '+(q.stem.includes('___')?'has-gap':'')+'" id="task-stem">'+paintStem(q,ok?(isChoice?options[val]:val):null)+'</p>'+controls+feedback+
   (ok&&i+1<c.tasks.length?'<button class="primary" type="button" id="next-task">Следующий пример <span aria-hidden="true">→</span></button>':ok&&counted(x,c)?'<p class="completed">Короткая проверка пройдена. '+esc(pillText(x,c))+'.</p>':'');
   const submit=value=>{
@@ -291,10 +302,13 @@ function mountTask(route,x,c){
 }
 function lessonPage(route){
  const id=route.id,x=get(id),c=walk[id],t=book[id],u=model.units.get(id),core=model.lessons.get(id);
- if(route.page==='lesson'&&!route.preview)take(id,route.focus??(state.last?.id===id?state.last.focus:'lesson'));
+ if(route.page==='lesson'&&!route.preview){
+  const focus=route.focus??(state.last?.id===id?state.last.focus:'lesson');
+  if(state.last?.id!==id||state.last.focus!==focus||ledger.needsMigration())take(id,focus);
+ }
  if(route.page==='extra'&&state.lastExtra!==id){state.lastExtra=id;save()}
  const tag=core?'<div class="breadcrumb54"><a href="#program">Курс</a>'+ico('next',14)+'<a href="#section/'+core.sectionId+'">'+esc(model.sectionTitles[core.sectionId])+'</a>'+ico('next',14)+'<span>Урок '+core.number+' из '+path.length+'</span></div>':'<p class="label">'+(route.page==='extra'?'Факультатив · '+esc(u.group):'Дополнительная практика')+'</p>';
- const tools=(searchText&&searchOrigin===location.hash?a('#search','К результатам','back-results'):'')+
+ const tools=(route.practice?a('#practice','Все задания','back-practice'):'')+(searchText&&searchOrigin===location.hash?a('#search','К результатам','back-results'):'')+
   ((route.preview||route.page!=='lesson')?a(resumeURL(),state.last?'К моему уроку':'К первому уроку','back-current'):'')+
   (route.preview&&state.last?.id!==id?a(URLFor(id),'Заниматься здесь','start-here'):'');
  const pilot=owns(workshops,id),phon=findEar(id),study=route.page==='lesson'&&!pilot&&!phon&&id!==lastEssay;
@@ -312,12 +326,12 @@ function lessonPage(route){
   id===lastEssay?finalHTML(x,write):pilot?workshopHTML(id,x.lab,write)+'<details class="notes small-test" '+(x.task?'open':'')+'><summary>Короткая проверка'+(counted(x,c)?' · пройдена':'')+'</summary>'+quick+'</details>':
   quick+(c.tasks.length?extraWriting:'<div class="exercise">'+write+'</div>');
  main.innerHTML='<div class="lesson-top">'+tag+'<div class="lesson-context-nav">'+tools+'</div></div><article class="lesson"><h1>'+esc(phon?.title??title(id))+'</h1>'+(core?basicHTML(core.number,t):'')+(phon||study?'':'<div class="lead-example"><p>'+esc(lead)+'</p></div>')+(study?'':graph)+
- '<section id="lesson-task" aria-label="Практика">'+practice+'</section><div id="move">'+onMove(route,x,c)+'</div><div class="lesson-notes">'+
+ '<section id="lesson-task" aria-label="Практика">'+(core?'<div class="task-place"><strong>Урок '+core.number+' · Задания</strong><button class="quiet" type="button" data-ask>Подсказка</button><button class="quiet" type="button" data-theory>↑ К '+(core.number>=144?'приёму':'правилу')+'</button></div>':'')+practice+'</section><div id="move">'+onMove(route,x,c)+'</div><div class="lesson-notes">'+
  studyNotes(route,t,c)+historyHTML(id,x)+archive(oldWriting[id]?{practice:oldWriting[id]}:t,x)+'</div><div class="detail-bottom"><button type="button" class="quiet" id="return-to-task">К заданию</button>'+a('#program','К оглавлению')+'</div></article>';
  $('#return-to-task').onclick=()=>focusTask();
  if(core)main.insertAdjacentHTML('beforeend',adjacentHTML(path,core.number,title));
  if(route.preview||route.fragment){
-  const info=route.preview?'<p class="preview55">Просмотр · '+(state.last?'Закладка остаётся в уроке '+model.lessons.get(state.last.id).number+'.':'Чтобы установить закладку, выберите «Заниматься здесь».')+'</p>':'';
+  const info=route.preview?'<p class="preview55">'+(route.practice?'Практика · ':'Просмотр · ')+(state.last?.id===id?'Вы в своём уроке.':state.last?'Закладка остаётся в уроке '+model.lessons.get(state.last.id).number+'.':'Чтобы установить закладку, выберите «Заниматься здесь».')+'</p>':'';
   $('.lesson-top').insertAdjacentHTML('afterend',info+passageHTML(route,model,aliases,hints));
  }
  if(core){
@@ -364,7 +378,7 @@ function lessonPage(route){
   if(!counted(x,c))x.helped=true;
   return save();
  },focusTask,!!state.mentor[core.number]);
- if(study)bindStudy(id,x,()=>{$('#move').innerHTML=onMove(route,x,c);return saveAt(route)});
+ if(study)bindStudy(id,x,()=>{$('#move').innerHTML=onMove(route,x,c);return saveAt(route)},()=>!counted(x,c)&&c.tasks.length>0);
  if(phon)bindSound(phon,t,x,()=>{if(!counted(x,c)&&x.ear?.stage>0)x.helped=true;return saveAt(route)},()=>{$('#move').innerHTML=onMove(route,x,c)});
 
 }
@@ -460,6 +474,7 @@ function render(focus=false){
  else if(r.page==='intro')mountIntro(main,r.n,state,save,URLFor(path[0].id),state.last?resumeURL():null);
  else if(r.page==='program')programPage(plan);
  else if(r.page==='section')main.innerHTML=sectionHTML(plan,r.id,sections,model,title);
+ else if(r.page==='practice')practicePage(main,plan,sections,model,title,aliases);
  else if(r.page==='journal')journalPage(plan);
  else if(r.page==='search')searchPage();
  else if(r.page==='help')main.innerHTML=helpHTML(plan);
@@ -478,7 +493,7 @@ function render(focus=false){
   lessonPage(r);
   if(r.page==='lesson'&&!r.preview&&location.hash!==URLFor(r.id))history.replaceState(null,'',URLFor(r.id));
  }else main.innerHTML='<h1>Такого урока нет</h1><p>Вернитесь к своему уроку или выберите тему в оглавлении.</p>'+a(resumeURL(),'К моему уроку','more',true)+a('#program','К оглавлению');
- shell(r.page,r.page==='lesson'?agenda():plan);
+ shell(r.practice?'practice':r.page,r.page==='lesson'?agenda():plan);
  for(const el of document.querySelectorAll('.intro-link55,.mobile55 a:first-child'))el.href=introPath(state.intro.last||1);
  document.title=(main.querySelector('h1')?.textContent||'Русский язык')+' · БАЗА';
  rendered=location.hash;
@@ -566,6 +581,21 @@ try{
   read:raw=>decode(raw,model,sections,walk),keys:[WALK_KEY,V52_KEY,V51_KEY,V50_KEY,PREVIOUS_WALK_KEY,LEGACY_WALK_KEY,ATLAS_KEY,KEY],
   getState:()=>state,setState:value=>state=value,model,sections,title,theme,redraw:()=>render()
  });
- render();window.addEventListener('hashchange',()=>{if(rendered!==location.hash)render(true)});
+ render();
+ installTour({
+  search(){
+   const saved=[searchText,searchY,searchOrigin];
+   try{searchText='42';searchY=0;searchOrigin='';searchPage()}
+   finally{[searchText,searchY,searchOrigin]=saved}
+  },
+  lesson(){
+   const live=state;
+   try{
+    state={...live,last:null,items:{},proofs:{},mentor:{}};
+    lessonPage({page:'lesson',preview:true,id:path[41].id});
+   }finally{state=live}
+  }
+ });
+ window.addEventListener('hashchange',()=>{if(rendered!==location.hash)render(true)});
  offline();
 }catch(e){main.innerHTML='<h1>Учебник не открылся</h1><p>'+esc(e.message)+'. Проверьте полный комплект файлов.</p><a href="./reference.html">Справочник и прежние работы</a>'}

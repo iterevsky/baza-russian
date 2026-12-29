@@ -43,7 +43,7 @@ export function studyHTML(id,x,write,quick,lead,graph){
  const m=inquiry(id,x),extra=Object.hasOwn(transfer,id),first=quick?1:2,intro=id===introLesson;
  if(!quick&&m.step===1)m.step=2;
  if(intro&&m.startWrite===undefined&&x.draft?.trim())m.startWrite=true;
- const tabs=[intro?'Пример':'Свой текст',quick?'Проверка':'','Разбор','Практика','Итог'];
+ const tabs=[intro&&!m.startWrite?'Пример':'Свой текст',quick?'Проверка':'','Разбор','Практика','Итог'];
  const go=(k,t=tabs[k])=>'<div class="go-ear">'+forward(k,t)+'</div>';
  const panel=(i,s)=>'<section id="lesson-panel-'+i+'" data-panel="'+i+'" tabindex="-1" '+(m.step===i?'':'hidden')+'>'+s+'</section>';
  let step=0;
@@ -74,7 +74,7 @@ function groupPractice(root){
  bar.innerHTML=list.map((key,i)=>'<button type="button" data-part="'+key+'" data-go="3" aria-controls="practice-'+key+'">'+(i+1)+' · '+partLabels[key]+'</button>').join('');
  return list;
 }
-export function bindStudy(id,x,save){
+export function bindStudy(id,x,save,needsHint=()=>false){
  const m=x.inquiry,root=document.querySelector('.study'),one=s=>root.querySelector(s);
  const write=one('.writing'),notes=document.querySelector('#lesson-notes'),intro=id===introLesson;
  one('#full-note').append(notes);
@@ -105,6 +105,7 @@ export function bindStudy(id,x,save){
   if(i===2&&one('.micro-demo')){one('.micro-demo').open=true;notes.querySelector('.note-body').prepend(one('.micro-demo'))}
   if(i===3||i===0){
    if(intro){
+    one('[data-study="0"]').lastChild.textContent=m.startWrite?'Свой текст':'Пример';
     one('#start-example').hidden=!!m.startWrite;
     one('#start-draft').hidden=!m.startWrite;
     showChoice();
@@ -119,7 +120,7 @@ export function bindStudy(id,x,save){
     (m.recall.some(r=>r.draft)?'<details class="notes"><summary>Письменные повторы из 5.1</summary>'+m.recall.map(r=>r.draft?'<p>'+esc(r.draft)+'</p>':'').join('')+'</details>':'')+
     '<div class="try-buttons">'+forward(0,intro?'К началу урока':'К своему тексту','quiet')+forward(3,'К практике','quiet')+'</div>';
   }
-  if(focus){one('[data-panel="'+i+'"]').focus({preventScroll:true});root.scrollIntoView({block:'start'})}
+  if(focus){one('[data-panel="'+i+'"]').focus({preventScroll:true});(root.closest('#lesson-task')||root).scrollIntoView({block:'start'})}
  }
  function go(k,part){
   stopClip();
@@ -132,6 +133,8 @@ export function bindStudy(id,x,save){
   }
   if(!m.first&&readyWriting(x.draft))m.first=x.draft;
   if(k===3)m.part=parts.includes(part)?part:parts.includes(m.part)?m.part:parts[0];
+  // Само восстановление страницы с открытым разбором не является обращением за помощью.
+  if(k===2&&needsHint())x.helped=true;
   m.step=k;save();draw(true);
  }
  root.addEventListener('click',e=>{

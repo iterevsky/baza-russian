@@ -202,7 +202,7 @@ export function courseJournal({read,keys,getState,setState,model,sections,title,
    const setting=localStorage.getItem(THEME)==='dark'?'dark':'light';
    const text=JSON.stringify(backupFile(current,setting));
    parseFile(text,read);
-   download(text,'БАЗА-Русский-5.5.json');
+   download(text,'БАЗА-Русский-5.6.json');
    report('Копия маршрута подготовлена. Проверьте файл в загрузках.');
   }catch{report('Не удалось выгрузить журнал. Проверьте доступ к данным браузера.')}
  };
@@ -260,5 +260,8 @@ export function courseJournal({read,keys,getState,setState,model,sections,title,
   }
  }
  const afterSave=fn=>tail.then(()=>{if(!failed)fn()});
- return {save,beforeRender,afterRender,afterSave};
+ // Старая закладка может совпасть с открытым уроком. Даже в этом
+ // случае при первом входе в занятие надо перенести прежний журнал.
+ const needsMigration=()=>!blocked&&loaded===null&&!!sourceKey;
+ return {save,beforeRender,afterRender,afterSave,needsMigration};
 }
